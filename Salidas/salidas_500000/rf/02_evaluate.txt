@@ -1,0 +1,19 @@
+evaluado MAR 5% (4 s)
+evaluado MAR 10% (5 s)
+evaluado MAR 20% (6 s)
+evaluado MAR 30% (7 s)
+evaluado MAR 40% (8 s)
+evaluado MCAR 5% (5 s)
+evaluado MCAR 10% (6 s)
+evaluado MCAR 20% (7 s)
+evaluado MCAR 30% (9 s)
+evaluado MCAR 40% (11 s)
+evaluado MNAR 5% (6 s)
+evaluado MNAR 10% (7 s)
+evaluado MNAR 20% (9 s)
+evaluado MNAR 30% (10 s)
+evaluado MNAR 40% (11 s)
+Resultados guardados en data\final\resultados/ (prefijo rf_)
+  metodo  accuracy_categoricas  mejora_vs_moda  f1_macro  precision_macro  recall_macro  r2_numericas  mejora_rmse_vs_media  exactos_numericas  segundos
+      RF                 0.835           0.082     0.596            0.686         0.632         0.038                  0.19              0.291      7.31
+baseline                 0.753           0.000     0.359            0.328         0.427        -0.431                  0.00              0.206      0.00

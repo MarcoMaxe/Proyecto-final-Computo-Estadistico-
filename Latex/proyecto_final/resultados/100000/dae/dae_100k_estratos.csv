@@ -1,0 +1,5 @@
+estrato,variables,pct_celdas,accuracy_DAE,accuracy_moda,mejora_pp
+moda < 70%,23,31.9,73.83,60.59,13.24
+moda 70-85%,23,32.76,84.18,75.25,8.93
+moda 85-95%,12,20.94,90.73,88.68,2.05
+moda >= 95%,8,14.4,97.92,96.95,0.97

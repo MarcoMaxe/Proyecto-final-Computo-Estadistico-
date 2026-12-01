@@ -1,0 +1,14 @@
+\begin{table}[H]
+\centering\small
+\caption{Errores de imputación en variables categóricas y reducción relativa de la red.}\label{tab:errores}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{lccc}
+\toprule
+Método & Exactitud (\%) & Error (\%) & Errores que evita la red (\%) \\
+\midrule
+Moda/media global & 75.3 & 24.7 & 38.8 \\
+Moda/media por municipio & 79.0 & 21.0 & 28.0 \\
+Random Forest & 83.6 & 16.4 & 7.5 \\
+Red neuronal (ensamble) & 84.9 & 15.1 & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}

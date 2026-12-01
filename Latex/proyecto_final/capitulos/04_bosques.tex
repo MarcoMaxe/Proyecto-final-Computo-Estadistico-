@@ -1,0 +1,136 @@
+\section{Random Forest}
+\label{cap:bosques}
+
+\subsection{Árboles de decisión}
+Un árbol de decisión divide el espacio de las variables predictoras en regiones rectangulares mediante preguntas sucesivas de la forma ``¿$x_k\le s$?'' y asigna a cada región una predicción \citep{breiman1984}. El árbol se construye de manera recursiva. En cada nodo se evalúan las variables candidatas y los puntos de corte posibles, y se elige la partición que más reduce la impureza de los nodos hijos.
+
+\subsubsection{Impureza en clasificación}
+Para un nodo con proporciones de clase $\hat{p}_1,\dots,\hat{p}_K$, el índice de Gini es
+\begin{equation}
+G=1-\sum_{c=1}^{K}\hat{p}_c^{2}.
+\end{equation}
+Vale 0 si todas las observaciones del nodo pertenecen a una sola clase y alcanza su máximo cuando las clases son equiprobables. La mejora de una partición es la diferencia entre la impureza del nodo padre y el promedio ponderado de la impureza de los hijos.
+
+\subsubsection{Impureza en regresión}
+Para una variable numérica la impureza de un nodo es la varianza de la respuesta en el nodo, y la predicción de una hoja es la media de las respuestas de las observaciones que caen en ella.
+
+\subsubsection{Control de la complejidad}
+Un árbol sin límite crece hasta que cada hoja contiene una sola observación y ajusta el ruido de los datos. Se controla mediante tres parámetros usados en este trabajo: la profundidad máxima (\texttt{max\_depth}), el número mínimo de observaciones por hoja (\texttt{min\_samples\_leaf}) y, en el bosque, el número de variables que se consideran en cada partición. Un árbol individual tiene poco sesgo cuando es profundo, pero su varianza es alta: pequeños cambios en los datos producen árboles muy distintos.
+
+\subsubsection{Algoritmo de construcción de un árbol}
+El procedimiento de construcción de un nodo puede resumirse así.
+\begin{enumerate}
+\item Si el nodo contiene menos observaciones que el doble del mínimo por hoja, o si se alcanzó la profundidad máxima, o si todas las observaciones tienen la misma respuesta, el nodo es una hoja.
+\item En caso contrario, para cada variable candidata $x_k$ y cada punto de corte $s$ posible, se calcula la reducción de impureza
+\begin{equation}
+\Delta I(k,s)=I(\text{nodo})-\frac{n_{izq}}{n}I(\text{izq})-\frac{n_{der}}{n}I(\text{der}).
+\end{equation}
+\item Se elige el par $(k,s)$ que maximiza $\Delta I$ y se reparten las observaciones entre los dos hijos.
+\item Se repite el procedimiento en cada hijo.
+\end{enumerate}
+Con las observaciones ordenadas por variable, la búsqueda del mejor corte de una variable cuesta $O(n\log n)$ por la ordenación, y el árbol completo con $m$ variables por partición y profundidad $D$ cuesta aproximadamente $O(m\,n\,D\log n)$. Es la razón del crecimiento casi lineal del tiempo de entrenamiento con el número de filas que se observa en el estudio (exponente de \expRF).
+
+\subsection{Bagging}
+El \emph{bootstrap aggregating} \citep{breiman1996} reduce la varianza de un predictor inestable. Se extraen $B$ muestras bootstrap del conjunto de entrenamiento (muestras de tamaño $n$ con reemplazo), se ajusta un árbol a cada una y se agregan las predicciones: promedio en regresión y voto de la mayoría en clasificación,
+\begin{equation}
+\hat{f}_{bag}(\mathbf{x})=\frac{1}{B}\sum_{b=1}^{B}\hat{f}_b(\mathbf{x}).
+\end{equation}
+Si los árboles tuvieran varianza $\sigma^2$ y correlación por pares $\rho$, la varianza del promedio sería
+\begin{equation}
+\rho\sigma^{2}+\frac{1-\rho}{B}\sigma^{2}.
+\end{equation}
+Aumentar $B$ elimina el segundo término, pero el primero depende de la correlación entre árboles. De ahí la modificación que introduce el bosque aleatorio.
+
+\subsection{Bosque aleatorio}
+El bosque aleatorio \citep{breiman2001} añade al bagging una segunda fuente de aleatoriedad. En cada nodo, el árbol no examina todas las variables, sino un subconjunto de tamaño $m$ elegido al azar. Esto disminuye la correlación $\rho$ entre árboles, porque una variable muy predictiva no domina todos los árboles. Los valores habituales son $m=\sqrt{p}$ para clasificación y $m=p/3$ para regresión. La configuración del experimento sigue esas reglas: \texttt{sqrt} en categóricas y 0.33 en numéricas (Capítulo~\ref{cap:implementacion}).
+
+\subsubsection{Probabilidad de clase}
+En clasificación, la predicción del bosque es la clase con la mayor proporción promedio de votos entre árboles. Esa proporción aproxima $P(y=c\mid\mathbf{x})$, aunque tiende a estar menos calibrada que la salida de una red entrenada con entropía cruzada.
+
+\subsubsection{Propiedades}
+\begin{itemize}
+\item Admite variables numéricas y categóricas codificadas como enteros, sin escalado.
+\item Capta interacciones y no linealidades sin especificarlas.
+\item El número de árboles no produce sobreajuste adicional: el error de generalización converge al aumentar $B$.
+\item Entrenar cada árbol es independiente, lo que permite paralelizar en los núcleos del procesador.
+\end{itemize}
+Entre sus limitaciones se cuenta el costo de memoria y de tiempo cuando hay muchas filas, ya que cada árbol almacena su estructura completa y el entrenamiento recorre los datos en cada nodo. Por esa razón el estudio mide el costo del bosque con cuatro tamaños de entrenamiento (de 100\,000 a 10 millones de filas) y no lo entrena con las 27 millones disponibles.
+
+\subsubsection{Error fuera de bolsa y costo computacional}
+Cada muestra bootstrap deja fuera, en promedio, una fracción $(1-1/n)^n\approx e^{-1}\approx 36.8\,\%$ de las observaciones. Esas observaciones, denominadas fuera de bolsa, sirven como un conjunto de validación interno de cada árbol: el error de predicción sobre ellas es una estimación del error de generalización del bosque sin necesidad de reservar datos \citep{breiman2001}. \citet{stekhoven2012} utilizan esa estimación como criterio de calidad de la imputación. En el presente trabajo, el error se mide en cambio sobre celdas ocultas de un conjunto de prueba aparte, para que la comparación con la red se haga con el mismo procedimiento.
+
+El costo de entrenar un bosque de $B$ árboles con $n$ filas, $m$ variables por partición y profundidad $D$ crece de manera aproximada como $B\cdot m\cdot n\log n$ en el caso de árboles equilibrados. Con 69 bosques por entrenar en cada ronda de MissForest, el costo total es 69 veces el de un bosque individual, multiplicado por el número de rondas. Esta es la razón por la que el entrenamiento del bosque se limita a una muestra, y por la que el costo de imputación aumenta con el número de celdas por estimar, porque cada celda debe atravesar todos los árboles del bosque de su variable.
+
+\subsubsection{Consistencia y propiedades teóricas}
+Los resultados de consistencia del bosque aleatorio son más débiles que los de la mayoría de los métodos estadísticos clásicos, porque el procedimiento real, con corte elegido con los mismos datos y profundidad grande, es difícil de analizar. \citet{biau2016} revisan los resultados disponibles: se conocen condiciones suficientes para variantes simplificadas del bosque, y el comportamiento del bosque original se sustenta, sobre todo, en evidencia empírica. Para este trabajo basta con la propiedad que sí se conoce con certeza: el error de generalización del bosque no aumenta al agregar árboles \citep{breiman2001}.
+
+\subsubsection{Importancia de variables}
+El bosque ofrece dos medidas de importancia. La primera suma, para cada variable, la reducción de impureza de todos los cortes que la usan. La segunda permuta los valores de una variable en las observaciones fuera de bolsa y mide cuánto empeora la predicción. La segunda es más fiable cuando las variables tienen distinto número de categorías, porque la primera favorece a las variables con más cortes posibles. En este trabajo no se calcularon, y se señalan como un análisis posible para identificar qué columnas aportan información a las variables difíciles.
+
+\subsubsection{Hiperparámetros y su efecto}
+\citet{probst2019} resumen los efectos de los hiperparámetros del bosque. Más árboles reducen la varianza con rendimientos decrecientes. Una profundidad o un mínimo por hoja más restrictivos reducen la varianza del árbol a costa de sesgo, y su efecto depende del tamaño de los datos: la misma profundidad máxima limita proporcionalmente más a un conjunto grande que a uno pequeño. El número de variables por partición controla la correlación entre árboles. En este trabajo, los valores se fijaron una vez (100 árboles, profundidad 16, mínimo de 3 observaciones por hoja) y se aplicaron a los cuatro tamaños, lo cual debe tenerse presente al interpretar los resultados del escalamiento.
+
+\subsection{Tratamiento de variables categóricas en el bosque}
+La implementación utilizada \citep{pedregosa2011} no acepta variables categóricas de manera nativa. Cada categoría se representa por su índice entero. Esta codificación ordinal supone un orden que no existe entre categorías, aunque un árbol puede compensarlo con varios cortes sucesivos. El efecto es una pequeña pérdida de eficiencia respecto de una codificación por indicadores. En contrapartida, la codificación ordinal mantiene fijo el número de columnas, que en este caso es de 78 variables, mientras que la codificación one-hot lo elevaría a cerca de 289 columnas por cada bosque. Es una de las decisiones que diferencian al bosque de la red y se tiene en cuenta en la discusión.
+
+\subsection{MissForest}
+\citet{stekhoven2012} propusieron adaptar el bosque aleatorio a la imputación de datos de tipo mixto. El algoritmo opera como sigue.
+\begin{enumerate}
+\item Se inicializan los faltantes con una imputación simple: media en variables numéricas y moda en categóricas.
+\item Se ordenan las variables con faltantes de menor a mayor cantidad de valores faltantes.
+\item Para cada variable $j$ en ese orden, se ajusta un bosque que predice $y_j$ con las demás variables como predictoras, usando como datos de entrenamiento las filas donde $y_j$ está observada. El bosque se aplica a las filas donde $y_j$ falta y las predicciones sustituyen los valores de relleno.
+\item Se repite el paso 3 hasta que la diferencia entre la matriz imputada de dos iteraciones consecutivas deja de disminuir o hasta un número máximo de iteraciones.
+\end{enumerate}
+La razón de iterar es que la imputación inicial es burda. En la primera ronda las predictoras incluyen valores de relleno poco informativos; en las siguientes las predictoras ya contienen valores mejor estimados.
+
+Los autores señalan como ventajas que no requiere supuestos de distribución, que maneja interacciones y que ofrece una estimación del error de imputación a partir del error fuera de bolsa. En la comparación con otros métodos sobre varios conjuntos de datos reportaron errores menores que los de los métodos con los que lo compararon en su estudio, entre ellos $k$ vecinos y la imputación por ecuaciones encadenadas.
+
+\subsubsection{Adaptación a datos con pase y a escala}
+La versión implementada en esta tesis modifica el algoritmo original en cinco puntos, que se justifican en el Capítulo~\ref{cap:implementacion}.
+\begin{enumerate}
+\item Las celdas de pase se marcan con un valor centinela ($-999$) y no se imputan.
+\item El bosque se entrena con una muestra en la que se ocultan celdas al azar con tasas de 10, 30 y 50\,\%, para que aprenda a predecir con distintos niveles de información visible.
+\item Cada bosque recibe, además de las 77 variables restantes, el perfil geográfico de su propia variable.
+\item El número de iteraciones y el de pasadas de imputación son parámetros fijados por una búsqueda aleatoria.
+\item La imputación de una tabla grande se procesa por bloques, con las predicciones de cada bloque independientes de los demás.
+\end{enumerate}
+
+\subsection{Hiperparámetros del bosque}
+La Tabla~\ref{tab:hiper_rf} resume los hiperparámetros considerados en la búsqueda aleatoria del bosque.
+\begin{table}[H]
+\centering\small
+\caption{Espacio de búsqueda de hiperparámetros que ofrece el programa para el bosque aleatorio.}\label{tab:hiper_rf}
+\begin{tabular}{ll}
+\toprule
+Hiperparámetro & Valores explorados\\
+\midrule
+Número de árboles (\texttt{n\_estimators}) & 30, 60, 100\\
+Profundidad máxima (\texttt{max\_depth}) & 8, 12, 16\\
+Mínimo de observaciones por hoja (\texttt{min\_samples\_leaf}) & 1, 5, 20\\
+Variables por partición, categóricas (\texttt{max\_features\_cat}) & \texttt{sqrt}, 0.5\\
+Variables por partición, numéricas (\texttt{max\_features\_num}) & 0.33, 0.6\\
+Iteraciones de ajuste (\texttt{max\_iter}) & 1, 2, 3\\
+\bottomrule
+\end{tabular}
+\end{table}
+El programa incluye una búsqueda aleatoria de seis intentos, con 20\,000 filas de entrenamiento y 10\,000 de validación, que puntúa cada configuración con el promedio de la exactitud global y la mejora de RMSE. En el experimento final no se ejecutó: los hiperparámetros se fijaron de manera manual en \texttt{best\_params\_rf.json} (100 árboles, profundidad máxima 16, mínimo de 3 observaciones por hoja y 2 iteraciones; Tabla~\ref{tab:hiper_usados}). Los valores quedan dentro del espacio de la tabla anterior, salvo el mínimo por hoja.
+
+\subsection{Comparación conceptual entre el DAE y el bosque}
+La Tabla~\ref{tab:comp_conceptual} contrasta las características de las dos técnicas tal como se utilizan en este trabajo.
+\begin{table}[H]
+\centering\small
+\caption{Comparación conceptual de los dos modelos de imputación.}\label{tab:comp_conceptual}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+Aspecto & Autoencoder (DAE) & Random Forest (MissForest)\\
+\midrule
+Número de modelos & Uno para todas las variables & Uno por variable imputable (69)\\
+Entrada & One-hot, indicadores de estado y perfil geográfico completo & Índices de categoría y valores; perfil de la propia variable\\
+Pérdida & Entropía cruzada y error cuadrático sobre celdas ocultas & Impureza de Gini o varianza por bosque\\
+Datos de entrenamiento & Hasta 27\,334\,510 filas, en lotes sucesivos & De 100\,000 a 10\,000\,000 filas, en memoria\\
+Faltantes entre predictoras & Indicador explícito & Relleno inicial con moda o media, iterado\\
+Salida categórica & Probabilidades por categoría & Voto mayoritario de árboles\\
+Imputación de un bloque & Una pasada por cada red del ensamble & Varias pasadas por cada bosque\\
+\bottomrule
+\end{tabularx}
+\end{table}

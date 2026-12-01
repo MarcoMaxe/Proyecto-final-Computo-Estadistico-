@@ -1,0 +1,59 @@
+python comun.py split
+Variables incluidas: 78 (72 categoricas, 6 numericas) | imputables: 69 | excluidas: 8
+Codificacion de la red: entrada=445 columnas, salida=289
+Creando tabla_final (valida y calcula n_ne = celdas no especificadas/invalidas por fila)...
+Tabla final: 39,699,242 filas | filas de referencia (n_ne <= 0): 39,047,583 (98.4%)
+--- Bitacora (mayores % de no especificado) ---
+        variable  pct_nulos_pase  pct_no_especificado  invalidos
+        DUE1_NUM           33.94                 0.71          0
+         MCONMIG            0.00                 0.36          0
+INGR_PEROTROPAIS            0.00                 0.16          0
+INGR_PERDENTPAIS            0.00                 0.15          0
+       ALIM_MEN1           90.55                 0.15          0
+       ALIM_MEN2           90.55                 0.15          0
+       ALIM_MEN3           90.55                 0.15          0
+   ING_ALIM_MEN2           90.55                 0.15          0
+DESP_CATASTROFES            0.00                 0.15          0
+   ING_ALIM_MEN3           90.55                 0.15          0
+   ING_ALIM_MEN1           90.55                 0.15          0
+     INGR_JUBPEN            0.00                 0.15          0
+     INGR_AYUGOB            0.00                 0.14          0
+DESP_INSEGURIDAD            0.00                 0.14          0
+       ALIM_ADL2            0.00                 0.14          0
+train 27,334,510 filas disponibles
+val 5,856,744 filas disponibles
+test 5,856,329 filas disponibles
+Listo en 68 s. Siguiente paso: prepare (ahi eliges cuantas filas usar).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python comun.py prepare --set n_train=todo --set n_val=200000
+    --set n_test=50000 --tag final
+Variables incluidas: 78 (72 categoricas, 6 numericas) | imputables: 69 | excluidas: 8
+Codificacion de la red: entrada=445 columnas, salida=289
+train: disponibles 27,334,510 | se usaran 27,334,510
+val: disponibles 5,856,744 | se usaran 200,000
+test: disponibles 5,856,329 | se usaran 50,000
+Entrenamiento en disco: ~4.76 GB (arreglos compactos)
+Perfil geografico: 2,478 municipios y 4,580 grupos municipio x TAMLOC. Leyendo TODO el train para calcular las tablas
+    (unos minutos)...
+  listo en 80 s: 27,334,510 filas de train | +291 columnas | entrada final = 736
+Celdas observadas e imputables en la prueba: 2,925,406
+Escenarios creados (mecanismo, nivel, celdas escondidas):
+   ('MCAR', '5%', 146255)
+   ('MCAR', '10%', 292549)
+   ('MCAR', '20%', 585064)
+   ('MCAR', '30%', 877622)
+   ('MCAR', '40%', 1170172)
+   ('MAR', '5%', 146255)
+   ('MAR', '10%', 292549)
+   ('MAR', '20%', 585064)
+   ('MAR', '30%', 877622)
+   ('MAR', '40%', 1170172)
+   ('MNAR', '5%', 146255)
+   ('MNAR', '10%', 292549)
+   ('MNAR', '20%', 585064)
+   ('MNAR', '30%', 877622)
+   ('MNAR', '40%', 1170172)
+Listo en 227 s: {'n_train': 27334510, 'n_val': 200000, 'n_test': 50000, 'vars': 78, 'imputables': 69,
+    'modo_faltantes': 'porcentaje', 'niveles': [0.05, 0.1, 0.2, 0.3, 0.4], 'seed': 2026}
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>

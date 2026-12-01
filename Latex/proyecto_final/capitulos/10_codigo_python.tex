@@ -1,0 +1,38 @@
+\section{Código fuente en Python}
+\label{ap:codigo}
+
+Este apéndice presenta el código fuente utilizado para la preparación de los datos, el entrenamiento del autoencoder de eliminación de ruido, la imputación mediante bosque aleatorio y la evaluación de los resultados. La descripción de las funciones principales, las decisiones de diseño y el flujo computacional se presenta en el Capítulo~\ref{cap:implementacion}.
+
+\subsection{\texttt{comun.py}}
+
+El archivo \texttt{comun.py} contiene las funciones compartidas para la lectura y validación de los datos, la codificación de variables, la construcción del perfil geográfico, la generación de los escenarios de pérdida y el cálculo de las métricas de evaluación.
+
+\lstinputlisting[
+language=Python,
+caption={Funciones comunes de preparación, evaluación e imputación.},
+label={lst:comun}
+]{codigo/comun.py}
+
+\clearpage
+
+\subsection{\texttt{imputacion\_dae.py}}
+
+El archivo \texttt{imputacion\_dae.py} implementa la arquitectura, el entrenamiento, la evaluación y la aplicación del autoencoder con eliminación de ruido.
+
+\lstinputlisting[
+language=Python,
+caption={Implementación del autoencoder con eliminación de ruido.},
+label={lst:dae}
+]{codigo/imputacion_dae.py}
+
+\clearpage
+
+\subsection{\texttt{imputacion\_rf.py}}
+
+El archivo \texttt{imputacion\_rf.py} implementa el procedimiento iterativo de imputación basado en bosques aleatorios, inspirado en MissForest.
+
+\lstinputlisting[
+language=Python,
+caption={Implementación de la imputación mediante bosque aleatorio.},
+label={lst:rf}
+]{codigo/imputacion_rf.py}

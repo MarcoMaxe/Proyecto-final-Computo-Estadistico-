@@ -1,0 +1,182 @@
+\section{Fundamentos de la imputación de datos}\label{cap:imputacion}
+
+\subsection{Datos faltantes: definiciones y notación}
+Sea $\mathbf{Y}$ una matriz de datos de $n$ unidades (filas) y $p$ variables (columnas), con elemento $y_{ij}$ para la unidad $i$ y la variable $j$. Se define la matriz indicadora de respuesta $\mathbf{R}$ con elementos
+\begin{equation}
+r_{ij}=\begin{cases}1 & \text{si } y_{ij} \text{ se observa},\\ 0 & \text{si } y_{ij} \text{ falta.}\end{cases}
+\end{equation}
+La matriz $\mathbf{Y}$ se divide en una parte observada $\mathbf{Y}_{obs}$ y una parte faltante $\mathbf{Y}_{mis}$. El objetivo de la imputación es construir estimaciones $\hat{y}_{ij}$ para las celdas con $r_{ij}=0$ a partir de $\mathbf{Y}_{obs}$ y, cuando se dispone de ella, de información auxiliar.
+
+Una distinción es necesaria en las encuestas con cuestionarios que presentan saltos. Un valor puede estar ausente por dos razones distintas. En el primer caso, la pregunta no aplicaba a la vivienda (por ejemplo, la pregunta sobre el combustible de la cocina cuando la vivienda no tiene cocina). El valor ausente, conocido como \emph{pase}, es correcto y no constituye información perdida. En el segundo caso, la pregunta sí aplicaba y la respuesta no se obtuvo o no se registró con un valor válido. Solo el segundo caso es un dato faltante en sentido estricto. El tratamiento de ambos casos de manera conjunta produce errores: imputar los pases introduce valores donde no debe haberlos y los excluye del conjunto de información.
+
+La literatura distingue también la no respuesta de unidad, en la que falta toda la fila, de la no respuesta de ítem, en la que falta una parte de las variables de una unidad que respondió \citep{littlerubin2019}. La tabla de este estudio contiene no respuesta de ítem. Cada vivienda tiene respuestas para la mayor parte de las variables y códigos de no especificado en algunas de ellas.
+
+\subsection{Mecanismos de pérdida}
+\citet{rubin1976} formalizó la clasificación de los mecanismos que generan los datos faltantes a partir de la distribución condicional de $\mathbf{R}$ dado $\mathbf{Y}$. Sea $\phi$ el vector de parámetros del mecanismo de pérdida. Se distinguen tres casos.
+
+\paragraph{Pérdida completamente al azar (MCAR).}
+La probabilidad de que un valor falte no depende de ningún dato, observado o no:
+\begin{equation}
+P(\mathbf{R}\mid\mathbf{Y},\phi)=P(\mathbf{R}\mid\phi).
+\end{equation}
+Los datos observados forman una submuestra aleatoria de los datos completos. Un ejemplo es la pérdida por un fallo de captura que afecta registros sin relación con su contenido.
+
+\paragraph{Pérdida al azar (MAR).}
+La probabilidad de pérdida depende únicamente de valores observados:
+\begin{equation}
+P(\mathbf{R}\mid\mathbf{Y},\phi)=P(\mathbf{R}\mid\mathbf{Y}_{obs},\phi).
+\end{equation}
+Un ejemplo es el caso en que una variable falta con mayor frecuencia en localidades pequeñas, y el tamaño de la localidad siempre se conoce. La pérdida no es aleatoria en sentido coloquial, pero condicionada a las variables observadas sí lo es.
+
+\paragraph{Pérdida no al azar (MNAR).}
+La probabilidad de pérdida depende del propio valor que falta, o de otras variables no observadas:
+\begin{equation}
+P(\mathbf{R}\mid\mathbf{Y},\phi)\neq P(\mathbf{R}\mid\mathbf{Y}_{obs},\phi).
+\end{equation}
+Un ejemplo clásico es el ingreso: las personas con ingresos más altos declinan con mayor frecuencia declararlo. En una tabla de viviendas, un hogar que carece de un servicio puede omitir con mayor frecuencia la respuesta que otro que sí lo tiene.
+
+\subsubsection{Ignorabilidad}
+Bajo MCAR y MAR, y si los parámetros del modelo de los datos y los del mecanismo de pérdida son distintos, el mecanismo es ignorable: la inferencia sobre los parámetros de interés puede basarse en $\mathbf{Y}_{obs}$ sin modelar $\mathbf{R}$ \citep{rubin1976}. Bajo MNAR no se cumple la ignorabilidad y cualquier método de imputación que solo use los datos observados está expuesto a un sesgo que no puede eliminarse sin supuestos adicionales sobre el mecanismo.
+
+\subsubsection{Implicaciones para la evaluación}
+En una prueba con celdas ocultas de manera artificial el mecanismo es una decisión del investigador. Si solo se evalúa bajo MCAR, el resultado es optimista respecto de la mayoría de las situaciones reales. Por ello el presente trabajo evalúa los tres mecanismos (Capítulo~\ref{cap:datos}). Un resultado deseable es que el método se degrade de manera gradual al pasar de MCAR a MNAR, y que mantenga su ventaja sobre los métodos tradicionales en los tres casos.
+
+\subsection{Consecuencias de ignorar o tratar mal los datos faltantes}
+\subsubsection{Eliminación de casos completos}
+El análisis de casos completos descarta cualquier fila con al menos un valor faltante. Bajo MCAR produce estimadores insesgados pero con menor precisión. Bajo MAR o MNAR produce estimadores sesgados, porque las filas retenidas no representan a la población. Con $p$ variables y una probabilidad $q$ de pérdida por celda, la fracción esperada de filas completas bajo independencia es $(1-q)^p$. Con $p=69$ variables imputables y $q=0.05$ esa fracción es $(0.95)^{69}\approx 0.029$, es decir, solo 2.9\,\% de las filas se conservarían. El ejemplo ilustra por qué la eliminación no es viable en tablas con muchas variables.
+
+\subsubsection{Distorsión de distribuciones}
+Sustituir los valores faltantes por una constante concentra masa de probabilidad en ese valor. Si la moda de una variable es 70\,\% y todos los faltantes se imputan con la moda, la distribución imputada tendrá una frecuencia de la moda superior a la real. Para una variable numérica, imputar la media reduce la varianza y debilita las correlaciones con otras variables.
+
+\subsubsection{Pérdida de relaciones entre variables}
+La imputación por una constante ignora la información contenida en el resto de la fila. Dos variables que están asociadas en los datos completos aparecen menos asociadas después de la imputación. Los análisis posteriores, como una regresión o la construcción de un índice, subestiman entonces los efectos reales.
+
+\subsection{Métodos de imputación}
+\subsubsection{Sustitución por una constante}
+Consiste en reemplazar los faltantes de una variable por su media (numérica) o su moda (categórica), calculada con los valores observados. Es el método más simple y el punto de referencia habitual. En este trabajo se denomina \emph{moda o media global}. Para una variable categórica con categorías $c\in\{1,\dots,K\}$ la moda se define como
+\begin{equation}
+\hat{y}=\argmax_{c}\; \hat{p}_c,\qquad \hat{p}_c=\frac{1}{n_{obs}}\sum_{i:\,r_{ij}=1}\mathbf{1}[y_{ij}=c].
+\end{equation}
+La exactitud esperada de la moda es igual a $\max_c \hat{p}_c$, valor que se utiliza más adelante como medida de la dificultad de cada variable.
+
+\subsubsection{Sustitución por grupo (hot-deck por clases)}
+En lugar de una sola constante global se calcula una moda o media para cada grupo definido por variables auxiliares. Si el grupo es el municipio y el tamaño de localidad, el valor imputado de una vivienda es la moda de las viviendas observadas del mismo municipio y tamaño de localidad. El método se acerca al hot-deck por clases de ajuste usado en las encuestas oficiales. Se denomina en este trabajo \emph{moda o media por municipio} y se considera la línea base tradicional fuerte. Cuando el grupo contiene pocas viviendas la estimación es inestable, por lo que se recurre a un suavizado hacia el nivel superior (Capítulo~\ref{cap:implementacion}).
+
+\subsubsection{Regresión e imputación estocástica}
+La imputación por regresión ajusta un modelo de la variable con faltantes sobre las demás variables y sustituye el faltante por la predicción. Preserva la relación entre variables, aunque subestima la varianza, porque la predicción no contiene el ruido del proceso real. La variante estocástica agrega un término aleatorio a la predicción.
+
+\subsubsection{Imputación múltiple}
+La imputación múltiple \citep{rubin1987} genera $m>1$ conjuntos completos, cada uno con una extracción distinta de la distribución predictiva de los valores faltantes. El análisis se repite en cada conjunto y los resultados se combinan con las reglas de Rubin, de manera que el error estándar refleja la incertidumbre debida a la imputación. La implementación más difundida es la de ecuaciones encadenadas (MICE), descrita por \citet{vanbuuren2018}. Este trabajo se centra en la imputación simple, cuyo propósito es estimar cada celda con la menor discrepancia posible respecto del valor verdadero. La extensión a imputación múltiple se menciona en las recomendaciones de trabajo futuro.
+
+\subsubsection{Máxima verosimilitud y algoritmo EM}
+Cuando se supone un modelo paramétrico para los datos, por ejemplo una normal multivariante, los parámetros $\theta$ pueden estimarse por máxima verosimilitud con los datos observados. El algoritmo de esperanza y maximización (EM) \citep{dempster1977} alterna dos pasos hasta la convergencia. En el paso E se calcula la esperanza de la log-verosimilitud completa respecto de la distribución condicional de los datos faltantes, dados los observados y la estimación actual:
+\begin{equation}
+Q(\theta\mid\theta^{(t)})=\mathbb{E}\big[\log p(\mathbf{Y}_{obs},\mathbf{Y}_{mis}\mid\theta)\,\big|\,\mathbf{Y}_{obs},\theta^{(t)}\big].
+\end{equation}
+En el paso M se obtiene $\theta^{(t+1)}=\argmax_\theta Q(\theta\mid\theta^{(t)})$. El método es válido bajo MAR y es la base de los programas de imputación paramétrica, como Amelia \citep{honaker2011}. Su limitación para este trabajo es que exige un modelo conjunto de 78 variables de tipos mixtos, con 283 categorías, un problema para el cual no existe una distribución paramétrica sencilla.
+
+\subsubsection{Ecuaciones encadenadas (MICE)}
+La imputación por ecuaciones encadenadas \citep{vanbuuren2011} evita modelar la distribución conjunta. En su lugar, especifica para cada variable con faltantes un modelo condicional dado las demás y los aplica de manera cíclica:
+\begin{enumerate}
+\item Se rellenan los faltantes de todas las variables con una imputación simple inicial.
+\item Para cada variable $j$ con faltantes, se ajusta un modelo de $y_j$ sobre las demás variables, con las filas donde $y_j$ se observó.
+\item Se reemplazan los faltantes de $y_j$ con extracciones de la distribución predictiva del modelo (en la versión múltiple) o con su predicción (en la versión simple).
+\item Se repiten los pasos 2 y 3 durante varias iteraciones.
+\end{enumerate}
+MissForest, que se describe en el Capítulo~\ref{cap:bosques}, tiene exactamente esa estructura con un bosque como modelo condicional de cada variable. La implementación de este trabajo comparte con MICE la idea de ciclar entre variables, y se diferencia en que no genera extracciones aleatorias.
+
+\subsubsection{Contraste de MCAR}
+\citet{little1988} propuso una prueba de la hipótesis de que los datos faltan completamente al azar, que compara las medias de los grupos de filas con el mismo patrón de faltantes. Una prueba así puede rechazar MCAR, pero no puede distinguir MAR de MNAR, porque esa distinción depende de los valores no observados. Esta es la razón por la que, en la práctica, la elección del mecanismo es un supuesto, y por la que un estudio de evaluación debe cubrir varios.
+
+\subsubsection{Métodos generativos recientes}
+Dos familias de modelos generativos se han propuesto para imputar. En la primera, GAIN \citep{yoon2018} entrena un generador que propone valores para las celdas faltantes y un discriminador que intenta distinguir las celdas observadas de las imputadas. En la segunda, los autoencoders variacionales, como MIWAE \citep{mattei2019} y el modelo para datos heterogéneos de \citet{nazabal2020}, aprenden una distribución latente de los datos completos y generan imputaciones por muestreo. Estos modelos producen imputaciones múltiples de manera natural, a un costo de entrenamiento y de ajuste mayor que el de un autoencoder determinista. El DAE de este trabajo es el más simple de la familia y es el que ofrece una relación clara entre su objetivo de entrenamiento y la tarea de imputación. Se deja la comparación con las variantes generativas como trabajo futuro.
+
+\subsection{Ejemplo numérico de MCAR, MAR y MNAR}
+Se considera una variable binaria $y$ (tiene baño: sí o no) con $P(y=\text{sí})=0.8$, y una variable observada $z$ (localidad grande o pequeña) con $P(z=\text{grande})=0.5$, en la que $P(y=\text{sí}\mid z=\text{grande})=0.9$ y $P(y=\text{sí}\mid z=\text{pequeña})=0.7$. Se oculta 20\,\% de los valores de $y$ de tres maneras.
+\begin{description}[leftmargin=2em,style=nextline]
+\item[MCAR.] Cada vivienda tiene probabilidad 0.2 de perder $y$, sin importar nada. Entre las celdas ocultas, $P(y=\text{sí})=0.8$, igual que en la población.
+\item[MAR.] La probabilidad de pérdida es 0.3 en las localidades grandes y 0.1 en las pequeñas. Las celdas ocultas se concentran en localidades grandes (75\,\%), de modo que entre ellas $P(y=\text{sí})=0.75(0.9)+0.25(0.7)=0.85$. Una imputación que ignore $z$ subestimaría esa proporción, y una que la use la corrige porque $z$ siempre se observa.
+\item[MNAR.] La probabilidad de pérdida es 0.1 si $y=\text{sí}$ y 0.4 si $y=\text{no}$. Entre las celdas ocultas, $P(y=\text{sí})=0.8(0.1)/(0.8(0.1)+0.2(0.4))=0.5$. Ningún método que use solo $z$ y los valores observados puede detectar esa diferencia, porque entre los valores observados la proporción de ``sí'' es de 0.8(0.9)/(0.8(0.9)+0.2(0.6))=0.857.
+\end{description}
+El ejemplo muestra que, bajo MNAR, la distribución de lo que falta es distinta de la de lo que se observa, y por qué la exactitud de todos los métodos desciende bajo ese mecanismo en las pruebas de este trabajo.
+
+\subsubsection{Vecinos más cercanos}
+El método de $k$ vecinos más cercanos sustituye el valor faltante por el valor, o por la moda de los valores, de las $k$ unidades más similares que sí lo tienen. Exige calcular distancias entre filas con variables de distintos tipos y su costo crece con el cuadrado del número de filas, lo cual lo hace poco práctico con decenas de millones de registros.
+
+\subsubsection{Métodos basados en aprendizaje automático}
+En años recientes se han usado modelos de aprendizaje supervisado para imputar. Cada variable con faltantes se trata como variable respuesta y las demás como predictoras. El bosque aleatorio, en la forma de MissForest \citep{stekhoven2012}, es un ejemplo. Otro enfoque entrena una red neuronal que reconstruye las celdas ocultas de un registro a partir de las celdas visibles; los autoencoders con eliminación de ruido se aplican de esta manera \citep{gondara2018}. Los dos enfoques se detallan en los Capítulos~\ref{cap:redes} y~\ref{cap:bosques}.
+
+\subsection{Criterios para elegir un método}
+La elección entre los métodos anteriores depende de cuatro factores. El primero es el tipo de datos: las variables categóricas de alta dimensión conjunta, como las 283 categorías de este trabajo, descartan los modelos paramétricos conjuntos. El segundo es la escala: con decenas de millones de filas, los métodos con costo cuadrático, como los vecinos más cercanos, son inviables. El tercero es la finalidad: si el objetivo es estimar parámetros con errores estándar válidos, se requiere imputación múltiple; si es completar la tabla con la mejor estimación de cada celda, basta la imputación simple. El cuarto es la coherencia: los métodos que imputan una variable a la vez, sin considerar las demás, pueden producir combinaciones imposibles. Los dos modelos de este trabajo, el bosque y la red, cumplen los tres primeros criterios; la red satisface mejor el cuarto, porque predice todas las variables a la vez.
+
+\subsection{Imputación y exactitud: el límite de la información}
+Una pregunta frecuente es qué exactitud puede esperarse de una imputación. La teoría de la clasificación proporciona un límite. Sea $\mathbf{x}$ el conjunto de variables que acompañan a la celda faltante $y$. El clasificador óptimo asigna a $y$ la categoría con mayor probabilidad condicional $P(y=c\mid\mathbf{x})$, y su exactitud es
+\begin{equation}
+\text{Exactitud}^{*}=\mathbb{E}_{\mathbf{x}}\Big[\max_c P(y=c\mid\mathbf{x})\Big].
+\end{equation}
+Ningún método, con cualquier cantidad de datos y de capacidad de cómputo, supera esa cifra, conocida como complemento del error de Bayes. Si la variable $y$ es casi independiente de las demás variables, $\max_c P(y=c\mid\mathbf{x})$ se aproxima a $\max_c P(y=c)$ y la exactitud óptima se aproxima a la de la moda. Si $y$ se deduce de otras variables (por ejemplo, un indicador que es consecuencia lógica de otro), la exactitud óptima se acerca a 100\,\%.
+
+La consecuencia es que una exactitud global de 90\,\% no es alcanzable en cualquier tabla. Depende de cuánta información sobre cada variable contienen las otras. El criterio para valorar una imputación no es la exactitud absoluta, sino su diferencia respecto de la que se obtendría sin información (la moda) y respecto de la que se obtiene con los métodos tradicionales. El Capítulo~\ref{cap:discusion} aplica este razonamiento a los resultados.
+
+\subsection{Métricas de evaluación}
+\subsubsection{Variables categóricas}
+Sea $\mathcal{M}$ el conjunto de celdas ocultas de una variable categórica, con $|\mathcal{M}|$ elementos, valor verdadero $y_i$ y valor imputado $\hat{y}_i$.
+
+\paragraph{Exactitud.}
+Proporción de celdas ocultas cuya categoría imputada coincide con la verdadera:
+\begin{equation}
+\text{Exactitud}=\frac{1}{|\mathcal{M}|}\sum_{i\in\mathcal{M}}\mathbf{1}[\hat{y}_i=y_i].
+\end{equation}
+La exactitud global se calcula como media ponderada por el número de celdas ocultas de cada variable (micropromedio), de modo que las variables con más celdas pesan más. En este trabajo ese valor se denomina \emph{exactitud de categóricas}.
+
+\paragraph{Precisión, exhaustividad y F1.}
+Para cada categoría $c$ de una variable se definen los verdaderos positivos $TP_c$, los falsos positivos $FP_c$ y los falsos negativos $FN_c$:
+\begin{equation}
+\text{Precisión}_c=\frac{TP_c}{TP_c+FP_c},\qquad
+\text{Exhaustividad}_c=\frac{TP_c}{TP_c+FN_c},\qquad
+F1_c=\frac{2\,\text{Precisión}_c\,\text{Exhaustividad}_c}{\text{Precisión}_c+\text{Exhaustividad}_c}.
+\end{equation}
+El promedio macro es la media simple de las métricas de todas las categorías de la variable, sin ponderar por su frecuencia \citep{powers2011}. Una variable con una categoría dominante puede tener una exactitud alta y un F1 macro bajo, porque un método que siempre predice la moda acierta casi siempre pero nunca reconoce las categorías minoritarias. Por esa razón el F1 macro complementa a la exactitud. En el presente trabajo el F1 macro global es la media de los F1 macro de las variables categóricas.
+
+\paragraph{Mejora respecto de la moda.}
+Diferencia, en puntos porcentuales, entre la exactitud del método y la exactitud que habría obtenido la moda de entrenamiento sobre las mismas celdas:
+\begin{equation}
+\Delta=\text{Exactitud}_{\text{método}}-\text{Exactitud}_{moda}.
+\end{equation}
+
+\subsubsection{Variables numéricas}
+Para una variable numérica con valores verdaderos $y_i$ e imputados $\hat{y}_i$ en las celdas ocultas se utilizan las métricas siguientes, calculadas sobre la variable estandarizada (media 0 y desviación estándar 1 con los datos de entrenamiento, previa transformación logarítmica cuando corresponde):
+\begin{align}
+\text{RMSE}&=\sqrt{\frac{1}{|\mathcal{M}|}\sum_{i\in\mathcal{M}}(\hat{y}_i-y_i)^2},\\
+\text{MAE}&=\frac{1}{|\mathcal{M}|}\sum_{i\in\mathcal{M}}|\hat{y}_i-y_i|,\\
+R^2&=1-\frac{\sum_{i\in\mathcal{M}}(\hat{y}_i-y_i)^2}{\sum_{i\in\mathcal{M}}(y_i-\bar{y})^2}.
+\end{align}
+El coeficiente $R^2$ mide la fracción de la varianza de los valores ocultos que explica la imputación. Toma el valor 1 cuando la imputación es perfecta y el valor 0 cuando equivale a imputar la media de las celdas ocultas. Puede ser negativo cuando la imputación es peor que esa media. Un $R^2$ negativo en los métodos tradicionales es esperable: la media de entrenamiento no coincide exactamente con la media de las celdas ocultas, y la imputación por moda o media de un grupo agrega error cuando el grupo es pequeño.
+
+La \emph{mejora de RMSE respecto de la media} se define como
+\begin{equation}
+\text{Mejora}_{\mathrm{RMSE}}=1-\frac{\text{RMSE}_{\text{método}}}{\text{RMSE}_{media}},
+\end{equation}
+donde $\text{RMSE}_{media}$ es el error que se obtendría al imputar la media de entrenamiento (cero en la escala estandarizada). Un valor de 0.32 indica que el error se redujo 32\,\% respecto de imputar la media.
+
+Dado que las variables numéricas de la tabla son enteros (número de cuartos, edad), se calcula además la \emph{proporción de valores exactos}: fracción de celdas ocultas en las que el valor imputado, redondeado y convertido a unidades originales, es idéntico al verdadero.
+
+\subsubsection{Consistencia lógica}
+Una tabla de viviendas cumple reglas entre variables. El número de cuartos usados para dormir no puede superar al total de cuartos, y el valor de MNUMPERS no puede superar al de NUMPERS (número de personas). Se mide el porcentaje de filas en las que, después de imputar, una regla no se cumple, considerando únicamente las filas en las que ambos valores existen. Este indicador no depende del valor verdadero y revela si el método genera combinaciones imposibles.
+
+\subsection{Ejemplo numérico de las métricas}
+Se supone una variable con tres categorías ($A$, $B$ y $C$) y 100 celdas ocultas, de las cuales 70 son $A$, 20 son $B$ y 10 son $C$. Un método que siempre imputa $A$ acierta 70 celdas: exactitud de 70\,\%. Para la categoría $A$, la precisión es $70/100=0.70$ y la exhaustividad $70/70=1$, de modo que $F1_A=0.82$. Para $B$ y $C$ no hay verdaderos positivos y el $F1$ es 0. El F1 macro es $(0.82+0+0)/3=0.27$. Un segundo método que acierta 60 de las 70 celdas $A$, 14 de las 20 $B$ y 5 de las 10 $C$ tiene una exactitud de 79\,\% y un F1 macro cercano a 0.70. La exactitud sube 9 puntos, mientras que el F1 macro se multiplica por 2.6. El ejemplo muestra por qué la exactitud sola subestima la diferencia entre un método que reconoce las categorías minoritarias y uno que no las reconoce, y por qué en este trabajo se reportan ambas.
+
+De manera análoga, para una variable numérica estandarizada con valores ocultos $(-1,\,0,\,1)$ y una imputación constante igual a $0$, el RMSE es $\sqrt{2/3}=0.82$ y el $R^2$ es $1-2/2=0$. Si se imputara una constante distinta de la media de los valores ocultos, por ejemplo $0.5$, el RMSE aumentaría a $\sqrt{(2.25+0.25+0.25)/3}=0.96$ y el $R^2$ sería negativo ($-0.38$). Esto ocurre con las medias globales y por municipio, que no coinciden con la media de las celdas ocultas.
+
+\subsection{Diseño de evaluación con datos ocultos artificialmente}
+Para evaluar un método de imputación se utiliza el procedimiento siguiente, empleado de manera general en la literatura de imputación \citep{vanbuuren2018,stekhoven2012}.
+\begin{enumerate}
+\item Se selecciona un conjunto de filas cuyos valores están completos (en este trabajo, las filas sin celdas no especificadas).
+\item Se ocultan celdas siguiendo un mecanismo y un nivel de pérdida definidos.
+\item El método imputa las celdas ocultas usando únicamente la información que permanece visible.
+\item Se comparan los valores imputados con los verdaderos, que el investigador conoce.
+\item Se repite con distintos mecanismos y niveles.
+\end{enumerate}
+La ventaja del procedimiento es que permite medir el error con exactitud. Su limitación es que el mecanismo de pérdida real se desconoce y los escenarios simulados constituyen solo una aproximación.
+

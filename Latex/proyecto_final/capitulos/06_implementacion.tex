@@ -1,0 +1,336 @@
+\section{Implementación}\label{cap:implementacion}
+
+El procedimiento se implementó en tres programas en Python que se entregan como archivos adjuntos: \texttt{comun.py}, \texttt{imputacion\_dae.py} e \texttt{imputacion\_rf.py}. Este capítulo explica el propósito de las funciones, las decisiones de diseño y el flujo de ejecución. El código fuente completo se reproduce en el Apéndice~\ref{ap:codigo}.
+
+\subsection{Organización de los programas}
+\texttt{comun.py} reúne todo lo que comparten los dos modelos: lectura del diccionario, validación de la tabla, partición, codificación, perfil geográfico, escenarios de pérdida, métricas, exportación de resultados y aplicación final. Compartir ese código garantiza que la red y el bosque reciban los mismos datos, se evalúen sobre las mismas celdas y se midan con las mismas fórmulas. \texttt{imputacion\_dae.py} contiene lo específico de la red y \texttt{imputacion\_rf.py} lo específico del bosque. Cada programa se ejecuta por etapas desde la línea de comandos, y los parámetros pueden modificarse con la opción \texttt{--set clave=valor} sin editar el archivo. La opción \texttt{--tag} separa los experimentos en subcarpetas.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.8cm and 0.7cm, every node/.style={font=\small}, box/.style={draw,rounded corners,minimum width=2.6cm,minimum height=0.9cm,align=center,fill=blue!6}, arr/.style={-{Stealth[length=2mm]},thick}]
+\node[box] (s1) {info\\perfil};
+\node[box,right=of s1] (s2) {split};
+\node[box,right=of s2] (s3) {prepare};
+\node[box,below=of s3,xshift=-1.7cm] (d1) {DAE\\train};
+\node[box,below=of s3,xshift=1.7cm,fill=red!6] (r1) {RF\\fit};
+\node[box,below=of d1,fill=blue!6] (d2) {DAE\\evaluate};
+\node[box,below=of r1,fill=red!6] (r2) {RF\\evaluate};
+\node[box,below=of d2,xshift=1.7cm,fill=green!8] (c) {comparar\\diagnostico};
+\node[box,below=of c,fill=green!8] (a) {apply\\(tabla completa)};
+\draw[arr](s1)--(s2);\draw[arr](s2)--(s3);
+\draw[arr](s3)--(d1);\draw[arr](s3)--(r1);
+\draw[arr](d1)--(d2);\draw[arr](r1)--(r2);
+\draw[arr](d2)--(c);\draw[arr](r2)--(c);\draw[arr](c)--(a);
+\end{tikzpicture}
+\caption{Flujo de etapas del procedimiento completo.}\label{fig:flujo}
+\end{figure}
+
+\subsection{Programa común}
+
+\subsubsection{Configuración}
+El diccionario \texttt{CFG} define los parámetros del experimento: ruta de la base de datos, nombre de la tabla, rutas de los diccionarios, variables excluidas, lista de variables numéricas, variables logarítmicas, reglas de consistencia, variable guía del MAR (\texttt{TAMLOC}), proporciones de partición, tamaños de cada conjunto, niveles y mecanismos de pérdida, pendiente de los mecanismos MAR y MNAR (1.5), semilla (2026) y memoria asignada a DuckDB (8\,GB).
+
+\subsubsection{Lectura del diccionario: \texttt{cargar\_meta}}
+Esta función lee los dos archivos de Excel y construye la estructura de metadatos que utilizan todas las etapas. Para cada variable extrae, con una expresión regular, los números de la columna de valores únicos, y obtiene así el conjunto de valores permitidos. Resta el código de no especificado para conservar solo las categorías válidas. Con ese conjunto decide qué variables se excluyen automáticamente (las que tienen una categoría válida o ninguna), separa categóricas de numéricas, calcula el número de categorías de cada categórica ($K_j$), el desplazamiento de cada una en la codificación one-hot y el rango válido de cada numérica. Define también cuáles variables son imputables y las dimensiones de la entrada y de la salida de la red. El resultado es el objeto de metadatos que se guarda en \texttt{meta.pkl} y que acompaña a cualquier uso posterior de los modelos.
+
+\subsubsection{Consultas a la base: funciones \texttt{sql\_*}}
+Un grupo de funciones construye consultas SQL a partir de los metadatos. \texttt{sql\_columnas} convierte cada columna a un tipo numérico (entero pequeño para categóricas, doble precisión para numéricas), con conversión que devuelve nulo cuando el valor no es convertible. \texttt{sql\_ne} genera la condición ``el valor es un código de no especificado'' y \texttt{sql\_malo} genera la condición ``tiene valor pero es no especificado o está fuera del diccionario'', que en las numéricas incluye los límites del rango. \texttt{sql\_perfil} las combina para contar, en una sola pasada sobre la tabla, los nulos, los no especificados y los inválidos de cada variable. Hacer esos conteos en la base de datos y no en memoria evita cargar 39.7 millones de filas.
+
+\subsubsection{Lectura por bloques: \texttt{iter\_query}}
+Recorre el resultado de una consulta en bloques de tamaño fijo y entrega cada bloque como una tabla de pandas. Prueba, según la versión de DuckDB instalada, los distintos mecanismos de lectura por lotes. Es la función que permite procesar tablas de decenas de millones de filas con memoria acotada.
+
+\subsubsection{Etapa \texttt{info}}
+Muestra cuántas variables se incluyen, cuántas son categóricas y numéricas, cuáles son imputables, las dimensiones de codificación, el número de filas de la tabla de origen y si faltan columnas del diccionario en la tabla. Es una revisión previa que no escribe nada.
+
+\subsubsection{Etapa \texttt{perfil}}
+Escanea la tabla de origen una vez y guarda, para cada variable, el porcentaje de nulos de pase, de no especificados y de valores inválidos (archivo \texttt{perfil\_variables.csv}). Señala también las variables numéricas cuyo máximo coincide con el máximo del diccionario, porque puede tratarse de un código no especificado no declarado.
+
+\subsubsection{Etapa \texttt{split}}
+Crea la tabla \texttt{tabla\_final} en la base de trabajo. Convierte las columnas al tipo correcto y agrega tres columnas: un identificador secuencial, el número de celdas no especificadas o inválidas por fila (\texttt{n\_ne}) y el grupo de partición (el hash de la llave módulo 100). Calcula la bitácora de validación (\texttt{bitacora\_validacion.csv}) y define tres vistas, entrenamiento, validación y prueba, que solo incluyen las filas con \texttt{n\_ne} menor o igual que el umbral de referencia (cero).
+
+\subsubsection{Codificación: \texttt{df\_a\_arrays}}
+Convierte un bloque de filas en los arreglos \texttt{Xc}, \texttt{Xn} y \texttt{S}. Para una variable categórica busca el valor de cada celda entre las categorías ordenadas con una búsqueda binaria, guarda su índice si coincide, marca el estado 2 si la celda es nula y el estado 1 si tiene un valor que no pertenece al dominio. Para una numérica marca el estado 2 en nulos y el estado 1 en no especificados, fuera de rango o inválidos, aplica $\log(1+x)$ si corresponde y estandariza con la media y la desviación calculadas con el conjunto de entrenamiento. Las celdas que no están observadas quedan en cero.
+
+\subsubsection{Estandarización inversa: \texttt{desescalar}}
+Revierte el procesamiento de una variable numérica: multiplica por la desviación estándar, suma la media, aplica la inversa del logaritmo cuando procede, recorta al rango del diccionario y redondea las variables enteras. Garantiza que un valor imputado sea siempre válido.
+
+\subsubsection{Construcción de la entrada: \texttt{codificar\_entrada}}
+Arma la matriz de entrada de la red a partir de los arreglos compactos. Escribe un 1 en la columna que corresponde a la categoría de cada celda observada, copia los valores estandarizados de las numéricas observadas, añade los indicadores de observada y de pase, y concatena el perfil geográfico. Si se le entrega el estado original de la fila, calcula el perfil con la técnica leave-one-out (se explica más adelante). \texttt{empaquetar\_objetivo} forma la matriz de la respuesta que la función de pérdida necesita: el índice de categoría verdadero, el valor numérico verdadero y el indicador de qué celdas están ocultas. \texttt{decodificar} realiza la operación opuesta con la salida de la red: para cada variable categórica elige la categoría de mayor logit y para las numéricas copia el valor estimado.
+
+\subsubsection{Perfil geográfico}\label{sec:perfilgeo}
+\paragraph{Grupos.}
+\texttt{geo\_indices} asigna a cada vivienda un grupo definido por el municipio (\texttt{CVEGEO}) y el tamaño de localidad (\texttt{TAMLOC}), mediante la clave $\text{CVEGEO}\times10+\text{TAMLOC}$, y un índice de municipio que agrupa los grupos del mismo municipio. Un grupo desconocido recibe el índice 0.
+
+\paragraph{Conteos.}
+\texttt{construir\_geo} recorre todo el conjunto de entrenamiento por bloques y acumula, para cada grupo $g$ y cada categoría $c$ de cada variable $j$, el conteo $C_{g,jc}$ de viviendas observadas, el total de observadas $N_{g,j}$ y, para las numéricas, la suma y el conteo de valores estandarizados. Los conteos del municipio $C_{m,jc}$ y $N_{m,j}$ se obtienen sumando los de sus grupos. Se calcula también la frecuencia global $p_{G,jc}$.
+
+\paragraph{Suavizado.}
+Los grupos pequeños tienen frecuencias inestables. Se suaviza de manera jerárquica, del nivel global al municipio y de este al grupo municipio por tamaño de localidad:
+\begin{align}
+p_{m,jc}&=\frac{C_{m,jc}+\alpha_m\,p_{G,jc}}{N_{m,j}+\alpha_m},\\
+p_{g,jc}&=\frac{C_{g,jc}+\alpha_l\,p_{m,jc}}{N_{g,j}+\alpha_l},
+\end{align}
+con $\alpha_m=\alpha_l=15$. El parámetro $\alpha$ equivale a un número de observaciones ficticias que se aportan desde el nivel superior. Un grupo con pocas viviendas queda cerca de su municipio; un grupo con miles de viviendas se aproxima a su frecuencia observada. Para las numéricas se aplica la misma idea a la media estandarizada.
+
+\paragraph{Vector de perfil.}
+Para cada vivienda se entrega a la red el vector formado por la diferencia $p_{g,jc}-p_{G,jc}$ para las 283 categorías, las seis medias suavizadas de las numéricas y los logaritmos del número de viviendas del municipio y del grupo, divididos entre 10. Se utiliza la diferencia respecto de la frecuencia global y no la frecuencia absoluta, porque centra la señal en cero cuando el grupo no se distingue del país.
+
+\paragraph{Leave-one-out.}
+Si una vivienda de entrenamiento aportó su valor a los conteos del perfil, ese perfil contiene la respuesta que la red debe adivinar, y la red aprendería a leer la respuesta en las columnas del perfil en lugar de inferirla. Esa fuga de información daría buenos resultados en entrenamiento y malos en prueba. Para evitarla, \texttt{geo\_perfil} resta del conteo del grupo y del municipio la contribución de la propia fila, y también quita la fila del conteo del número de viviendas, siempre que se le entregue el estado original. Las filas de validación y de prueba no forman parte de las tablas, por lo que no necesitan esta corrección. Al imputar la tabla completa no se aplica: la celda faltante real tampoco aportó a los conteos, porque las tablas se construyeron con filas de referencia.
+
+\paragraph{Perfil por variable.}
+\texttt{geo\_perfil\_variable} calcula el perfil solo de una variable: $K_j$ columnas para una categórica y una columna para una numérica. Lo usa el bosque, que entrena un modelo distinto por variable.
+
+\paragraph{Línea base por municipio.}
+\texttt{baseline\_municipio\_predicciones} utiliza el mismo perfil suavizado como un clasificador: para cada vivienda y variable toma la categoría de mayor frecuencia suavizada del grupo, y para las numéricas toma la media suavizada del grupo. Corresponde a la imputación tradicional por clases, calculada con la misma información que tienen los modelos y sin ninguna relación entre variables.
+
+\subsubsection{Etapa \texttt{prepare}}
+Esta etapa transforma la base en los arreglos del experimento, en tres pasos.
+\begin{enumerate}
+\item \emph{Estadísticos de entrenamiento.} Primera pasada por bloques sobre el entrenamiento para obtener la media y la desviación estándar de cada numérica (con los valores observados y tras el logaritmo) y los conteos de cada categoría, de los que resulta la moda de cada variable. Se calcula después el perfil geográfico, que recorre una segunda vez el entrenamiento completo.
+\item \emph{Escritura de arreglos.} Segunda pasada, con las filas ordenadas en un orden pseudoaleatorio fijado por la semilla, que escribe \texttt{Xc}, \texttt{Xn}, \texttt{S} y \texttt{G} en archivos de disco mapeados en memoria. El orden aleatorio garantiza que cualquier bloque consecutivo sea una muestra representativa, lo cual permite entrenar con lotes leídos en secuencia.
+\item \emph{Escenarios.} Con el conjunto de prueba, se crean las 15 máscaras de pérdida y se guardan comprimidas. Se registra un resumen en \texttt{info\_prepare.json}.
+\end{enumerate}
+
+\subsubsection{Creación de las máscaras: \texttt{crear\_mascara}}
+Implementa los tres mecanismos de la Sección~\ref{sec:mecanismos_sim}. Calcula primero las celdas elegibles de cada variable imputable y la cuota que corresponde a cada una según el nivel. Para MAR calcula los pesos con la variable guía y para MNAR con el valor de la propia celda. Aplica el muestreo ponderado sin reemplazo y marca las celdas seleccionadas en una matriz booleana. Con el modo de número de celdas, el reparto de la cuota entre variables usa el método del mayor residuo, que asegura que la suma sea exacta.
+
+\subsubsection{Evaluación de un escenario: \texttt{evaluar\_escenario}}
+Recibe el valor verdadero, la máscara y las predicciones de un método, y devuelve dos resultados: una tabla con las métricas por variable y una fila con las métricas globales. En las categóricas calcula exactitud, precisión, exhaustividad y F1 macro con \texttt{scikit-learn}, junto con la exactitud que habría obtenido la moda sobre las mismas celdas. En las numéricas calcula RMSE, MAE y $R^2$ en escala estandarizada, el error en unidades originales, la mejora de RMSE respecto de la media y la proporción de valores exactos. A nivel global, agrega la exactitud ponderada por celdas, el promedio de F1 y el promedio de las métricas numéricas. Calcula luego las violaciones de las reglas con \texttt{violaciones\_reglas}, que reconstruye las variables numéricas en unidades originales con los valores imputados.
+
+\subsubsection{Exportación: \texttt{exportar\_resultados}}
+Guarda los resultados en CSV y en Excel y genera cuatro imágenes: exactitud y mejora de RMSE por nivel y mecanismo, exactitud por variable, métricas de las variables numéricas y una tarjeta con la tabla resumen. \texttt{resumen\_metodos} promedia las métricas de los escenarios de cada método.
+
+\subsubsection{Diagnóstico: \texttt{diagnostico\_resultados}}
+Descompone la exactitud global en las aportaciones de cada variable. Calcula, por variable, la exactitud del método y la de la moda, la mejora en puntos porcentuales y los \emph{puntos que faltan}: lo que esa variable resta a la exactitud global respecto de una meta, definida como
+\begin{equation}
+\text{puntos que faltan}_j=100\cdot\max(0,\;\text{meta}-\text{Exactitud}_j)\cdot w_j,
+\end{equation}
+donde $w_j$ es la fracción de celdas ocultas que corresponde a la variable. Agrupa además las variables en cuatro estratos según la exactitud que obtendría la moda en el conjunto de entrenamiento (menor de 70\,\%, de 70 a 85\,\%, de 85 a 95\,\% y mayor o igual a 95\,\%). La clasificación usa un criterio previo al modelo y no depende de los resultados del método, de modo que el agrupamiento no se ajusta a conveniencia.
+
+\subsubsection{Aplicación a la tabla completa: \texttt{aplicar\_imputacion}}
+Recorre \texttt{tabla\_final} por bloques. En cada bloque identifica las celdas con estado 1 de variables imputables, llama a la función de imputación del modelo y sustituye en la copia de los datos originales solo esas celdas, convertidas a las unidades y categorías originales. Los valores de pase se conservan como nulos. Para cada variable imputable añade una columna booleana \texttt{<variable>\_imputado}, que indica qué celdas fueron estimadas, y una columna con el número de celdas imputadas por fila. Escribe cada bloque en un archivo Parquet y, al terminar, crea una tabla en la base de trabajo que reúne todos los archivos. La marca de celda imputada permite que cualquier análisis posterior excluya o pondere los valores estimados.
+
+\subsubsection{Generador de datos de demostración}
+\texttt{stage\_demo} crea una base sintética con la estructura del diccionario, que se utilizó para probar el flujo completo antes de ejecutarlo sobre los 39.7 millones de filas. No interviene en los resultados.
+
+\subsection{Programa de la red neuronal}
+
+\subsubsection{Generación de lotes: \texttt{esconder\_lote} y \texttt{generador}}
+\texttt{esconder\_lote} recibe un lote de filas y sortea una tasa de ocultamiento uniforme entre el mínimo (10\,\%) y el máximo (50\,\%). Oculta con esa probabilidad cada celda observada de las variables imputables, las marca como faltantes en la copia de entrada y devuelve la entrada codificada y el objetivo. \texttt{generador} entrega lotes indefinidamente: baraja el orden de los bloques consecutivos en cada pasada y desplaza el punto de inicio un número aleatorio de filas, para que los lotes no coincidan entre épocas. Lee del disco de manera secuencial, lo que evita cargar los 4.87\,GB en memoria. \texttt{datos\_validacion} aplica el mismo ocultamiento a las filas de validación con una tasa fija de 30\,\% y sin leave-one-out.
+
+\subsubsection{Función de pérdida: \texttt{crear\_perdida}}
+Implementa la pérdida del Capítulo~\ref{cap:redes}: para cada variable categórica, la entropía cruzada entre sus logits y la categoría verdadera, multiplicada por el indicador de celda oculta; para las numéricas, el error cuadrático multiplicado por el mismo indicador. Divide la suma entre el número de celdas ocultas del lote.
+
+\subsubsection{Arquitectura: \texttt{construir\_dae}}
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[every node/.style={font=\small}, blk/.style={draw,minimum height=0.9cm,align=center,fill=blue!8}, arr/.style={-{Stealth[length=2mm]},thick}]
+\node[blk,minimum width=2.3cm,minimum height=3.2cm] (in) {Entrada\\736};
+\node[blk,minimum width=2cm,minimum height=2.6cm,right=0.8cm of in] (h1) {Densa 1\\ReLU};
+\node[blk,minimum width=2cm,minimum height=1.8cm,right=0.8cm of h1] (h2) {Densa 2\\ReLU};
+\node[blk,minimum width=2cm,minimum height=1cm,right=0.8cm of h2,fill=orange!20] (z) {Latente\\lineal};
+\node[blk,minimum width=2cm,minimum height=1.8cm,right=0.8cm of z] (g2) {Densa 3\\ReLU};
+\node[blk,minimum width=2cm,minimum height=2.6cm,right=0.8cm of g2] (g1) {Densa 4\\ReLU};
+\node[blk,minimum width=2.3cm,minimum height=3.2cm,right=0.8cm of g1,fill=green!10] (out) {Salida\\289};
+\foreach \a/\b in {in/h1,h1/h2,h2/z,z/g2,g2/g1,g1/out}{\draw[arr](\a)--(\b);}
+\node[below=0.3cm of z] {cuello de botella};
+\node[above=0.3cm of h1] {codificador};\node[above=0.3cm of g2] {decodificador};
+\end{tikzpicture}}
+\caption{Arquitectura del autoencoder con eliminación de ruido: el codificador y el decodificador son simétricos, y el cuello de botella tiene activación lineal.}\label{fig:arq}
+\end{figure}
+La red es una pila de capas densas. El codificador aplica una capa de activación ReLU por cada tamaño de la lista \texttt{hidden}, seguidas de la capa del cuello de botella (activación lineal) con la dimensión latente. El decodificador repite las capas del codificador en orden inverso y la capa final, lineal, entrega 289 valores: 283 logits de las categorías y 6 valores numéricos. Se compila con el optimizador Adam y la pérdida descrita. Si los parámetros de abandono y de penalización $L_2$ son positivos, se agregan capas de abandono y regularización.
+
+\subsubsection{Entrenamiento: \texttt{entrenar} y etapa \texttt{train}}
+\texttt{entrenar} fija la semilla, construye el modelo, envuelve el generador en un conjunto de datos de TensorFlow con precarga y ejecuta el ajuste con dos funciones de control: detención temprana con paciencia de 8 épocas, que restaura los mejores pesos, y reducción de la tasa de aprendizaje a la mitad cuando la validación no mejora durante 3 épocas, con un mínimo de $10^{-5}$. La etapa \texttt{train} lee el conjunto de entrenamiento mapeado en disco, carga la validación y entrena una red por cada semilla de la lista (0, 1 y 2). Guarda los pesos de cada una en un archivo \texttt{.weights.h5}, la curva de pérdida en un CSV y los hiperparámetros utilizados en un archivo JSON. En el experimento se fijaron 30 épocas de 3000 pasos y 200,000 filas de validación. Al final grafica las curvas de aprendizaje.
+
+\subsubsection{Búsqueda de hiperparámetros: etapa \texttt{tune}}
+Esta etapa, que no se utilizó en el experimento final, realiza una búsqueda aleatoria con 12 combinaciones del espacio de la Tabla~\ref{tab:hiper_dae}, cada una entrenada hasta 25 épocas con 200\,000 filas de entrenamiento, y guarda la de menor pérdida de validación en \texttt{best\_params\_dae.json}.
+\begin{table}[H]
+\centering\small
+\caption{Espacio de búsqueda de hiperparámetros de la red.}\label{tab:hiper_dae}
+\begin{tabular}{ll}
+\toprule
+Hiperparámetro & Valores explorados\\
+\midrule
+Capas ocultas (\texttt{hidden}) & (128, 64), (256, 128), (512, 256)\\
+Dimensión latente & 16, 32, 64\\
+Tasa de aprendizaje & $3\times10^{-3}$, $10^{-3}$, $5\times10^{-4}$\\
+Abandono & 0, 0.1, 0.2\\
+Penalización $L_2$ & 0, $10^{-5}$, $10^{-4}$\\
+Tamaño de lote & 1024, 2048, 4096\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Imputación: \texttt{imputar\_dae} y \texttt{cargar\_modelos}}
+\texttt{cargar\_modelos} reconstruye la arquitectura a partir del archivo de hiperparámetros utilizados y carga los pesos de cada semilla. \texttt{imputar\_dae} procesa los datos en bloques de 16\,384 filas: codifica la entrada, calcula la salida de cada red del ensamble, promedia las salidas (logits y valores numéricos) y decodifica la categoría de mayor logit en cada variable. El promedio se hace antes de la decisión, de modo que las tres redes votan con su confianza y no con una categoría única.
+
+\subsubsection{Evaluación y aplicación}
+La etapa \texttt{evaluate} recorre los 15 escenarios. En cada uno oculta las celdas de la máscara (estado 1), imputa con el ensamble y evalúa, junto con las dos líneas base. La etapa \texttt{apply} imputa la tabla completa con las tres redes, en bloques, a través de \texttt{aplicar\_imputacion}. La etapa \texttt{diagnostico} llama a la función de diagnóstico de \texttt{comun.py}.
+
+\subsection{Programa del bosque aleatorio}
+
+\subsubsection{Clase \texttt{MissForestMixto}}
+Contiene los 69 bosques, uno por variable imputable.
+\begin{itemize}
+\item \texttt{\_matriz} arma la matriz de predictoras: una sola matriz con los 72 índices de categoría y las 6 variables numéricas. Las celdas de pase se llenan con el valor centinela $-999$ y las celdas faltantes con la moda o con 0 (la media estandarizada), como inicialización.
+\item \texttt{\_modelo} crea el bosque apropiado: un clasificador para las categóricas, con \texttt{sqrt} variables por partición por defecto, y un regresor para las numéricas, con una fracción de variables por partición.
+\item \texttt{fit} entrena los bosques. Calcula el perfil geográfico de cada variable con leave-one-out y ordena las variables de menos a más celdas faltantes. En cada ronda, para cada variable, entrena el bosque con las filas donde esa variable está observada, utilizando como predictoras las otras 77 variables y su perfil geográfico, y reemplaza los valores de relleno de las filas ocultas por las predicciones, para que la siguiente variable las use. Después de la última ronda conserva el bosque de esa ronda.
+\item \texttt{transform} imputa un bloque. Para cada variable, en el mismo orden, predice las celdas faltantes con el bosque correspondiente y sustituye el relleno inicial. Repite el recorrido el número de pasadas fijado, de modo que las predicciones de una variable alimentan a las demás. Redondea y recorta los índices de categoría para obtener valores válidos.
+\end{itemize}
+
+\subsubsection{Datos de entrenamiento: \texttt{matriz\_entrenamiento}}
+Carga las primeras $N$ filas del conjunto de entrenamiento (parámetro \texttt{n\_rf\_train}; $N$ entre 100\,000 y 10 millones en el estudio) y les oculta celdas de manera MCAR con tres tasas, 10, 30 y 50\,\%, cada una aplicada a un tercio de las filas, con la misma función \texttt{crear\_mascara}. Esto replica el sorteo de tasas de la red con un número finito de niveles. Devuelve los estados con celdas ocultas y los estados originales, necesarios para el leave-one-out.
+
+\subsubsection{Etapas}
+La etapa \texttt{tune}, que tampoco se utilizó en el experimento final, realiza seis ensayos aleatorios con 20\,000 filas de entrenamiento y 10\,000 de validación con 30\,\% de celdas ocultas, y puntúa con el promedio de exactitud y mejora de RMSE. La etapa \texttt{fit} entrena y serializa el bosque completo con \texttt{joblib}. La etapa \texttt{evaluate} imputa los 15 escenarios con el bosque, junto con la línea base global, y exporta los resultados con el prefijo \texttt{rf\_}. La etapa \texttt{comparar} concatena los resultados de la red y del bosque y exporta las tablas y figuras con prefijo \texttt{comparacion\_}. La etapa \texttt{apply} imputa la tabla con tope de filas configurable, porque el bosque es lento.
+
+\subsection{Producto de la imputación de la tabla completa}
+La etapa \texttt{apply} lee \texttt{tabla\_final} por bloques de filas y, para cada bloque, reconstruye los arreglos de codificación, identifica las celdas con estado 1 de las variables imputables, llama al modelo y sustituye solo esas celdas. El resultado de cada bloque se escribe en un archivo Parquet (\texttt{parte\_NNNNN.parquet}) con todas las columnas originales, una columna booleana \texttt{<variable>\_imputado} por cada variable imputable y la columna \texttt{n\_celdas\_imputadas}. Al terminar se crea una tabla en la base de trabajo que reúne todos los archivos, con el nombre \texttt{tabla\_imputado\_<etiqueta>} para la red y \texttt{tabla\_imputado\_rf} para el bosque. Antes de repetir la etapa conviene eliminar la carpeta de salida anterior, porque los archivos de una corrida con más bloques no se borran de manera automática. Los valores de pase se conservan como nulos, y la tabla de origen no se modifica.
+
+El bosque admite un tope de filas (\texttt{apply\_max\_rows}, un millón por defecto), pensado para medir el tiempo sin ejecutar la tabla completa. La red procesa siempre toda la tabla.
+
+\subsection{Decisiones de diseño y alternativas descartadas}
+Varias decisiones de la implementación se tomaron entre alternativas posibles. Se enumeran con su justificación para que cada una pueda sustentarse.
+\begin{description}[leftmargin=2em,style=nextline]
+\item[Codificación one-hot frente a vectores de incrustación.] Una capa de incrustación aprende un vector denso por categoría y reduce la dimensión de entrada. Con 72 variables y 283 categorías en total, la codificación one-hot produce una entrada de 283 columnas, que es manejable, y evita una capa adicional con parámetros por variable. Se eligió one-hot por simplicidad y porque la salida de la red necesita de todos modos un logit por categoría.
+\item[No imputar los pases.] Un nulo de pase es información: indica que la pregunta no aplicaba. Imputarlo introduciría valores inexistentes, y excluirlo de la entrada ocultaría esa información. Por eso se codifica con un indicador propio, se conserva en la salida y nunca forma parte de la pérdida ni de la evaluación.
+\item[Pérdida solo en celdas ocultas.] Incluir las celdas visibles diluiría el gradiente con una tarea trivial de copia. Calcular la pérdida únicamente sobre las celdas ocultas alinea el entrenamiento con la tarea de imputación.
+\item[Tasa de ocultamiento variable.] Una tasa única especializaría la red en un nivel de pérdida. El sorteo entre 10 y 50\,\% cubre el intervalo de los escenarios de evaluación, de 5 a 40\,\%, con un margen superior.
+\item[Leave-one-out en el perfil geográfico.] Sin él, el perfil de una fila de entrenamiento contiene su propio valor, y la red aprende a leerlo. El resultado sería un buen desempeño en entrenamiento y una caída en prueba.
+\item[Suavizado jerárquico con $\alpha=15$.] Un grupo con pocas viviendas produce frecuencias extremas (por ejemplo 0 o 1). El suavizado evita esas frecuencias y reduce el ruido. El valor de $\alpha$ se fijó como una cantidad de observaciones ficticias moderada; no se optimizó de manera independiente en este trabajo.
+\item[Filas de referencia para entrenamiento, validación y prueba.] Una fila con un no especificado real carece de valor verdadero en esa celda. Si se usara para entrenar, la celda se trataría como faltante (estado 1) y no aportaría a la pérdida. Para la prueba, un valor verdadero desconocido impediría medir el error. Con la restricción de filas de referencia, la prueba se hace sobre celdas de valor conocido.
+\item[Promedio de logits en el ensamble.] El promedio de las salidas antes de decidir pondera cada red por su confianza. La alternativa de votar con la categoría de cada red descarta esa información.
+\item[Tres semillas.] Un número pequeño de redes captura la mayor parte de la reducción de varianza, y el entrenamiento de cada una es costoso (unos 45 minutos en el equipo del estudio principal). Con más redes la ganancia marginal es decreciente.
+\item[Bosque con muestras de 100,000 a 10 millones de filas.] El bosque necesita cargar la muestra en memoria, por lo que se probaron cuatro tamaños para medir cómo crece su costo. El tamaño completo (27 millones) no se probó.
+\end{description}
+
+\subsection{Esquema de un paso de entrenamiento de la red}
+La Figura~\ref{fig:paso_entrenamiento} resume lo que ocurre en cada una de las 90,000 actualizaciones de la red.
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[node distance=0.55cm and 0.9cm, every node/.style={font=\small}, box/.style={draw,rounded corners,minimum width=2.8cm,minimum height=1cm,align=center,fill=TintLight}, arr/.style={-{Stealth[length=2mm]},thick}]
+\node[box] (a) {Lote de 2048\\filas de disco};
+\node[box,right=of a] (b) {Se sortea la tasa\\$q\sim U(0.10,0.50)$};
+\node[box,right=of b] (c) {Se ocultan celdas\\observadas con prob. $q$};
+\node[box,right=of c] (d) {Codificación\\(736 columnas)};
+\node[box,below=of d] (e) {Red: salida\\de 289 valores};
+\node[box,left=of e] (f) {Pérdida solo en\\celdas ocultas};
+\node[box,left=of f] (g) {Gradiente\\(retropropagación)};
+\node[box,left=of g] (h) {Adam actualiza\\los pesos};
+\draw[arr](a)--(b);\draw[arr](b)--(c);\draw[arr](c)--(d);\draw[arr](d)--(e);\draw[arr](e)--(f);\draw[arr](f)--(g);\draw[arr](g)--(h);
+\end{tikzpicture}}
+\caption{Paso de entrenamiento de la red neuronal.}\label{fig:paso_entrenamiento}
+\end{figure}
+Al final de cada época, es decir, cada 3000 pasos, la red se evalúa en 200\,000 filas de validación con una tasa de ocultamiento fija de 30\,\%. Si la pérdida no mejora, se reduce la tasa de aprendizaje; si no mejora durante 8 épocas, el entrenamiento se detiene y se restauran los mejores pesos.
+
+\subsection{Esquema del cálculo del perfil geográfico}
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[node distance=0.55cm and 0.9cm, every node/.style={font=\small}, box/.style={draw,rounded corners,minimum width=3cm,minimum height=1cm,align=center,fill=TintLight}, arr/.style={-{Stealth[length=2mm]},thick}]
+\node[box] (a) {27\,334\,510 filas\\de entrenamiento};
+\node[box,right=of a] (b) {Conteos por\\grupo y categoría};
+\node[box,right=of b] (c) {Conteos por\\municipio y global};
+\node[box,right=of c] (d) {Suavizado\\jerárquico ($\alpha=15$)};
+\node[box,below=of d] (e) {Perfil: 291\\columnas por fila};
+\node[box,left=of e] (f) {Resta del propio\\aporte (leave-one-out)};
+\node[box,left=of f] (g) {Entrada de la\\red y del bosque};
+\draw[arr](a)--(b);\draw[arr](b)--(c);\draw[arr](c)--(d);\draw[arr](d)--(e);\draw[arr](e)--(f);\draw[arr](f)--(g);
+\end{tikzpicture}}
+\caption{Cálculo del perfil geográfico. El paso de leave-one-out solo se aplica a las filas de entrenamiento.}\label{fig:perfil_geo}
+\end{figure}
+El perfil se calcula una sola vez, en la etapa de preparación, con todas las filas de entrenamiento, y se guarda en los metadatos. Cuando la red o el bosque se entrenan con $N$ filas, el perfil sigue construido con 27\,334\,510 filas, y la corrección de leave-one-out solo se aplica a las $N$ filas que se usan para ajustar el modelo. Para las filas de validación, de prueba y de la tabla real, que no aportaron a los conteos, el perfil se usa sin corrección.
+
+\subsection{Ejemplo ilustrativo de la imputación de una celda}
+El recorrido completo de una celda ayuda a seguir los pasos anteriores. Se considera una vivienda con una celda no especificada en la variable \texttt{HORNO}, de dos categorías.
+\begin{enumerate}
+\item \textbf{Clasificación del estado.} La función de codificación detecta que \texttt{HORNO} contiene un código de no especificado y asigna el estado 1. Las celdas de pase de la vivienda reciben el estado 2 y las restantes el estado 0.
+\item \textbf{Perfil geográfico.} Se localiza el grupo de la vivienda (su municipio y su tamaño de localidad) y se calcula el vector de 291 valores con las frecuencias suavizadas de ese grupo menos las globales. No se aplica leave-one-out, porque la celda faltante no contribuyó a las tablas.
+\item \textbf{Entrada de la red.} Se arma el vector de 736 columnas. En las dos columnas one-hot de \texttt{HORNO} hay ceros, y los indicadores de observada y de pase de esa variable valen cero.
+\item \textbf{Cálculo de la salida.} Cada una de las tres redes calcula 289 valores. Los dos logits de \texttt{HORNO} se promedian entre redes.
+\item \textbf{Decisión.} Se elige la categoría de mayor logit promedio, se traduce al código original de la variable mediante la lista de categorías ordenadas y se escribe en la fila.
+\item \textbf{Marca.} La columna \texttt{HORNO\_imputado} de esa vivienda se coloca en verdadero y se suma uno a \texttt{n\_celdas\_imputadas}.
+\end{enumerate}
+En el bosque el recorrido difiere en el paso 3: la celda y las demás faltantes de la fila se rellenan con la moda o con cero, y el bosque de \texttt{HORNO} las usa, junto con las 77 columnas restantes y el perfil de \texttt{HORNO}, para votar. Se repite en dos pasadas.
+
+\subsection{Memoria y almacenamiento}
+La Tabla~\ref{tab:memoria} reúne el tamaño de los arreglos de cada conjunto. Se calculan a partir de las dimensiones de los archivos generados.
+\begin{table}[H]
+\centering\small
+\caption{Tamaño en disco de los arreglos de cada conjunto.}\label{tab:memoria}
+\begin{tabular}{lrrrrr}
+\toprule
+Conjunto & Filas & \texttt{Xc} (MB) & \texttt{Xn} (MB) & \texttt{S} (MB) & \texttt{G} (MB)\\
+\midrule
+Entrenamiento & 27\,334\,510 & 1\,968 & 656 & 2\,132 & 109\\
+Validación & 200\,000 & 14.4 & 4.8 & 15.6 & 0.8\\
+Prueba & 50\,000 & 3.6 & 1.2 & 3.9 & 0.2\\
+\bottomrule
+\end{tabular}
+\end{table}
+La suma de los cuatro arreglos del entrenamiento (4.87\,GB) cabe en el espacio de disco del equipo, y se lee de manera secuencial, de modo que la memoria de trabajo se limita a unos cuantos lotes. El bosque, en cambio, carga en memoria las $N$ filas de su muestra. El tamaño de los modelos serializados no se registró en el estudio.
+
+\subsection{Hiperparámetros utilizados}
+\begin{table}[H]
+\centering\small
+\caption{Hiperparámetros utilizados en el modelo final.}\label{tab:hiper_usados}
+\begin{tabular}{llll}
+\toprule
+Modelo & Parámetro & Valor & Fuente\\
+\midrule
+DAE & Capas ocultas & \hpHidden & \texttt{best\_params\_dae.json}\\
+DAE & Dimensión latente & \hpLatent & ídem\\
+DAE & Tasa de aprendizaje inicial & \hpLr & ídem\\
+DAE & Tamaño de lote & \hpBatch & ídem\\
+DAE & Abandono & \hpDrop & ídem\\
+DAE & Penalización $L_2$ & \hpLdos & ídem\\
+DAE & Pasos por época & \hpPasos & línea de comandos\\
+DAE & Filas de validación en el entrenamiento & 200\,000 & línea de comandos\\
+DAE & Tasa de ocultamiento & 10 a 50\,\% & \texttt{CFG\_DAE}\\
+DAE & Épocas ejecutadas & hasta 30 (9 con 100\,000 filas) & curvas de aprendizaje\\
+DAE & Semillas del ensamble & 0, 1, 2 & \texttt{CFG\_DAE}\\
+RF & Número de árboles & \hpRFarboles & \texttt{best\_params\_rf.json}\\
+RF & Profundidad máxima & \hpRFprof & ídem\\
+RF & Mínimo por hoja & \hpRFhoja & ídem\\
+RF & Iteraciones de ajuste & \hpRFiter & ídem\\
+RF & Pasadas de imputación & 2 & \texttt{best\_params\_rf.json}\\
+RF & Filas de entrenamiento & 100\,000; 500\,000; 1\,000\,000; 10\,000\,000 & línea de comandos\\
+RF & Tasas de ocultamiento & 10, 30 y 50\,\% & \texttt{CFG\_RF}\\
+\bottomrule
+\end{tabular}
+\end{table}
+Los archivos \texttt{best\_params\_dae.json} y \texttt{best\_params\_rf.json} se escribieron de manera manual con los valores de la Tabla~\ref{tab:hiper_usados}; la etapa \texttt{tune} de cada programa no se ejecutó en el experimento final. Las configuraciones, por tanto, no provienen de una búsqueda y no están optimizadas. Con 3000 pasos por época, lotes de 2048 filas y 30 épocas, cada red realiza 90\,000 actualizaciones y observa 184.3 millones de filas, equivalentes a 6.7 pasadas completas por el conjunto de entrenamiento.
+
+\subsection{Diseño del estudio de escalamiento}\label{sec:diseno_escala}
+Para responder cómo cambia la comparación entre técnicas con el tamaño del conjunto de entrenamiento, se definieron cinco pruebas. Cada una entrena la red con los $N$ primeros registros del conjunto de entrenamiento y, salvo la última, entrena también el bosque con esos mismos registros.
+\begin{table}[H]
+\centering\small
+\caption{Pruebas del estudio de escalamiento.}\label{tab:pruebas}
+\begin{tabular}{clll}
+\toprule
+Prueba & Filas de entrenamiento & Red neuronal & Random Forest\\
+\midrule
+1 & 100\,000 & una semilla & sí\\
+2 & 500\,000 & una semilla & sí\\
+3 & 1\,000\,000 & una semilla & sí\\
+4 & 10\,000\,000 & una semilla & sí\\
+5 & 27\,334\,510 (todas) & tres semillas, ensamble & no\\
+\bottomrule
+\end{tabular}
+\end{table}
+Todas las pruebas comparten la misma preparación de datos, el mismo conjunto de validación (200\,000 filas), el mismo conjunto de prueba (50\,000 filas), las mismas 15 máscaras y los mismos hiperparámetros. La Tabla~\ref{tab:pruebas} muestra por qué la comparación se hace, en cada tamaño, entre modelos que reciben exactamente las mismas filas. En la prueba 5 no se entrenó un bosque: el bosque de 10 millones tardó 4.9 horas en ajustarse y su tiempo crece de manera aproximadamente lineal con el número de filas, lo que sitúa el ajuste con 27 millones en un orden de 13 horas y con una demanda de memoria que no se midió (Sección~\ref{sec:tiempos}).
+
+\paragraph{Presupuesto de entrenamiento de la red.} En todas las pruebas la red se entrena con el mismo presupuesto máximo: 30 épocas de 3000 pasos con lotes de 2048 filas, es decir, 184.3 millones de observaciones de filas. Con conjuntos de entrenamiento pequeños, esa cantidad equivale a muchas pasadas por los mismos datos (1\,843 pasadas con 100\,000 filas) y la detención temprana limita el sobreajuste. Con el conjunto completo equivale a 6.7 pasadas.
+
+\subsection{Orden de ejecución}
+La secuencia de comandos fue la siguiente. Los comandos completos constan en el archivo de historial que se entrega con el documento.
+\begin{enumerate}
+\item \texttt{comun.py info}, \texttt{split} y \texttt{prepare --set n\_train=todo --set n\_val=200000 --set n\_test=50000 --tag final};
+\item escritura manual de \texttt{best\_params\_dae.json} y \texttt{best\_params\_rf.json};
+\item para cada $N$ entre 100\,000, 500\,000, 1\,000\,000 y 10\,000\,000: \texttt{imputacion\_dae.py train --set etiqueta=dae\_$N$ --set train\_rows=$N$ --set epochs=30 --set steps\_per\_epoch=3000 --set val\_rows=200000 --set "seeds\_final=[0]"}, seguido de \texttt{evaluate} y \texttt{diagnostico};
+\item para los mismos $N$: \texttt{imputacion\_rf.py fit --set n\_rf\_train=$N$}, seguido de \texttt{evaluate}, \texttt{diagnostico} y \texttt{comparar};
+\item para $N\in\{100\,000,\,500\,000,\,1\,000\,000\}$: \texttt{imputacion\_rf.py apply}, con el tope de 1\,000\,000 de filas, para medir el tiempo real de imputación del bosque;
+\item prueba 5: \texttt{imputacion\_dae.py train} con \texttt{train\_rows=todo} y \texttt{"seeds\_final=[0,1,2]"}, seguido de \texttt{evaluate} y \texttt{diagnostico}.
+\end{enumerate}
+La evaluación de la red en las pruebas 1 a 4 se realizó con \texttt{"seeds\_final=[0]"}, de modo que cada una usa un solo modelo; en la prueba 5 se evaluó el ensamble de las tres semillas.

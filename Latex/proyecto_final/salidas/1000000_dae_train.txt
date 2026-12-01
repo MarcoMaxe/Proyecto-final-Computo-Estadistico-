@@ -1,0 +1,3 @@
+Entrenando con 1,000,000 filas | 78 variables | entrada 736 | lote 2048 | 3000 pasos por epoca | hasta 30 epocas |
+    perfil geografico: SI
+semilla 0: mejor val_loss = 0.3071 (2569 s)

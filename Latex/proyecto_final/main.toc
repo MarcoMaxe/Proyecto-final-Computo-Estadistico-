@@ -1,0 +1,281 @@
+\contentsline {section}{\numberline {1}Introducción}{1}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Contexto}{1}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Planteamiento del problema}{1}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Justificación}{1}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Antecedentes}{2}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1.5}Pregunta de investigación}{2}{subsection.1.5}%
+\contentsline {subsection}{\numberline {1.6}Objetivo general}{2}{subsection.1.6}%
+\contentsline {subsection}{\numberline {1.7}Objetivos específicos}{2}{subsection.1.7}%
+\contentsline {subsection}{\numberline {1.8}Hipótesis}{3}{subsection.1.8}%
+\contentsline {subsection}{\numberline {1.9}Alcance y limitaciones}{3}{subsection.1.9}%
+\contentsline {subsection}{\numberline {1.10}Organización del documento}{4}{subsection.1.10}%
+\contentsline {section}{\numberline {2}Fundamentos de la imputación de datos}{5}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Datos faltantes: definiciones y notación}{5}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Mecanismos de pérdida}{5}{subsection.2.2}%
+\contentsline {paragraph}{Pérdida completamente al azar (MCAR).}{5}{paragraph*.1}%
+\contentsline {paragraph}{Pérdida al azar (MAR).}{5}{paragraph*.2}%
+\contentsline {paragraph}{Pérdida no al azar (MNAR).}{6}{paragraph*.3}%
+\contentsline {subsubsection}{\numberline {2.2.1}Ignorabilidad}{6}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}Implicaciones para la evaluación}{6}{subsubsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.3}Consecuencias de ignorar o tratar mal los datos faltantes}{6}{subsection.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.1}Eliminación de casos completos}{6}{subsubsection.2.3.1}%
+\contentsline {subsubsection}{\numberline {2.3.2}Distorsión de distribuciones}{6}{subsubsection.2.3.2}%
+\contentsline {subsubsection}{\numberline {2.3.3}Pérdida de relaciones entre variables}{6}{subsubsection.2.3.3}%
+\contentsline {subsection}{\numberline {2.4}Métodos de imputación}{7}{subsection.2.4}%
+\contentsline {subsubsection}{\numberline {2.4.1}Sustitución por una constante}{7}{subsubsection.2.4.1}%
+\contentsline {subsubsection}{\numberline {2.4.2}Sustitución por grupo (hot-deck por clases)}{7}{subsubsection.2.4.2}%
+\contentsline {subsubsection}{\numberline {2.4.3}Regresión e imputación estocástica}{7}{subsubsection.2.4.3}%
+\contentsline {subsubsection}{\numberline {2.4.4}Imputación múltiple}{7}{subsubsection.2.4.4}%
+\contentsline {subsubsection}{\numberline {2.4.5}Máxima verosimilitud y algoritmo EM}{7}{subsubsection.2.4.5}%
+\contentsline {subsubsection}{\numberline {2.4.6}Ecuaciones encadenadas (MICE)}{8}{subsubsection.2.4.6}%
+\contentsline {subsubsection}{\numberline {2.4.7}Contraste de MCAR}{8}{subsubsection.2.4.7}%
+\contentsline {subsubsection}{\numberline {2.4.8}Métodos generativos recientes}{8}{subsubsection.2.4.8}%
+\contentsline {subsection}{\numberline {2.5}Ejemplo numérico de MCAR, MAR y MNAR}{8}{subsection.2.5}%
+\contentsline {subsubsection}{\numberline {2.5.1}Vecinos más cercanos}{9}{subsubsection.2.5.1}%
+\contentsline {subsubsection}{\numberline {2.5.2}Métodos basados en aprendizaje automático}{9}{subsubsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.6}Criterios para elegir un método}{9}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.7}Imputación y exactitud: el límite de la información}{9}{subsection.2.7}%
+\contentsline {subsection}{\numberline {2.8}Métricas de evaluación}{10}{subsection.2.8}%
+\contentsline {subsubsection}{\numberline {2.8.1}Variables categóricas}{10}{subsubsection.2.8.1}%
+\contentsline {paragraph}{Exactitud.}{10}{paragraph*.4}%
+\contentsline {paragraph}{Precisión, exhaustividad y F1.}{10}{paragraph*.5}%
+\contentsline {paragraph}{Mejora respecto de la moda.}{10}{paragraph*.6}%
+\contentsline {subsubsection}{\numberline {2.8.2}Variables numéricas}{11}{subsubsection.2.8.2}%
+\contentsline {subsubsection}{\numberline {2.8.3}Consistencia lógica}{11}{subsubsection.2.8.3}%
+\contentsline {subsection}{\numberline {2.9}Ejemplo numérico de las métricas}{11}{subsection.2.9}%
+\contentsline {subsection}{\numberline {2.10}Diseño de evaluación con datos ocultos artificialmente}{12}{subsection.2.10}%
+\contentsline {section}{\numberline {3}Redes neuronales y autoencoders}{13}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Neurona artificial y perceptrón multicapa}{13}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.1}Capacidad de aproximación}{13}{subsubsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.2}Funciones de activación}{13}{subsubsection.3.1.2}%
+\contentsline {paragraph}{Función softmax.}{13}{paragraph*.7}%
+\contentsline {subsection}{\numberline {3.2}Entrenamiento}{13}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}Función de pérdida}{13}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}Retropropagación}{14}{subsubsection.3.2.2}%
+\contentsline {subsubsection}{\numberline {3.2.3}Descenso del gradiente por lotes y Adam}{14}{subsubsection.3.2.3}%
+\contentsline {subsubsection}{\numberline {3.2.4}Época, lote y pasos por época}{14}{subsubsection.3.2.4}%
+\contentsline {subsubsection}{\numberline {3.2.5}Gradiente de la entropía cruzada con softmax}{14}{subsubsection.3.2.5}%
+\contentsline {subsubsection}{\numberline {3.2.6}Número de parámetros}{15}{subsubsection.3.2.6}%
+\contentsline {subsubsection}{\numberline {3.2.7}Retropropagación en una red de dos capas}{15}{subsubsection.3.2.7}%
+\contentsline {subsubsection}{\numberline {3.2.8}Parámetros de la arquitectura utilizada}{15}{subsubsection.3.2.8}%
+\contentsline {subsubsection}{\numberline {3.2.9}Sesgo, varianza y complejidad del modelo}{16}{subsubsection.3.2.9}%
+\contentsline {subsubsection}{\numberline {3.2.10}Reducción de la tasa de aprendizaje}{16}{subsubsection.3.2.10}%
+\contentsline {subsubsection}{\numberline {3.2.11}Tamaño del lote}{16}{subsubsection.3.2.11}%
+\contentsline {subsection}{\numberline {3.3}Generalización y regularización}{16}{subsection.3.3}%
+\contentsline {paragraph}{Conjunto de validación y detención temprana.}{17}{paragraph*.9}%
+\contentsline {paragraph}{Reducción de la tasa de aprendizaje.}{17}{paragraph*.10}%
+\contentsline {paragraph}{Abandono (dropout).}{17}{paragraph*.11}%
+\contentsline {paragraph}{Penalización $L_2$.}{17}{paragraph*.12}%
+\contentsline {paragraph}{Volumen de datos.}{17}{paragraph*.13}%
+\contentsline {subsection}{\numberline {3.4}Autoencoders}{17}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Autoencoders con eliminación de ruido}{17}{subsection.3.5}%
+\contentsline {subsubsection}{\numberline {3.5.1}Por qué el DAE aprende dependencias entre variables}{17}{subsubsection.3.5.1}%
+\contentsline {subsubsection}{\numberline {3.5.2}Pérdida conjunta sobre variables heterogéneas}{18}{subsubsection.3.5.2}%
+\contentsline {subsubsection}{\numberline {3.5.3}Corrupción en datos con pase y faltantes}{18}{subsubsection.3.5.3}%
+\contentsline {subsubsection}{\numberline {3.5.4}Pérdida limitada a las celdas ocultas}{18}{subsubsection.3.5.4}%
+\contentsline {subsubsection}{\numberline {3.5.5}Tasa de corrupción variable}{18}{subsubsection.3.5.5}%
+\contentsline {subsection}{\numberline {3.6}Codificación de variables mixtas}{18}{subsection.3.6}%
+\contentsline {subsection}{\numberline {3.7}Contexto geográfico como entrada}{19}{subsection.3.7}%
+\contentsline {subsection}{\numberline {3.8}Ensamble de redes}{19}{subsection.3.8}%
+\contentsline {subsection}{\numberline {3.9}Búsqueda de hiperparámetros}{19}{subsection.3.9}%
+\contentsline {section}{\numberline {4}Random Forest}{20}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Árboles de decisión}{20}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}Impureza en clasificación}{20}{subsubsection.4.1.1}%
+\contentsline {subsubsection}{\numberline {4.1.2}Impureza en regresión}{20}{subsubsection.4.1.2}%
+\contentsline {subsubsection}{\numberline {4.1.3}Control de la complejidad}{20}{subsubsection.4.1.3}%
+\contentsline {subsubsection}{\numberline {4.1.4}Algoritmo de construcción de un árbol}{20}{subsubsection.4.1.4}%
+\contentsline {subsection}{\numberline {4.2}Bagging}{21}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Bosque aleatorio}{21}{subsection.4.3}%
+\contentsline {subsubsection}{\numberline {4.3.1}Probabilidad de clase}{21}{subsubsection.4.3.1}%
+\contentsline {subsubsection}{\numberline {4.3.2}Propiedades}{21}{subsubsection.4.3.2}%
+\contentsline {subsubsection}{\numberline {4.3.3}Error fuera de bolsa y costo computacional}{21}{subsubsection.4.3.3}%
+\contentsline {subsubsection}{\numberline {4.3.4}Consistencia y propiedades teóricas}{22}{subsubsection.4.3.4}%
+\contentsline {subsubsection}{\numberline {4.3.5}Importancia de variables}{22}{subsubsection.4.3.5}%
+\contentsline {subsubsection}{\numberline {4.3.6}Hiperparámetros y su efecto}{22}{subsubsection.4.3.6}%
+\contentsline {subsection}{\numberline {4.4}Tratamiento de variables categóricas en el bosque}{22}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.5}MissForest}{23}{subsection.4.5}%
+\contentsline {subsubsection}{\numberline {4.5.1}Adaptación a datos con pase y a escala}{23}{subsubsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.6}Hiperparámetros del bosque}{23}{subsection.4.6}%
+\contentsline {subsection}{\numberline {4.7}Comparación conceptual entre el DAE y el bosque}{24}{subsection.4.7}%
+\contentsline {section}{\numberline {5}Datos y diseño experimental}{25}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Fuente de datos}{25}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Diccionario de variables}{25}{subsection.5.2}%
+\contentsline {subsubsection}{\numberline {5.2.1}Selección de variables}{25}{subsubsection.5.2.1}%
+\contentsline {subsubsection}{\numberline {5.2.2}Variables imputables y variables solo predictoras}{25}{subsubsection.5.2.2}%
+\contentsline {subsubsection}{\numberline {5.2.3}Dimensiones de la codificación}{26}{subsubsection.5.2.3}%
+\contentsline {subsubsection}{\numberline {5.2.4}Diccionario completo de variables}{26}{subsubsection.5.2.4}%
+\contentsline {subsection}{\numberline {5.3}Calidad de los datos: bitácora de validación}{30}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Distribución de la dificultad de las variables}{31}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Los tres estados de una celda}{32}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}Conjuntos de entrenamiento, validación y prueba}{32}{subsection.5.6}%
+\contentsline {subsection}{\numberline {5.7}Datos de cada conjunto en disco}{33}{subsection.5.7}%
+\contentsline {subsection}{\numberline {5.8}Diseño de los escenarios de pérdida artificial}{33}{subsection.5.8}%
+\contentsline {subsubsection}{\numberline {5.8.1}Niveles}{33}{subsubsection.5.8.1}%
+\contentsline {subsubsection}{\numberline {5.8.2}Mecanismos}{34}{subsubsection.5.8.2}%
+\contentsline {paragraph}{MCAR.}{34}{paragraph*.21}%
+\contentsline {paragraph}{MAR.}{34}{paragraph*.22}%
+\contentsline {paragraph}{MNAR.}{34}{paragraph*.23}%
+\contentsline {subsubsection}{\numberline {5.8.3}Muestreo ponderado}{34}{subsubsection.5.8.3}%
+\contentsline {subsubsection}{\numberline {5.8.4}Tamaño de los escenarios}{35}{subsubsection.5.8.4}%
+\contentsline {subsection}{\numberline {5.9}Métodos comparados}{35}{subsection.5.9}%
+\contentsline {subsection}{\numberline {5.10}Métricas registradas}{36}{subsection.5.10}%
+\contentsline {subsection}{\numberline {5.11}Reproducibilidad}{36}{subsection.5.11}%
+\contentsline {subsection}{\numberline {5.12}Entorno de cómputo}{36}{subsection.5.12}%
+\contentsline {section}{\numberline {6}Implementación}{37}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Organización de los programas}{37}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Programa común}{37}{subsection.6.2}%
+\contentsline {subsubsection}{\numberline {6.2.1}Configuración}{37}{subsubsection.6.2.1}%
+\contentsline {subsubsection}{\numberline {6.2.2}Lectura del diccionario: \texttt {cargar\_meta}}{38}{subsubsection.6.2.2}%
+\contentsline {subsubsection}{\numberline {6.2.3}Consultas a la base: funciones \texttt {sql\_*}}{38}{subsubsection.6.2.3}%
+\contentsline {subsubsection}{\numberline {6.2.4}Lectura por bloques: \texttt {iter\_query}}{38}{subsubsection.6.2.4}%
+\contentsline {subsubsection}{\numberline {6.2.5}Etapa \texttt {info}}{38}{subsubsection.6.2.5}%
+\contentsline {subsubsection}{\numberline {6.2.6}Etapa \texttt {perfil}}{38}{subsubsection.6.2.6}%
+\contentsline {subsubsection}{\numberline {6.2.7}Etapa \texttt {split}}{38}{subsubsection.6.2.7}%
+\contentsline {subsubsection}{\numberline {6.2.8}Codificación: \texttt {df\_a\_arrays}}{39}{subsubsection.6.2.8}%
+\contentsline {subsubsection}{\numberline {6.2.9}Estandarización inversa: \texttt {desescalar}}{39}{subsubsection.6.2.9}%
+\contentsline {subsubsection}{\numberline {6.2.10}Construcción de la entrada: \texttt {codificar\_entrada}}{39}{subsubsection.6.2.10}%
+\contentsline {subsubsection}{\numberline {6.2.11}Perfil geográfico}{39}{subsubsection.6.2.11}%
+\contentsline {paragraph}{Grupos.}{39}{paragraph*.26}%
+\contentsline {paragraph}{Conteos.}{39}{paragraph*.27}%
+\contentsline {paragraph}{Suavizado.}{39}{paragraph*.28}%
+\contentsline {paragraph}{Vector de perfil.}{40}{paragraph*.29}%
+\contentsline {paragraph}{Leave-one-out.}{40}{paragraph*.30}%
+\contentsline {paragraph}{Perfil por variable.}{40}{paragraph*.31}%
+\contentsline {paragraph}{Línea base por municipio.}{40}{paragraph*.32}%
+\contentsline {subsubsection}{\numberline {6.2.12}Etapa \texttt {prepare}}{40}{subsubsection.6.2.12}%
+\contentsline {subsubsection}{\numberline {6.2.13}Creación de las máscaras: \texttt {crear\_mascara}}{40}{subsubsection.6.2.13}%
+\contentsline {subsubsection}{\numberline {6.2.14}Evaluación de un escenario: \texttt {evaluar\_escenario}}{41}{subsubsection.6.2.14}%
+\contentsline {subsubsection}{\numberline {6.2.15}Exportación: \texttt {exportar\_resultados}}{41}{subsubsection.6.2.15}%
+\contentsline {subsubsection}{\numberline {6.2.16}Diagnóstico: \texttt {diagnostico\_resultados}}{41}{subsubsection.6.2.16}%
+\contentsline {subsubsection}{\numberline {6.2.17}Aplicación a la tabla completa: \texttt {aplicar\_imputacion}}{41}{subsubsection.6.2.17}%
+\contentsline {subsubsection}{\numberline {6.2.18}Generador de datos de demostración}{41}{subsubsection.6.2.18}%
+\contentsline {subsection}{\numberline {6.3}Programa de la red neuronal}{41}{subsection.6.3}%
+\contentsline {subsubsection}{\numberline {6.3.1}Generación de lotes: \texttt {esconder\_lote} y \texttt {generador}}{42}{subsubsection.6.3.1}%
+\contentsline {subsubsection}{\numberline {6.3.2}Función de pérdida: \texttt {crear\_perdida}}{42}{subsubsection.6.3.2}%
+\contentsline {subsubsection}{\numberline {6.3.3}Arquitectura: \texttt {construir\_dae}}{42}{subsubsection.6.3.3}%
+\contentsline {subsubsection}{\numberline {6.3.4}Entrenamiento: \texttt {entrenar} y etapa \texttt {train}}{42}{subsubsection.6.3.4}%
+\contentsline {subsubsection}{\numberline {6.3.5}Búsqueda de hiperparámetros: etapa \texttt {tune}}{43}{subsubsection.6.3.5}%
+\contentsline {subsubsection}{\numberline {6.3.6}Imputación: \texttt {imputar\_dae} y \texttt {cargar\_modelos}}{43}{subsubsection.6.3.6}%
+\contentsline {subsubsection}{\numberline {6.3.7}Evaluación y aplicación}{43}{subsubsection.6.3.7}%
+\contentsline {subsection}{\numberline {6.4}Programa del bosque aleatorio}{43}{subsection.6.4}%
+\contentsline {subsubsection}{\numberline {6.4.1}Clase \texttt {MissForestMixto}}{43}{subsubsection.6.4.1}%
+\contentsline {subsubsection}{\numberline {6.4.2}Datos de entrenamiento: \texttt {matriz\_entrenamiento}}{44}{subsubsection.6.4.2}%
+\contentsline {subsubsection}{\numberline {6.4.3}Etapas}{44}{subsubsection.6.4.3}%
+\contentsline {subsection}{\numberline {6.5}Producto de la imputación de la tabla completa}{44}{subsection.6.5}%
+\contentsline {subsection}{\numberline {6.6}Decisiones de diseño y alternativas descartadas}{44}{subsection.6.6}%
+\contentsline {subsection}{\numberline {6.7}Esquema de un paso de entrenamiento de la red}{45}{subsection.6.7}%
+\contentsline {subsection}{\numberline {6.8}Esquema del cálculo del perfil geográfico}{46}{subsection.6.8}%
+\contentsline {subsection}{\numberline {6.9}Ejemplo ilustrativo de la imputación de una celda}{46}{subsection.6.9}%
+\contentsline {subsection}{\numberline {6.10}Memoria y almacenamiento}{46}{subsection.6.10}%
+\contentsline {subsection}{\numberline {6.11}Hiperparámetros utilizados}{47}{subsection.6.11}%
+\contentsline {subsection}{\numberline {6.12}Diseño del estudio de escalamiento}{47}{subsection.6.12}%
+\contentsline {paragraph}{Presupuesto de entrenamiento de la red.}{48}{paragraph*.40}%
+\contentsline {subsection}{\numberline {6.13}Orden de ejecución}{48}{subsection.6.13}%
+\contentsline {section}{\numberline {7}Resultados}{49}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Síntesis de los resultados}{49}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Entrenamiento de la red}{49}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Comparación principal}{51}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Efecto del tamaño del conjunto de entrenamiento}{53}{subsection.7.4}%
+\contentsline {subsubsection}{\numberline {7.4.1}Variables categóricas}{53}{subsubsection.7.4.1}%
+\contentsline {subsubsection}{\numberline {7.4.2}Variables numéricas}{54}{subsubsection.7.4.2}%
+\contentsline {subsubsection}{\numberline {7.4.3}Consistencia de la ventaja de la red}{56}{subsubsection.7.4.3}%
+\contentsline {subsection}{\numberline {7.5}Resultados por mecanismo y nivel de pérdida}{56}{subsection.7.5}%
+\contentsline {subsubsection}{\numberline {7.5.1}Resultados en cada escenario}{59}{subsubsection.7.5.1}%
+\contentsline {subsubsection}{\numberline {7.5.2}Prueba de signos}{59}{subsubsection.7.5.2}%
+\contentsline {subsection}{\numberline {7.6}Resultados por estrato de variables}{59}{subsection.7.6}%
+\contentsline {subsection}{\numberline {7.7}Resultados por variable}{60}{subsection.7.7}%
+\contentsline {subsubsection}{\numberline {7.7.1}Relación entre la mejora y la exactitud de la moda}{61}{subsubsection.7.7.1}%
+\contentsline {subsubsection}{\numberline {7.7.2}Número de categorías}{61}{subsubsection.7.7.2}%
+\contentsline {subsubsection}{\numberline {7.7.3}Qué variables mejoran con más datos}{62}{subsubsection.7.7.3}%
+\contentsline {subsubsection}{\numberline {7.7.4}Variables difíciles}{63}{subsubsection.7.7.4}%
+\contentsline {subsubsection}{\numberline {7.7.5}Comparación variable por variable}{64}{subsubsection.7.7.5}%
+\contentsline {subsection}{\numberline {7.8}Variables numéricas}{67}{subsection.7.8}%
+\contentsline {subsection}{\numberline {7.9}Consistencia lógica}{70}{subsection.7.9}%
+\contentsline {subsection}{\numberline {7.10}Tiempos de ejecución y costo}{71}{subsection.7.10}%
+\contentsline {subsubsection}{\numberline {7.10.1}Entrenamiento}{71}{subsubsection.7.10.1}%
+\contentsline {subsubsection}{\numberline {7.10.2}Relación entre costo y beneficio}{72}{subsubsection.7.10.2}%
+\contentsline {subsubsection}{\numberline {7.10.3}Registro de las ejecuciones largas}{72}{subsubsection.7.10.3}%
+\contentsline {subsubsection}{\numberline {7.10.4}Imputación en la evaluación}{72}{subsubsection.7.10.4}%
+\contentsline {subsection}{\numberline {7.11}Imputación sobre la tabla real}{74}{subsection.7.11}%
+\contentsline {subsubsection}{\numberline {7.11.1}Bosque aleatorio}{74}{subsubsection.7.11.1}%
+\contentsline {subsubsection}{\numberline {7.11.2}Red neuronal}{74}{subsubsection.7.11.2}%
+\contentsline {subsection}{\numberline {7.12}Verificación de reproducibilidad}{74}{subsection.7.12}%
+\contentsline {subsection}{\numberline {7.13}Resultados completos de la corrida previa}{76}{subsection.7.13}%
+\contentsline {paragraph}{Interpretación de la reproducibilidad.}{82}{paragraph*.96}%
+\contentsline {subsection}{\numberline {7.14}Resultados completos por variable}{84}{subsection.7.14}%
+\contentsline {subsection}{\numberline {7.15}Escalamiento por variable}{86}{subsection.7.15}%
+\contentsline {subsection}{\numberline {7.16}Resultados detallados por tamaño de entrenamiento}{88}{subsection.7.16}%
+\contentsline {subsubsection}{\numberline {7.16.1}Prueba con 100\,000 filas de entrenamiento}{88}{subsubsection.7.16.1}%
+\contentsline {paragraph}{Red neuronal, una semilla.}{88}{paragraph*.97}%
+\contentsline {paragraph}{Random Forest}{94}{paragraph*.104}%
+\contentsline {paragraph}{Interpretación de la prueba.}{99}{paragraph*.113}%
+\contentsline {subsubsection}{\numberline {7.16.2}Prueba con 500\,000 filas de entrenamiento}{99}{subsubsection.7.16.2}%
+\contentsline {paragraph}{Red neuronal, una semilla.}{99}{paragraph*.114}%
+\contentsline {paragraph}{Random Forest}{107}{paragraph*.121}%
+\contentsline {paragraph}{Interpretación de la prueba.}{112}{paragraph*.130}%
+\contentsline {subsubsection}{\numberline {7.16.3}Prueba con 1\,000\,000 de filas de entrenamiento}{112}{subsubsection.7.16.3}%
+\contentsline {paragraph}{Red neuronal, una semilla.}{112}{paragraph*.131}%
+\contentsline {paragraph}{Random Forest}{120}{paragraph*.138}%
+\contentsline {paragraph}{Interpretación de la prueba.}{125}{paragraph*.147}%
+\contentsline {subsubsection}{\numberline {7.16.4}Prueba con 10\,000\,000 de filas de entrenamiento}{125}{subsubsection.7.16.4}%
+\contentsline {paragraph}{Red neuronal, una semilla.}{125}{paragraph*.148}%
+\contentsline {paragraph}{Random Forest}{133}{paragraph*.155}%
+\contentsline {paragraph}{Interpretación de la prueba.}{138}{paragraph*.164}%
+\contentsline {subsubsection}{\numberline {7.16.5}Prueba con 27\,334\,510 filas de entrenamiento}{138}{subsubsection.7.16.5}%
+\contentsline {paragraph}{Red neuronal, ensamble de tres semillas.}{138}{paragraph*.165}%
+\contentsline {paragraph}{Interpretación de la prueba.}{144}{paragraph*.172}%
+\contentsline {subsection}{\numberline {7.17}Resultados por escenario según el tamaño de entrenamiento}{146}{subsection.7.17}%
+\contentsline {section}{\numberline {8}Discusión}{148}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Qué mide la exactitud y qué no mide}{148}{subsection.8.1}%
+\contentsline {paragraph}{Dependencia de la distribución.}{148}{paragraph*.173}%
+\contentsline {paragraph}{Dependencia de la información.}{148}{paragraph*.174}%
+\contentsline {paragraph}{Qué no mide.}{148}{paragraph*.175}%
+\contentsline {subsection}{\numberline {8.2}Por qué la exactitud global no alcanzó la meta de 90\,\%}{148}{subsection.8.2}%
+\contentsline {subsubsection}{\numberline {8.2.1}Variables sin información: \texttt {RADIO} y \texttt {SERV\_TV\_PAGA}}{149}{subsubsection.8.2.1}%
+\contentsline {subsubsection}{\numberline {8.2.2}Categorías poco frecuentes}{149}{subsubsection.8.2.2}%
+\contentsline {subsection}{\numberline {8.3}Por qué un resultado de 85\,\% es mejor que la imputación tradicional}{150}{subsection.8.3}%
+\contentsline {subsubsection}{\numberline {8.3.1}Contribución de la información geográfica y de la relación entre variables}{150}{subsubsection.8.3.1}%
+\contentsline {subsection}{\numberline {8.4}Comparación entre la red y el bosque}{150}{subsection.8.4}%
+\contentsline {subsubsection}{\numberline {8.4.1}Rendimiento a igual cantidad de datos}{151}{subsubsection.8.4.1}%
+\contentsline {subsubsection}{\numberline {8.4.2}El sobreajuste de la red con pocos datos}{151}{subsubsection.8.4.2}%
+\contentsline {subsubsection}{\numberline {8.4.3}Rendimientos decrecientes en ambos modelos}{151}{subsubsection.8.4.3}%
+\contentsline {subsubsection}{\numberline {8.4.4}Variables numéricas}{151}{subsubsection.8.4.4}%
+\contentsline {subsubsection}{\numberline {8.4.5}Hallazgo: el bosque entrenado con 10 millones de filas fue viable}{152}{subsubsection.8.4.5}%
+\contentsline {subsection}{\numberline {8.5}Relación con la literatura}{152}{subsection.8.5}%
+\contentsline {subsection}{\numberline {8.6}Tiempo y costo}{152}{subsection.8.6}%
+\contentsline {subsubsection}{\numberline {8.6.1}Entrenamiento}{152}{subsubsection.8.6.1}%
+\contentsline {subsubsection}{\numberline {8.6.2}Imputación}{152}{subsubsection.8.6.2}%
+\contentsline {subsubsection}{\numberline {8.6.3}Memoria y tamaño de los modelos}{153}{subsubsection.8.6.3}%
+\contentsline {subsection}{\numberline {8.7}Efecto del mecanismo de pérdida}{153}{subsection.8.7}%
+\contentsline {paragraph}{MCAR y MAR.}{153}{paragraph*.177}%
+\contentsline {paragraph}{MNAR.}{153}{paragraph*.178}%
+\contentsline {paragraph}{El nivel en MNAR.}{153}{paragraph*.179}%
+\contentsline {subsection}{\numberline {8.8}Alcance de las reglas de consistencia}{153}{subsection.8.8}%
+\contentsline {subsection}{\numberline {8.9}Verificación de las hipótesis}{154}{subsection.8.9}%
+\contentsline {subsection}{\numberline {8.10}Respuesta a la pregunta de investigación}{154}{subsection.8.10}%
+\contentsline {subsection}{\numberline {8.11}Lecciones del diseño experimental}{154}{subsection.8.11}%
+\contentsline {subsection}{\numberline {8.12}Síntesis de riesgos y medidas de control}{155}{subsection.8.12}%
+\contentsline {subsection}{\numberline {8.13}Amenazas a la validez}{155}{subsection.8.13}%
+\contentsline {paragraph}{Tamaño del conjunto de prueba.}{155}{paragraph*.182}%
+\contentsline {paragraph}{Una semilla por tamaño.}{155}{paragraph*.183}%
+\contentsline {paragraph}{Hiperparámetros fijos.}{155}{paragraph*.184}%
+\contentsline {paragraph}{Comparación de tamaños desiguales.}{155}{paragraph*.185}%
+\contentsline {paragraph}{Presupuesto de entrenamiento de la red.}{155}{paragraph*.186}%
+\contentsline {paragraph}{Datos simulados.}{156}{paragraph*.187}%
+\contentsline {paragraph}{Mecanismos simulados.}{156}{paragraph*.188}%
+\contentsline {paragraph}{Imputación simple e incertidumbre.}{156}{paragraph*.189}%
+\contentsline {paragraph}{Preservación de la estructura multivariada.}{156}{paragraph*.190}%
+\contentsline {paragraph}{Medición incompleta del costo.}{156}{paragraph*.191}%
+\contentsline {paragraph}{Aplicación a los faltantes reales.}{157}{paragraph*.192}%
+\contentsline {subsection}{\numberline {8.14}Implicaciones prácticas}{157}{subsection.8.14}%
+\contentsline {section}{\numberline {9}Conclusiones}{158}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Síntesis de hallazgos}{158}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Cumplimiento de los objetivos}{159}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Recomendaciones}{159}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}Trabajo futuro}{159}{subsection.9.4}%
+\contentsline {subsubsection}{\numberline {9.4.1}Utilidad en análisis posteriores}{160}{subsubsection.9.4.1}%
+\contentsline {section}{Referencias}{161}{subsubsection.9.4.1}%
+\contentsline {section}{\numberline {A}Código fuente en Python}{163}{appendix.A}%
+\contentsline {subsection}{\numberline {A.1}\texttt {comun.py}}{163}{subsection.A.1}%
+\contentsline {subsection}{\numberline {A.2}\texttt {imputacion\_dae.py}}{189}{subsection.A.2}%
+\contentsline {subsection}{\numberline {A.3}\texttt {imputacion\_rf.py}}{196}{subsection.A.3}%

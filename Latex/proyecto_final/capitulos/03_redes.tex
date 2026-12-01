@@ -1,0 +1,180 @@
+\section{Redes neuronales y autoencoders}\label{cap:redes}
+
+\subsection{Neurona artificial y perceptrón multicapa}
+Una neurona artificial calcula una combinación lineal de sus entradas y la transforma con una función de activación no lineal. Dada una entrada $\mathbf{x}\in\mathbb{R}^{d}$, un vector de pesos $\mathbf{w}\in\mathbb{R}^{d}$ y un sesgo $b$, la salida es
+\begin{equation}
+a=\sigma(\mathbf{w}^{\top}\mathbf{x}+b).
+\end{equation}
+Un perceptrón multicapa (MLP) organiza las neuronas en capas. La capa $\ell$ recibe el vector de salida de la capa anterior $\mathbf{h}^{(\ell-1)}$ y produce
+\begin{equation}
+\mathbf{h}^{(\ell)}=\sigma^{(\ell)}\big(\mathbf{W}^{(\ell)}\mathbf{h}^{(\ell-1)}+\mathbf{b}^{(\ell)}\big),\qquad \mathbf{h}^{(0)}=\mathbf{x},
+\end{equation}
+donde $\mathbf{W}^{(\ell)}$ es la matriz de pesos de la capa y $\mathbf{b}^{(\ell)}$ su vector de sesgos. Las capas intermedias se denominan capas ocultas. El conjunto de todos los pesos y sesgos constituye los parámetros $\theta$ de la red.
+
+\subsubsection{Capacidad de aproximación}
+Un MLP con al menos una capa oculta y una activación no lineal adecuada puede aproximar cualquier función continua sobre un dominio compacto con la precisión que se desee, siempre que la capa oculta tenga un número suficiente de neuronas \citep{hornik1989}. El resultado es de existencia y no indica cómo hallar los pesos ni cuántas neuronas se requieren. En la práctica se utilizan varias capas de tamaño moderado, que representan relaciones complejas con menos parámetros que una sola capa muy ancha \citep{goodfellow2016}.
+
+\subsubsection{Funciones de activación}
+La activación empleada en las capas ocultas de la red de este trabajo es la unidad lineal rectificada (ReLU):
+\begin{equation}
+\text{ReLU}(z)=\max(0,z).
+\end{equation}
+La ReLU es barata de calcular y su derivada vale 1 para $z>0$, lo que atenúa el problema del desvanecimiento del gradiente en redes de varias capas \citep{glorot2011}. La capa de salida no usa activación (salida lineal). En las variables categóricas la salida se interpreta como un vector de logits, y la función softmax se aplica dentro de la función de pérdida. En las variables numéricas la salida lineal estima directamente el valor estandarizado.
+
+\paragraph{Función softmax.}
+Para una variable categórica con $K$ categorías, el vector de logits $\mathbf{z}\in\mathbb{R}^K$ se transforma en una distribución de probabilidad:
+\begin{equation}
+\text{softmax}(\mathbf{z})_c=\frac{e^{z_c}}{\sum_{k=1}^{K}e^{z_k}}.
+\end{equation}
+
+\subsection{Entrenamiento}
+\subsubsection{Función de pérdida}
+El entrenamiento busca los parámetros $\theta$ que minimizan una función de pérdida $\mathcal{L}(\theta)$ promediada sobre los datos de entrenamiento. Para una variable categórica la pérdida habitual es la entropía cruzada entre la categoría verdadera $y$ y la distribución predicha $\hat{\mathbf{p}}$:
+\begin{equation}
+\mathcal{L}_{cat}=-\log \hat{p}_{y}.
+\end{equation}
+Para una variable numérica estandarizada se usa el error cuadrático:
+\begin{equation}
+\mathcal{L}_{num}=(\hat{y}-y)^{2}.
+\end{equation}
+La entropía cruzada penaliza con mayor severidad una predicción segura y equivocada que una predicción incierta. Es una regla de puntuación propia: se minimiza, en esperanza, cuando las probabilidades predichas coinciden con las condicionales reales, lo que justifica interpretar la salida como una estimación de $P(y=c\mid\mathbf{x})$.
+
+\subsubsection{Retropropagación}
+La derivada de la pérdida respecto de cada parámetro se obtiene aplicando la regla de la cadena desde la salida hacia la entrada. Este procedimiento, denominado retropropagación \citep{rumelhart1986}, evalúa todos los gradientes con un costo del mismo orden que una pasada hacia adelante. Con el gradiente $\nabla_\theta\mathcal{L}$ se actualizan los parámetros en la dirección que reduce la pérdida.
+
+\subsubsection{Descenso del gradiente por lotes y Adam}
+Calcular el gradiente con todos los datos en cada paso es inviable con decenas de millones de filas. En el descenso del gradiente estocástico por lotes se estima el gradiente con un subconjunto de $B$ filas (el lote) y se actualiza
+\begin{equation}
+\theta\leftarrow\theta-\eta\,\hat{g},\qquad \hat{g}=\frac{1}{B}\sum_{i\in\text{lote}}\nabla_\theta\mathcal{L}_i,
+\end{equation}
+donde $\eta$ es la tasa de aprendizaje. El optimizador Adam \citep{kingma2015} mantiene estimaciones móviles del primer y del segundo momento del gradiente:
+\begin{align}
+m_t&=\beta_1 m_{t-1}+(1-\beta_1)\hat{g}_t,\\
+v_t&=\beta_2 v_{t-1}+(1-\beta_2)\hat{g}_t^{2},\\
+\theta_t&=\theta_{t-1}-\eta\,\frac{\hat{m}_t}{\sqrt{\hat{v}_t}+\epsilon},
+\end{align}
+con $\hat{m}_t=m_t/(1-\beta_1^t)$ y $\hat{v}_t=v_t/(1-\beta_2^t)$ como estimaciones corregidas del sesgo inicial. Cada parámetro recibe así un paso adaptado a la magnitud de su gradiente. Los valores recomendados por los autores son $\beta_1=0.9$, $\beta_2=0.999$ y $\epsilon=10^{-8}$. Adam guarda dos números adicionales por parámetro, de modo que el estado del optimizador triplica el tamaño del archivo de pesos que lo incluye.
+
+\subsubsection{Época, lote y pasos por época}
+Una época es una pasada completa sobre los datos de entrenamiento. Con $n$ filas y lotes de tamaño $B$, una época tiene $\lfloor n/B\rfloor$ pasos. En el experimento se fijó el número de pasos por época en 3000, de modo que una época no es una pasada completa: con lotes de 2048 filas, cada época observa 6.1 millones de filas, es decir, 22\,\% del conjunto de entrenamiento (27,334,510 filas). En 30 épocas la red realiza 90,000 actualizaciones y observa 184.3 millones de filas, equivalentes a 6.7 pasadas completas.
+
+\subsubsection{Gradiente de la entropía cruzada con softmax}
+La combinación de softmax y entropía cruzada tiene un gradiente simple. Sea $\mathbf{z}$ el vector de logits de una variable, $\hat{\mathbf{p}}=\text{softmax}(\mathbf{z})$ y $y$ la categoría verdadera con codificación one-hot $\mathbf{e}_y$. La pérdida $\mathcal{L}=-\log\hat{p}_y$ satisface
+\begin{equation}
+\frac{\partial\mathcal{L}}{\partial z_c}=\hat{p}_c-\mathbf{1}[c=y].
+\end{equation}
+El gradiente es la diferencia entre la probabilidad predicha y la verdadera, y vale cero cuando la red asigna probabilidad 1 a la categoría correcta. Esa propiedad evita que el gradiente se anule cuando la red se equivoca con seguridad, lo cual sí ocurriría con un error cuadrático aplicado a las probabilidades, y explica que la entropía cruzada sea la pérdida habitual en clasificación. Para una variable numérica, con salida lineal $\hat{y}$, el gradiente del error cuadrático es $2(\hat{y}-y)$.
+
+\subsubsection{Número de parámetros}
+Una capa densa con $n_{in}$ entradas y $n_{out}$ salidas tiene $n_{in}n_{out}+n_{out}$ parámetros. Para la arquitectura de este trabajo, con entrada de 736 columnas, capas ocultas de tamaños $(h_1,h_2)$, dimensión latente $L$ y salida de 289 valores, el total es
+\begin{equation}
+P=(736h_1+h_1)+(h_1h_2+h_2)+(h_2L+L)+(Lh_2+h_2)+(h_2h_1+h_1)+(289h_1+289).
+\end{equation}
+Con $h_1=512$, $h_2=256$ y $L=64$ el total es de 821\,601 parámetros, es decir, del orden de cientos de miles, muy inferior al número de filas de entrenamiento (27.3 millones). Cada fila aporta además decenas de celdas a la pérdida, de modo que la proporción de observaciones por parámetro es amplia y el riesgo de memorizar los datos es bajo.
+
+\subsubsection{Retropropagación en una red de dos capas}
+Para fijar ideas, se considera una red con una capa oculta: $\mathbf{h}=\text{ReLU}(\mathbf{W}_1\mathbf{x}+\mathbf{b}_1)$ y $\mathbf{z}=\mathbf{W}_2\mathbf{h}+\mathbf{b}_2$, con pérdida $\mathcal{L}(\mathbf{z},y)$. Sea $\boldsymbol{\delta}_2=\partial\mathcal{L}/\partial\mathbf{z}$ el gradiente en la salida (para entropía cruzada con softmax, $\hat{\mathbf{p}}-\mathbf{e}_y$). La regla de la cadena da
+\begin{align}
+\frac{\partial\mathcal{L}}{\partial\mathbf{W}_2}&=\boldsymbol{\delta}_2\,\mathbf{h}^{\top}, &
+\frac{\partial\mathcal{L}}{\partial\mathbf{b}_2}&=\boldsymbol{\delta}_2,\\
+\boldsymbol{\delta}_1&=\big(\mathbf{W}_2^{\top}\boldsymbol{\delta}_2\big)\odot\mathbf{1}[\mathbf{W}_1\mathbf{x}+\mathbf{b}_1>0], &
+\frac{\partial\mathcal{L}}{\partial\mathbf{W}_1}&=\boldsymbol{\delta}_1\,\mathbf{x}^{\top}.
+\end{align}
+El gradiente de la capa $\ell$ se obtiene del de la capa $\ell+1$ multiplicando por la transpuesta de los pesos y por la derivada de la activación. En la ReLU esa derivada es 1 para las neuronas activas y 0 para las inactivas, de modo que el error solo se propaga por las neuronas que se activaron.
+
+\subsubsection{Parámetros de la arquitectura utilizada}
+La Tabla~\ref{tab:params_capa} detalla los parámetros de cada capa de la red del estudio: entrada de 736 columnas, capas ocultas de 512 y 256 neuronas, cuello de botella de 64 y salida de 289 valores.
+\begin{table}[H]
+\centering\small
+\caption{Parámetros de cada capa de la red neuronal.}\label{tab:params_capa}
+\begin{tabular}{lcrr}
+\toprule
+Capa & Dimensiones & Pesos & Sesgos\\
+\midrule
+Codificador 1 & $736\to512$ & 376\,832 & 512\\
+Codificador 2 & $512\to256$ & 131\,072 & 256\\
+Cuello de botella & $256\to64$ & 16\,384 & 64\\
+Decodificador 1 & $64\to256$ & 16\,384 & 256\\
+Decodificador 2 & $256\to512$ & 131\,072 & 512\\
+Salida & $512\to289$ & 147\,968 & 289\\
+\midrule
+Total & & 819\,712 & 1\,889\\
+\bottomrule
+\end{tabular}
+\end{table}
+El total es de 821\,601 parámetros, que ocupan 3.3\,MB con precisión de 32 bits. Adam guarda dos números adicionales por parámetro, de modo que el archivo de pesos con el estado del optimizador pesa unos 9.9\,MB, tamaño que coincide con el de los archivos de pesos de la corrida previa (9,896,776 bytes). La coincidencia es una verificación independiente de la arquitectura declarada en los hiperparámetros.
+
+\subsubsection{Sesgo, varianza y complejidad del modelo}
+El error de generalización esperado de un modelo se descompone en sesgo al cuadrado, varianza y ruido irreducible \citep{hastie2009}:
+\begin{equation}
+\mathbb{E}\big[(y-\hat{f}(\mathbf{x}))^2\big]=\underbrace{\big(\mathbb{E}\hat{f}(\mathbf{x})-f(\mathbf{x})\big)^2}_{\text{sesgo}^2}+\underbrace{\mathbb{E}\big[(\hat{f}(\mathbf{x})-\mathbb{E}\hat{f}(\mathbf{x}))^2\big]}_{\text{varianza}}+\sigma^2.
+\end{equation}
+Aumentar la capacidad de la red reduce el sesgo y aumenta la varianza. Con pocos datos la varianza domina, y la red memoriza el ruido; con muchos datos la varianza disminuye y una capacidad grande deja de ser un problema. Es el comportamiento que se observa en el estudio de escalamiento: con 100,000 filas la pérdida de validación es mínima en la primera época y luego empeora, mientras que con 500,000 filas o más sigue descendiendo hasta el final del entrenamiento.
+
+\subsubsection{Reducción de la tasa de aprendizaje}
+Cuando la pérdida de validación deja de mejorar, la tasa de aprendizaje se reduce a la mitad. La justificación es que, cerca de un mínimo, el ruido del gradiente por lotes hace que un paso grande oscile alrededor del mínimo sin acercarse. Con un paso menor, la oscilación disminuye y la pérdida baja un poco más. Es el origen de los descensos escalonados en las curvas de aprendizaje.
+
+\subsubsection{Tamaño del lote}
+Un lote mayor reduce la varianza del gradiente estimado, que es proporcional a $1/B$, y aprovecha mejor el hardware, pero cada paso cuesta más. Con lotes de 2,048 filas, la varianza del gradiente es 2048 veces menor que la de un solo ejemplo, y el costo por paso es moderado en CPU. La elección de 2,048 se tomó como un valor intermedio, y no se ajustó.
+
+\subsection{Generalización y regularización}
+Una red con muchos parámetros puede memorizar los datos de entrenamiento y generalizar mal. Se utilizan varias estrategias para controlarlo.
+
+\paragraph{Conjunto de validación y detención temprana.}
+Se reserva un conjunto que no se utiliza para ajustar los pesos. La pérdida sobre ese conjunto se evalúa al final de cada época. Si deja de mejorar durante un número fijo de épocas (la \emph{paciencia}), el entrenamiento se detiene y se restauran los pesos de la mejor época.
+
+\paragraph{Reducción de la tasa de aprendizaje.}
+Cuando la pérdida de validación se estanca, la tasa de aprendizaje se multiplica por un factor menor que 1. Pasos más pequeños permiten afinar el mínimo.
+
+\paragraph{Abandono (dropout).}
+Durante el entrenamiento se anula al azar una fracción de las neuronas de una capa en cada paso \citep{srivastava2014}. Obliga a la red a no depender de neuronas individuales.
+
+\paragraph{Penalización $L_2$.}
+Se suma a la pérdida el término $\lambda\lVert\theta\rVert_2^2$, que desalienta los pesos grandes.
+
+\paragraph{Volumen de datos.}
+La forma más eficaz de reducir el sobreajuste es disponer de más datos. Con 27.3 millones de filas y una red de algunos cientos de miles de parámetros, la relación entre datos y parámetros es alta, y la brecha entre la pérdida de entrenamiento y la de validación se mantiene pequeña (Capítulo~\ref{cap:resultados}).
+
+\subsection{Autoencoders}
+Un autoencoder es una red entrenada para reproducir su entrada. Consta de un codificador $f_\phi$, que transforma la entrada $\mathbf{x}$ en una representación $\mathbf{z}=f_\phi(\mathbf{x})$ de menor dimensión, y de un decodificador $g_\psi$, que reconstruye $\hat{\mathbf{x}}=g_\psi(\mathbf{z})$ \citep{hinton2006}. La dimensión reducida de $\mathbf{z}$ (el cuello de botella) obliga a la red a conservar la estructura de los datos y no a copiar la entrada.
+
+Un autoencoder simple tiene un inconveniente para imputar. Con suficiente capacidad aprende la función identidad y reproduce cada entrada sin extraer relaciones entre variables. Si una celda está vacía en la entrada, no existe un valor que copiar, pero tampoco se entrenó la red para estimarlo.
+
+\subsection{Autoencoders con eliminación de ruido}
+El autoencoder con eliminación de ruido (DAE) corrige esa limitación \citep{vincent2008,vincent2010}. La entrada se corrompe de manera aleatoria, por ejemplo anulando una fracción de sus componentes, y la red se entrena para reconstruir la entrada original sin corromper:
+\begin{equation}
+\min_{\phi,\psi}\;\mathbb{E}_{\mathbf{x},\,\tilde{\mathbf{x}}\sim q(\tilde{\mathbf{x}}|\mathbf{x})}\Big[\ell\big(\mathbf{x},\,g_\psi(f_\phi(\tilde{\mathbf{x}}))\big)\Big],
+\end{equation}
+donde $q(\tilde{\mathbf{x}}\mid\mathbf{x})$ es el proceso de corrupción. Para reconstruir un componente anulado, la red debe inferirlo a partir de los componentes que permanecen visibles, y por tanto aprende las dependencias entre variables. La tarea de entrenamiento coincide con la tarea de imputación: estimar valores ocultos a partir de los valores presentes. \citet{gondara2018} aplicaron esta idea a la imputación y la propusieron como alternativa a los métodos por ecuaciones encadenadas.
+
+\subsubsection{Por qué el DAE aprende dependencias entre variables}
+\citet{vincent2010} interpretan el DAE desde la perspectiva de las variedades: los datos reales ocupan una región de baja dimensión del espacio de entrada, y la corrupción mueve un dato fuera de ella. La red aprende a proyectarlo de vuelta. Para una tabla de viviendas, esa región está definida por las combinaciones de respuestas que ocurren juntas (una vivienda sin drenaje y con piso de tierra es más probable que una con drenaje y piso de tierra y sin electricidad). Reconstruir una celda oculta consiste en llevar la fila a la combinación más plausible, y esa es la operación de imputar. \citet{bengio2013} presentan este criterio como una de las formas de aprender representaciones que capturan la estructura de los datos.
+
+\subsubsection{Pérdida conjunta sobre variables heterogéneas}
+La pérdida suma entropías cruzadas de variables con distinto número de categorías y errores cuadráticos de variables numéricas. Una variable con 15 categorías aporta, en promedio, una entropía cruzada mayor que una binaria, y las numéricas aportan una escala distinta. No se aplicó ponderación: cada celda oculta pesa igual. Esa decisión favorece a las variables con más celdas ocultas y simplifica el entrenamiento, y una ponderación por variable es una extensión posible. En los resultados, las variables numéricas se benefician de compartir la representación interna con las categóricas, como lo muestra su $R^2$ superior al del bosque.
+
+\subsubsection{Corrupción en datos con pase y faltantes}
+La adaptación al problema de esta tesis requiere distinguir tres estados de cada celda: observada, faltante (que se debe imputar) y pase (correcta pero vacía). La corrupción se aplica únicamente a las celdas observadas de las variables imputables, de modo que el estado faltante simula lo que ocurre con un no especificado real. Las celdas de pase no se ocultan ni se predicen en ningún momento; solo se informa a la red de su existencia mediante un indicador.
+
+\subsubsection{Pérdida limitada a las celdas ocultas}
+La reconstrucción de una celda visible es trivial, pues basta copiarla. Si la pérdida incluyera esas celdas, la mayor parte del gradiente provendría de tareas triviales y la señal de las celdas ocultas se diluiría. La pérdida se calcula, por esta razón, solo sobre las celdas que se ocultaron. Sea $\mathcal{H}$ el conjunto de celdas ocultas de un lote, $\mathcal{C}$ las categóricas y $\mathcal{N}$ las numéricas:
+\begin{equation}
+\mathcal{L}=\frac{1}{|\mathcal{H}|}\left[\sum_{(i,j)\in\mathcal{H}\cap\mathcal{C}}\text{CE}\big(y_{ij},\hat{\mathbf{z}}_{ij}\big)+\sum_{(i,j)\in\mathcal{H}\cap\mathcal{N}}(\hat{y}_{ij}-y_{ij})^{2}\right].
+\end{equation}
+
+\subsubsection{Tasa de corrupción variable}
+Si se entrenara con una sola tasa de ocultamiento, la red se especializaría en ese nivel. En la tabla real la proporción de faltantes por fila varía, y en la evaluación se usan niveles de 5 a 40\,\%. Por ello en cada lote se sorteaba una tasa uniforme entre un mínimo y un máximo (10 y 50\,\% en la configuración del experimento). Con ese procedimiento la red se expone a filas con pocos y con muchos datos visibles.
+
+\subsection{Codificación de variables mixtas}
+Las redes procesan vectores numéricos. Las variables categóricas se representan con codificación one-hot: una variable con $K$ categorías ocupa $K$ columnas y la categoría $c$ se codifica con un 1 en la posición $c$ y 0 en las demás. Con ello no se impone un orden artificial entre categorías. Las variables numéricas se estandarizan, tras aplicar $\log(1+x)$ cuando la distribución tiene una cola larga, como el ingreso. La estandarización lleva las variables a una escala comparable, lo cual acelera y estabiliza el entrenamiento.
+
+A la representación de los valores se añaden dos bloques de indicadores binarios de la forma $\mathbf{1}[\text{celda observada}]$ y $\mathbf{1}[\text{celda con pase}]$. Una celda faltante recibe ceros en la representación de su valor y en ambos indicadores, y la red infiere así que su valor es desconocido. Sin esos indicadores, un cero en una columna one-hot sería ambiguo (valor ausente o categoría distinta).
+
+\subsection{Contexto geográfico como entrada}
+Las variables de vivienda dependen del lugar. La frecuencia de una categoría en un municipio, o en las localidades de un cierto tamaño dentro de ese municipio, contiene información que no está en la fila individual. El perfil geográfico incorpora esa información como columnas adicionales de entrada: frecuencia de cada categoría en el grupo menos la frecuencia global, media de cada variable numérica y tamaño del grupo. La construcción exacta, con suavizado y con la técnica leave-one-out para evitar la fuga de la respuesta, se explica en el Capítulo~\ref{cap:implementacion}. La idea se emparenta con la codificación por estadísticos del grupo con suavizado hacia el nivel superior descrita por \citet{micci2001} para variables de alta cardinalidad.
+
+\subsection{Ensamble de redes}
+Dos entrenamientos de la misma arquitectura con semillas distintas convergen a pesos diferentes, y sus errores no coinciden por completo. Promediar las salidas de varias redes reduce la varianza de la predicción sin aumentar el sesgo \citep{hastie2009}. En el experimento se entrenaron tres redes (semillas 0, 1 y 2) y se promediaron sus salidas antes de decidir la categoría.
+
+\subsection{Búsqueda de hiperparámetros}
+Los hiperparámetros, como el número de capas, el tamaño del cuello de botella, la tasa de aprendizaje, el abandono, la penalización $L_2$ y el tamaño de lote, no se aprenden durante el entrenamiento. Su elección puede realizarse con una búsqueda aleatoria, que muestrea combinaciones al azar de un espacio definido y conserva la de menor pérdida de validación. En este trabajo el programa ofrece esa búsqueda, pero los hiperparámetros del experimento final se fijaron de manera manual (Capítulo~\ref{cap:implementacion}). \citet{bergstra2012} mostraron que la búsqueda aleatoria encuentra configuraciones comparables a las de una malla con menos evaluaciones, porque pocos hiperparámetros influyen de manera apreciable en el resultado.

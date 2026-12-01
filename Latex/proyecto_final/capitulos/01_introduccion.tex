@@ -1,0 +1,72 @@
+\section{Introducción}\label{cap:intro}
+
+\subsection{Contexto}
+Las encuestas y los censos de vivienda producen tablas con decenas de variables por registro. En cada tabla de ese tipo una parte de las respuestas queda sin un valor utilizable: la persona entrevistada no supo contestar, la respuesta se registró con un código de ``no especificado'', o el dato capturado cae fuera del dominio permitido por el diccionario de la variable. Esos valores impiden calcular indicadores completos y obligan a tomar una decisión sobre cómo tratarlos antes de cualquier análisis posterior.
+
+Existen tres decisiones posibles: eliminar los registros incompletos, dejar los valores sin especificar como una categoría más, o sustituirlos por un valor estimado. La primera opción reduce el tamaño de la muestra y, cuando la pérdida no es aleatoria, introduce sesgo. La segunda mezcla en una sola categoría información que no existe con información real. La tercera, denominada imputación, conserva todos los registros y permite aprovechar la relación entre las variables para estimar el valor ausente.
+
+Durante el proyecto se estudia la imputación sobre una tabla de viviendas de gran tamaño: 39,699,242 registros y 78 variables incluidas en el modelo. La magnitud de la tabla condiciona el diseño. Los programas deben leer los datos por bloques, los métodos deben escalar a decenas de millones de filas, y la evaluación debe realizarse con un procedimiento que permita medir el error de manera objetiva aunque los valores verdaderamente faltantes no se conozcan.
+
+\subsection{Planteamiento del problema}
+Cuando un valor falta de verdad, su valor real se desconoce y no es posible medir si la imputación fue correcta. Por esta razón la evaluación de un método de imputación requiere un diseño experimental propio: se toma una parte de la tabla en la que todos los valores están presentes, se ocultan celdas elegidas de manera controlada, se imputan y se comparan las estimaciones con los valores originales.
+
+El problema que aborda este trabajo se formula de la manera siguiente. Dada una tabla de viviendas con variables categóricas y numéricas, con valores nulos que representan preguntas que no aplican (``pase'') y con códigos de no especificado que representan información perdida, se busca un método que estime los valores perdidos con una exactitud superior a la de la imputación tradicional, que sea coherente con las reglas lógicas entre variables y que pueda aplicarse a la tabla completa.
+
+La meta de exactitud fijada al inicio del proyecto fue de 90 a 95\,\% en las variables categóricas. En el desarrollo del trabajo se verificó que esa cifra depende de la información contenida en las demás variables, y no solo del método. El Capítulo~\ref{cap:discusion} examina ese punto con detalle.
+
+\subsection{Justificación}
+Las variables de vivienda describen materiales de construcción, servicios, equipamiento y condiciones de tenencia. Con frecuencia se usan para construir índices de rezago y de bienestar. Una imputación que se limita a la moda global asigna a todas las viviendas la categoría más frecuente, lo cual distorsiona las distribuciones y elimina la relación entre variables. Un método que utiliza la estructura de dependencia entre las variables y el contexto geográfico puede reproducir mejor tanto los valores individuales como las distribuciones.
+
+La comparación entre una red neuronal y un bosque aleatorio resulta de interés práctico. El bosque aleatorio es el método de aprendizaje automático más difundido para datos tabulares mixtos y cuenta con una variante específica para imputación, MissForest \citep{stekhoven2012}. La red neuronal de tipo autoencoder con eliminación de ruido \citep{vincent2008,vincent2010} permite imputar todas las variables con un solo modelo y se adapta con naturalidad a conjuntos de datos de gran tamaño, porque se entrena con lotes sucesivos. Establecer cuál de los dos ofrece mejores resultados sobre la misma tabla, bajo las mismas condiciones y con las mismas métricas, constituye una aportación verificable.
+
+\subsection{Antecedentes}
+La imputación de datos faltantes cuenta con una literatura extensa. Los textos de referencia son los de \citet{littlerubin2019}, que desarrolla la teoría de la inferencia con datos incompletos, y de \citet{vanbuuren2018}, que describe la imputación múltiple por ecuaciones encadenadas y su uso práctico. \citet{schafergraham2002} revisaron las razones por las que los métodos de eliminación de casos y de sustitución por una constante resultan inadecuados en la mayoría de las aplicaciones.
+
+Entre los métodos basados en aprendizaje automático, \citet{stekhoven2012} propusieron MissForest, que se ha utilizado como referencia en numerosas comparaciones por su aplicabilidad a datos de tipo mixto sin supuestos de distribución. En el ámbito de las redes neuronales, \citet{gondara2018} adaptaron el autoencoder con eliminación de ruido \citep{vincent2008} a la imputación y lo propusieron como alternativa a la imputación por ecuaciones encadenadas en conjuntos de datos con muchas variables.
+
+Los trabajos anteriores se evalúan, por lo general, sobre conjuntos de datos de miles o cientos de miles de filas. La combinación de un conjunto de decenas de millones de filas, variables categóricas de alta cardinalidad conjunta, valores de pase que no deben imputarse y un contexto geográfico explícito plantea requisitos de escala y de diseño que se abordan en este trabajo. La aportación específica consiste en comparar, bajo un mismo diseño de evaluación con tres mecanismos de pérdida, un modelo de redes neuronales y un bosque aleatorio con dos métodos tradicionales de referencia.
+
+\subsection{Pregunta de investigación}
+\begin{quote}
+¿Un autoencoder de eliminación de ruido, entrenado con perfil geográfico, imputa los valores no especificados con mayor exactitud que un bosque aleatorio y que los métodos tradicionales de moda y media, bajo distintos mecanismos y niveles de pérdida, y cómo cambia esa comparación cuando el número de filas de entrenamiento crece de cien mil a decenas de millones?
+\end{quote}
+
+\subsection{Objetivo general}
+Diseñar, implementar y evaluar un procedimiento de imputación basado en un autoencoder de eliminación de ruido y compararlo con un bosque aleatorio de tipo MissForest y con dos métodos tradicionales, utilizando una tabla de viviendas de 39.7 millones de registros.
+
+\subsection{Objetivos específicos}
+\begin{enumerate}[label=\arabic*.]
+\item Describir los fundamentos teóricos de los datos faltantes, de los mecanismos de pérdida y de los métodos de imputación.
+\item Describir el funcionamiento del perceptrón multicapa, del autoencoder con eliminación de ruido y del bosque aleatorio.
+\item Distinguir en la tabla de origen los valores nulos de pase de los códigos de no especificado, y definir qué celdas se imputan.
+\item Construir un perfil geográfico por municipio y tamaño de localidad, calculado sin fuga de información, como entrada adicional de los modelos.
+\item Generar quince escenarios de pérdida artificial (tres mecanismos por cinco niveles) sobre un conjunto de prueba común.
+\item Entrenar la red y el bosque con cinco tamaños de entrenamiento (100\,000, 500\,000, 1 millón, 10 millones y, solo en el caso de la red, la totalidad de las 27\,334\,510 viviendas de referencia) y medir cómo cambian la calidad, el tiempo y el costo.
+\item Medir exactitud, F1, $R^2$, error y violaciones de reglas lógicas de cada método sobre las mismas celdas ocultas.
+\item Explicar por qué la exactitud global no alcanza el 90\,\% y por qué, aun así, el resultado supera a la imputación tradicional.
+\item Medir el tiempo de imputación sobre la tabla real y proyectar el costo de imputar los 39.7 millones de registros con cada técnica.
+\end{enumerate}
+
+\subsection{Hipótesis}
+\begin{description}[leftmargin=2em,style=nextline]
+\item[H1] La red neuronal obtiene una exactitud media mayor que la moda por municipio en variables categóricas, bajo los tres mecanismos de pérdida.
+\item[H2] La red neuronal obtiene un coeficiente $R^2$ positivo en las variables numéricas, mientras que los métodos tradicionales obtienen un $R^2$ menor o igual a cero.
+\item[H3] La red neuronal y el bosque aleatorio presentan menor exactitud bajo el mecanismo no aleatorio que bajo los mecanismos MCAR y MAR.
+\item[H4] La exactitud global de ambos modelos está limitada por las variables cuya moda es baja y cuyo valor no se puede deducir de las demás columnas.
+\item[H5] Al aumentar el número de filas de entrenamiento mejora la calidad de la imputación de ambos modelos, con rendimientos decrecientes, y el costo de entrenamiento del bosque crece con el tamaño mientras que el de la red, con un presupuesto fijo de actualizaciones, no.
+\end{description}
+Los resultados del Capítulo~\ref{cap:resultados} permiten contrastar cada hipótesis. La Tabla~\ref{tab:hipotesis} las resume en el Capítulo~\ref{cap:discusion}.
+
+\subsection{Alcance y limitaciones}
+El estudio se limita a una tabla de viviendas de la EIC2025 expandida con el factor de expansión, con la estructura del diccionario de variables que se describe en el Capítulo~\ref{cap:datos}. Los resultados no se extrapolan a otras fuentes sin una validación propia. Entre las limitaciones principales se encuentran las siguientes.
+\begin{itemize}
+\item Los hiperparámetros de la red y del bosque se fijaron de manera manual y se mantuvieron constantes en todos los tamaños de entrenamiento. No se ejecutó la búsqueda aleatoria que ofrecen los programas, de modo que ninguno de los dos modelos está optimizado.
+\item El conjunto de prueba contiene 50,000 viviendas completas. Aunque ese tamaño produce entre 146,255 y 1,170,172 celdas ocultas por escenario, las celdas de una misma vivienda no son independientes, y las diferencias de pocas décimas de punto entre configuraciones no deben interpretarse como diferencias reales.
+\item El bosque con 27,334,510 filas no se entrenó: el mayor tamaño probado fue de 10 millones, y para el tamaño completo se presenta una proyección.
+\item Las celdas se ocultan sobre filas completas. La proporción de pérdida real de la tabla es mucho menor que los niveles de 5 a 40\,\% utilizados en la evaluación; esos niveles constituyen una prueba de esfuerzo.
+\item Cada celda se imputa con un valor único (imputación simple). No se estima la incertidumbre de la imputación, como lo haría la imputación múltiple.
+\item El mecanismo de pérdida real de la tabla es desconocido. Los tres mecanismos simulados son una aproximación.
+\end{itemize}
+
+\subsection{Organización del documento}
+El Capítulo~\ref{cap:imputacion} presenta los fundamentos de la imputación. El Capítulo~\ref{cap:redes} describe el perceptrón multicapa y el autoencoder con eliminación de ruido. El Capítulo~\ref{cap:bosques} describe los árboles de decisión, el bagging y el bosque aleatorio. El Capítulo~\ref{cap:datos} presenta los datos y el diseño experimental. El Capítulo~\ref{cap:implementacion} explica la implementación de cada etapa. El Capítulo~\ref{cap:resultados} reúne las salidas obtenidas. El Capítulo~\ref{cap:discusion} las interpreta, y el Capítulo~\ref{cap:conclusiones} presenta las conclusiones. El código fuente completo se reproduce en el Apéndice~\ref{ap:codigo} y se entrega también como archivos adjuntos para facilitar su ejecución.

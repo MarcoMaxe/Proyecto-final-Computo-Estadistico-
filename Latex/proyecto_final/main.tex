@@ -1,0 +1,89 @@
+\documentclass[10pt,a4paper]{article}
+\input{preambulo.tex}
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{.05cm}
+\IfFileExists{logo_cimat.png}{\includegraphics[width=0.30\textwidth]{logo_cimat.png}}
+{\fbox{\parbox[c][3cm][c]{0.30\textwidth}{\centering LOGO CIMAT}}}
+
+\vspace{0.8cm}
+{\Large\textcolor{TintDark}{\textbf{Centro de Investigación en Matemáticas, A.C.}}}
+
+\vspace{0.4cm}
+{\large\textcolor{TintCimat}{\textbf{Maestría en Análisis Estadístico y Computación}}}
+
+\vspace{0.8cm}
+{\Huge\textcolor{TintDark}{\textbf{Cómputo Estadístico}}}
+
+\vspace{0.5cm}
+{\LARGE\textcolor{TintCimat}{\textbf{Proyecto final}}}
+
+\vspace{0.8cm}
+\begin{minipage}{0.88\textwidth}\centering
+{\Large\bfseries Imputación multivariada en bases masivas de información habitacional mediante bosques aleatorios y autoencoders con eliminación de ruido}
+\end{minipage}
+
+\vspace{1cm}
+\begin{minipage}{0.80\textwidth}
+\centering
+\textbf{Profesoras}
+
+\vspace{0.2cm}
+Dra. Claudia Andrea Vidales Basurto.
+
+M.C. Flor de María Martínez Sermeño
+
+\vspace{0.6cm}
+\textbf{Integrantes}
+
+\vspace{0.2cm}
+Beatriz Rodríguez Moreno
+
+Laura Miguel Cárdenas
+
+Emma Gabriela Reséndiz Torres
+
+Miguel Alejandro Gallardo Castruita
+
+Oswaldo David Villegas Santiago
+
+Marco Antonio Martínez Gaytán
+\end{minipage}
+
+\vfill
+\textcolor{TintCimat}{\textbf{Aguascalientes, Ags.}}
+
+\vspace{0.2cm}
+5 de diciembre de 2026
+\end{center}
+\end{titlepage}
+
+\pagenumbering{roman}
+\input{capitulos/00_resumen.tex}
+\tableofcontents\clearpage
+\listoffigures\clearpage
+\listoftables\clearpage
+\pagenumbering{arabic}
+\input{capitulos/01_introduccion.tex}
+\input{capitulos/02_imputacion.tex}
+\input{capitulos/03_redes.tex}
+\input{capitulos/04_bosques.tex}
+\input{capitulos/05_datos.tex}
+\input{capitulos/06_implementacion.tex}
+\input{capitulos/07_resultados.tex}
+\input{capitulos/08_discusion.tex}
+\input{capitulos/09_conclusiones.tex}
+\clearpage
+\bibliographystyle{apalike}
+\addcontentsline{toc}{section}{Referencias}
+\bibliography{referencias}
+\clearpage
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\titleformat{\section} {\Large\bfseries\color{TintDark}} {Apéndice \thesection.}{0.7em}{} 
+% Único apéndice: código fuente completo
+ \input{capitulos/10_codigo_python.tex}
+  \end{document}

@@ -1,0 +1,42 @@
+=== Diagnostico de DAE (66 variables categoricas) ===
+Accuracy global: 84.2%   |   solo con la moda: 76.5%   |   meta: 90%
+  Variables con accuracy >= 95%          :  13  (23.4% de las celdas)
+  Variables con accuracy entre 85% y 95% :  18  (24.2% de las celdas)
+  Variables con accuracy menos de 85%    :  35  (52.4% de las celdas)
+  Variables donde la imputacion casi NO mejora a la moda (< 1 punto): 15 (26.4% de las celdas)
+  Accuracy solo en variables donde la moda NO basta (moda < 95%): 79.9%
+
+Accuracy por estrato (variables agrupadas segun la accuracy de la moda en train, criterio previo al modelo):
+    estrato  variables  pct_celdas  accuracy_DAE  accuracy_moda  mejora_pp
+ moda < 70%         23        31.9          73.8           60.6       13.2
+moda 70-85%         23        32.8          84.2           75.2        8.9
+moda 85-95%         12        20.9          90.7           88.7        2.1
+moda >= 95%          8        14.4          97.9           97.0        1.0
+
+Variables que mas alejan al accuracy global de la meta (puntos que faltan):
+    variable  accuracy  accuracy_moda  mejora_pp  puntos_que_faltan
+       RADIO     0.552          0.400     15.170              0.626
+    AUTOPROP     0.671          0.627      4.413              0.412
+ SEPARACION4     0.679          0.368     31.104              0.397
+       HORNO     0.686          0.405     28.118              0.385
+     CLAVIVP     0.703          0.577     12.637              0.355
+SERV_TV_PAGA     0.706          0.726     -2.021              0.349
+ COMPUTADORA     0.713          0.688      2.502              0.336
+ SEPARACION1     0.725          0.673      5.222              0.314
+    TELEFONO     0.738          0.744     -0.581              0.291
+ FORMA_ADQUI     0.667          0.312     35.587              0.276
+    LAVADORA     0.748          0.651      9.732              0.274
+  ESCRITURAS     0.677          0.664      1.333              0.264
+
+Accuracy segun mecanismo y nivel de faltantes (promedio):
+mecanismo    MAR   MCAR   MNAR
+nivel_txt
+5%         0.879  0.872  0.744
+10%        0.877  0.871  0.767
+20%        0.874  0.869  0.787
+30%        0.869  0.866  0.795
+40%        0.863  0.864  0.803
+  Promedio MCAR + MAR: 87.0%
+  Promedio MNAR: 77.9%
+
+Guardado: dae_100k_diagnostico.png y dae_100k_diagnostico_variables.csv en data\final\resultados

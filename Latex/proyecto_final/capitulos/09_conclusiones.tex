@@ -1,0 +1,63 @@
+\section{Conclusiones}\label{cap:conclusiones}
+
+\subsection{Síntesis de hallazgos}
+\begin{enumerate}
+\item Se diseñó e implementó un procedimiento completo de imputación sobre una tabla de 39,699,242 viviendas y 78 variables. El procedimiento distingue los nulos de pase, que se conservan, de los códigos de no especificado y los valores inválidos, que se imputan. Se midieron cinco pruebas de entrenamiento y quince escenarios de pérdida sobre un conjunto de prueba común.
+\item El ensamble de tres autoencoders entrenado con las 27\,334\,510 filas alcanzó una exactitud de \accDaeTodo\,\% en variables categóricas y un $R^2$ de \rdDaeTodo{} en numéricas. El mejor bosque (10 millones de filas) alcanzó \accRfDiez\,\% y \rdRfDiez. La moda por municipio obtuvo \accMun\,\% y \rdMun, y la moda global \accGlob\,\% y \rdGlob. La red comete \redGlob\,\% menos errores que la moda global y \redMun\,\% menos que la moda por municipio.
+\item A igual número de filas de entrenamiento, la red superó al bosque en exactitud, F1 macro, $R^2$ y mejora de RMSE en los cuatro tamaños comparados. Con 500\,000 filas o más, la superó en los 15 escenarios. La ventaja en exactitud fue de 0.6 a 1.2 puntos, y en $R^2$ de 0.2 a 0.4.
+\item El aumento del tamaño de entrenamiento mejoró poco la calidad de ambos modelos. Con 100 veces más filas, la exactitud de la red aumentó 0.8 puntos y la del bosque 0.3. Una red entrenada con 100\,000 filas (\accDaeCien\,\%) igualó al bosque entrenado con 10 millones (\accRfDiez\,\%).
+\item El costo de entrenamiento del bosque creció con el tamaño: 2.1 minutos con 100\,000 filas y 4.92 horas con 10 millones, con un exponente de ajuste de \expRF. El de la red fue de unos 43 minutos con el presupuesto fijo de actualizaciones. El bosque de 10 millones fue viable en un equipo de 64\,GB, de modo que no se concluye que el bosque no pueda entrenarse con tantos registros.
+\item En la evaluación, la red imputó entre 6.6 y 10.3 veces más rápido que el bosque (una sola red) y 4 veces más rápido (ensamble de tres). En la tabla real, el bosque imputó en unos 75 segundos por 1.08 millones de filas, con una proyección de \applyRFproy{} para toda la tabla. El tiempo de imputación completa de la red se midió en otro equipo y no es comparable.
+\item Ninguna técnica ni tamaño alcanzó la meta de 90\,\% de exactitud global. La red superó el 90\,\% en las variables con moda de 85\,\% o más. En las variables con moda baja, que reúnen 64.7\,\% de las celdas, la exactitud fue de 75.2 y 85.0\,\%. Dos modelos de naturaleza distinta tuvieron exactitudes por variable casi idénticas (correlación de 0.983) y cien veces más datos casi no cambiaron el resultado, lo cual es compatible con un límite impuesto por la información de las columnas.
+\item La red superó a las dos modas en los tres mecanismos y los cinco niveles. Bajo un mecanismo no aleatorio, la exactitud de la red desciende a 79.1\,\%, y su ventaja sobre la moda es mayor cuando la pérdida es pequeña (15.5 puntos con 5\,\%), que es la situación de la tabla real (0.082\,\% de las celdas).
+\item La red generó imputaciones coherentes con la regla de cuartos para dormir y cuartos totales (0.000\,\% de violaciones), mientras que las modas la violaron en 0.64 y 0.77\,\% de las filas.
+\item El $R^2$ numérico del bosque empeoró al aumentar los datos, de 0.094 a $-0.034$, por efecto de las variables \texttt{CUADORM} y \texttt{TOTCUART}. La causa no se determinó.
+\item Los resultados se reprodujeron en otro equipo y con otro conjunto de prueba (1,000,000 de viviendas) dentro de una décima de punto de exactitud.
+\end{enumerate}
+
+\subsection{Cumplimiento de los objetivos}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.7cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{5.6cm}}
+\toprule
+N.º & Objetivo específico & Dónde se cumple\\
+\midrule
+1 & Fundamentos de datos faltantes, mecanismos y métodos & Capítulo~\ref{cap:imputacion}\\
+2 & Fundamentos del perceptrón, el DAE y el bosque & Capítulos~\ref{cap:redes} y~\ref{cap:bosques}\\
+3 & Distinguir pases de no especificados y definir qué se imputa & Sección~\ref{sec:bitacora} y Capítulo~\ref{cap:datos}\\
+4 & Perfil geográfico sin fuga de información & Sección~\ref{sec:perfilgeo}\\
+5 & Quince escenarios sobre un conjunto de prueba común & Capítulo~\ref{cap:datos}\\
+6 & Entrenar con cinco tamaños de entrenamiento & Sección~\ref{sec:diseno_escala} y Sección~\ref{sec:escala}\\
+7 & Medir exactitud, F1, $R^2$, error y reglas lógicas & Capítulo~\ref{cap:resultados}\\
+8 & Explicar por qué la exactitud no llega a 90\,\% y por qué supera a la imputación tradicional & Capítulo~\ref{cap:discusion}\\
+9 & Medir el tiempo de imputación sobre la tabla real y proyectar el costo & Secciones~\ref{sec:tiempos} y~\ref{sec:apply}\\
+\bottomrule
+\end{tabularx}
+\caption{Cumplimiento de los objetivos específicos.}
+\end{table}
+El objetivo 9 se cumplió de manera parcial: el tiempo de imputación del bosque sobre la tabla real se midió y se proyectó, pero la imputación completa de la red se ejecutó en otro equipo y no se repitió en el del estudio principal.
+
+\subsection{Recomendaciones}
+\begin{itemize}
+\item Utilizar la red para imputar la tabla y conservar las columnas de marca de celda imputada para análisis de sensibilidad. Un entrenamiento con 500\,000 filas ofrece una calidad cercana a la del conjunto completo.
+\item No interpretar la exactitud absoluta de una variable sin compararla con la de su moda. Reportar siempre la mejora sobre la moda y el F1 macro.
+\item Si se requiere inferencia con errores estándar válidos, aplicar imputación múltiple.
+\end{itemize}
+
+\subsection{Trabajo futuro}
+\begin{enumerate}
+\item Ajustar los hiperparámetros por tamaño de entrenamiento y con regularización (abandono y penalización $L_2$) para la red con pocos datos.
+\item Reajustar la profundidad y el mínimo por hoja del bosque, y probar una sola iteración de ajuste, para determinar la causa del deterioro del $R^2$ numérico con el tamaño.
+\item Registrar la memoria máxima y el tamaño de los modelos del bosque, y medir el tiempo de la imputación completa de la red y del bosque en un mismo equipo.
+\item Evaluar cada semilla de la red por separado y calcular intervalos de confianza para las diferencias entre técnicas, con varias máscaras de prueba.
+\item Medir directamente el límite de información, por ejemplo con modelos de gradiente sobre árboles de alta capacidad en las variables difíciles.
+\item Realizar un experimento de ablación de las entradas de la red (sin perfil geográfico, sin indicadores de pase, con un solo modelo).
+\item Extender el procedimiento a imputación múltiple, con salida estocástica de la red o abandono activo en la inferencia.
+\item Validar el procedimiento con datos reales de una encuesta.
+\end{enumerate}
+
+\subsubsection{Utilidad en análisis posteriores}
+El experimento actual evalúa la recuperación directa de las celdas ocultas. Un trabajo posterior deberá determinar si las diferencias entre métodos modifican las conclusiones obtenidas al utilizar la base imputada en análisis estadísticos o predictivos.
+
+La evaluación podría comparar modelos ajustados sobre cada versión imputada y medidos sobre un conjunto intacto reservado. También debería examinar la preservación de medias, varianzas, correlaciones y proporciones por categoría. Esto permitiría establecer si una mejora de uno o dos puntos de exactitud produce una diferencia material en el uso posterior de la información.
+

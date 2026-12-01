@@ -1,0 +1,85 @@
+\contentsline {table}{\numberline {1}{\ignorespaces Parámetros de cada capa de la red neuronal.}}{16}{table.caption.8}%
+\contentsline {table}{\numberline {2}{\ignorespaces Espacio de búsqueda de hiperparámetros que ofrece el programa para el bosque aleatorio.}}{23}{table.caption.14}%
+\contentsline {table}{\numberline {3}{\ignorespaces Comparación conceptual de los dos modelos de imputación.}}{24}{table.caption.15}%
+\contentsline {table}{\numberline {4}{\ignorespaces Rango válido y código de no especificado de las variables numéricas.}}{26}{table.caption.16}%
+\contentsline {table}{\numberline {5}{\ignorespaces Estructura del vector de entrada de la red neuronal.}}{26}{table.caption.17}%
+\contentsline {table}{\numberline {6}{\ignorespaces Variables del diccionario y papel que desempeñan en el experimento.}}{26}{table.6}%
+\contentsline {table}{\numberline {7}{\ignorespaces Valores válidos de cada variable según el diccionario (texto truncado a 95 caracteres).}}{28}{table.7}%
+\contentsline {table}{\numberline {8}{\ignorespaces Variables con mayor porcentaje de no especificados en la bitácora de validación.}}{31}{table.caption.18}%
+\contentsline {table}{\numberline {9}{\ignorespaces Tamaño de los conjuntos utilizados.}}{33}{table.caption.20}%
+\contentsline {table}{\numberline {10}{\ignorespaces Pesos de selección del mecanismo MAR para distintos valores de la variable guía (recortada a $[-4,4]$).}}{34}{table.caption.24}%
+\contentsline {table}{\numberline {11}{\ignorespaces Tamaño de cada escenario de prueba y error estándar binomial de la exactitud (cota inferior: no considera que las celdas de una vivienda son dependientes).}}{35}{table.11}%
+\contentsline {table}{\numberline {12}{\ignorespaces Espacio de búsqueda de hiperparámetros de la red.}}{43}{table.caption.34}%
+\contentsline {table}{\numberline {13}{\ignorespaces Tamaño en disco de los arreglos de cada conjunto.}}{47}{table.caption.37}%
+\contentsline {table}{\numberline {14}{\ignorespaces Hiperparámetros utilizados en el modelo final.}}{47}{table.caption.38}%
+\contentsline {table}{\numberline {15}{\ignorespaces Pruebas del estudio de escalamiento.}}{48}{table.caption.39}%
+\contentsline {table}{\numberline {16}{\ignorespaces Síntesis de los resultados principales.}}{49}{table.caption.41}%
+\contentsline {table}{\numberline {17}{\ignorespaces Resumen de las curvas de aprendizaje de cada entrenamiento de la red.}}{50}{table.caption.43}%
+\contentsline {table}{\numberline {18}{\ignorespaces Variables categóricas: mejor red (ensamble, 27.3 M filas) y mejor bosque (10 M filas) frente a los métodos tradicionales.}}{51}{table.caption.45}%
+\contentsline {table}{\numberline {19}{\ignorespaces Variables numéricas: mejor red (ensamble, 27.3 M filas) y mejor bosque (10 M filas) frente a los métodos tradicionales.}}{51}{table.caption.46}%
+\contentsline {table}{\numberline {20}{\ignorespaces Calidad de la imputación según el número de filas de entrenamiento (promedio de los 15 escenarios).}}{53}{table.caption.49}%
+\contentsline {table}{\numberline {21}{\ignorespaces Diferencia de exactitud entre la red y el bosque en cada uno de los 15 escenarios.}}{56}{table.caption.55}%
+\contentsline {table}{\numberline {22}{\ignorespaces Exactitud media (\%) por mecanismo de pérdida.}}{56}{table.caption.56}%
+\contentsline {table}{\numberline {23}{\ignorespaces Exactitud (\%) bajo MCAR: red (ensamble, 27.3 M) y bosque (10 M).}}{57}{table.caption.57}%
+\contentsline {table}{\numberline {24}{\ignorespaces Exactitud (\%) bajo MAR: red (ensamble, 27.3 M) y bosque (10 M).}}{57}{table.caption.58}%
+\contentsline {table}{\numberline {25}{\ignorespaces Exactitud (\%) bajo MNAR: red (ensamble, 27.3 M) y bosque (10 M).}}{57}{table.caption.59}%
+\contentsline {table}{\numberline {26}{\ignorespaces $R^2$ medio de las variables numéricas por mecanismo de pérdida.}}{57}{table.caption.60}%
+\contentsline {table}{\numberline {27}{\ignorespaces F1 macro medio por mecanismo de pérdida.}}{58}{table.caption.61}%
+\contentsline {table}{\numberline {28}{\ignorespaces Exactitud (\%) y $R^2$ por mecanismo según el tamaño de entrenamiento.}}{58}{table.caption.63}%
+\contentsline {table}{\numberline {29}{\ignorespaces Exactitud (\%) y $R^2$ en cada uno de los 15 escenarios: red (ensamble, 27.3 M) y bosque (10 M).}}{59}{table.29}%
+\contentsline {table}{\numberline {30}{\ignorespaces Prueba de signos sobre los 15 escenarios (descriptiva: los escenarios comparten viviendas y no son independientes).}}{59}{table.caption.64}%
+\contentsline {table}{\numberline {31}{\ignorespaces Exactitud (\%) por estrato de variables según la moda de entrenamiento.}}{60}{table.caption.65}%
+\contentsline {table}{\numberline {32}{\ignorespaces Exactitud (\%) por estrato según el tamaño de entrenamiento.}}{60}{table.caption.66}%
+\contentsline {table}{\numberline {33}{\ignorespaces Diez variables que más mejoran con el tamaño de entrenamiento en la red (de 100\,000 a 10 millones de filas) y su cambio en el bosque.}}{62}{table.caption.70}%
+\contentsline {table}{\numberline {34}{\ignorespaces Variables que más alejan la exactitud global de la meta de 90\% (Red neuronal, mejor configuración).}}{63}{table.caption.71}%
+\contentsline {table}{\numberline {35}{\ignorespaces Variables que más alejan la exactitud global de la meta de 90\% (Random Forest, mejor configuración).}}{63}{table.caption.72}%
+\contentsline {table}{\numberline {36}{\ignorespaces Diez variables con mayor mejora de la red sobre la moda.}}{65}{table.caption.75}%
+\contentsline {table}{\numberline {37}{\ignorespaces Diez variables con menor mejora de la red sobre la moda.}}{65}{table.caption.76}%
+\contentsline {table}{\numberline {38}{\ignorespaces Variables con mayor ventaja de la red (primeras ocho filas) y con mayor ventaja del bosque (últimas ocho).}}{66}{table.caption.77}%
+\contentsline {table}{\numberline {39}{\ignorespaces Métricas de las tres variables numéricas imputables (promedio de los 15 escenarios).}}{67}{table.39}%
+\contentsline {table}{\numberline {40}{\ignorespaces Variables numéricas imputables según el tamaño de entrenamiento.}}{68}{table.40}%
+\contentsline {table}{\numberline {41}{\ignorespaces Violaciones de reglas de consistencia (porcentaje de filas con ambos valores presentes).}}{70}{table.caption.82}%
+\contentsline {table}{\numberline {42}{\ignorespaces Violaciones de la regla de cuartos en el Random Forest según su tamaño de entrenamiento.}}{71}{table.caption.83}%
+\contentsline {table}{\numberline {43}{\ignorespaces Ganancia de exactitud y tiempo adicional de entrenamiento respecto de la prueba con 100\,000 filas.}}{72}{table.caption.85}%
+\contentsline {table}{\numberline {44}{\ignorespaces Tiempo de entrenamiento y de imputación según el tamaño de entrenamiento. Imputación: promedio por escenario sobre 50\,000 filas de prueba.}}{73}{table.caption.87}%
+\contentsline {table}{\numberline {45}{\ignorespaces Tiempo de imputación (segundos) de cada escenario, con 50\,000 filas de prueba.}}{73}{table.45}%
+\contentsline {table}{\numberline {46}{\ignorespaces Tiempo de imputación real del Random Forest sobre las primeras 1\,083\,040 filas de la tabla (43\,521 celdas imputadas).}}{74}{table.caption.88}%
+\contentsline {table}{\numberline {47}{\ignorespaces Reproducción: corrida previa (1\,000\,000 filas de prueba) frente a corrida actual (50\,000 filas de prueba, otro equipo).}}{75}{table.caption.89}%
+\contentsline {table}{\numberline {48}{\ignorespaces Corrida previa (1\,000\,000 de filas de prueba): resultados por escenario de los cuatro métodos.}}{78}{table.48}%
+\contentsline {table}{\numberline {49}{\ignorespaces Corrida previa: diagnóstico por variable de Red neuronal (1\,000\,000 de filas de prueba).}}{79}{table.49}%
+\contentsline {table}{\numberline {50}{\ignorespaces Corrida previa: diagnóstico por variable de Random Forest (1\,000\,000 de filas de prueba).}}{81}{table.50}%
+\contentsline {table}{\numberline {51}{\ignorespaces Exactitud (\%) de cada variable categórica imputable (promedio de los 15 escenarios): red (ensamble, 27.3 M) frente a bosque (10 M).}}{84}{table.51}%
+\contentsline {table}{\numberline {52}{\ignorespaces Exactitud (\%) de cada variable categórica según el tamaño de entrenamiento (R: red neuronal; RF: bosque; K: categorías válidas). Ordenadas por la exactitud de la moda.}}{86}{table.52}%
+\contentsline {table}{\numberline {53}{\ignorespaces Exactitud por estrato de Red neuronal con 100\,000 filas de entrenamiento.}}{88}{table.caption.98}%
+\contentsline {table}{\numberline {54}{\ignorespaces Resultados por escenario de Red neuronal con 100\,000 filas de entrenamiento.}}{90}{table.54}%
+\contentsline {table}{\numberline {55}{\ignorespaces Diagnóstico por variable de Red neuronal con 100\,000 filas de entrenamiento (ordenado por puntos que faltan para 90\%).}}{91}{table.55}%
+\contentsline {table}{\numberline {56}{\ignorespaces Exactitud por estrato de Random Forest con 100\,000 filas de entrenamiento.}}{94}{table.caption.105}%
+\contentsline {table}{\numberline {57}{\ignorespaces Resultados por escenario de Random Forest con 100\,000 filas de entrenamiento.}}{95}{table.57}%
+\contentsline {table}{\numberline {58}{\ignorespaces Diagnóstico por variable de Random Forest con 100\,000 filas de entrenamiento (ordenado por puntos que faltan para 90\%).}}{97}{table.58}%
+\contentsline {table}{\numberline {59}{\ignorespaces Exactitud por estrato de Red neuronal con 500\,000 filas de entrenamiento.}}{99}{table.caption.115}%
+\contentsline {table}{\numberline {60}{\ignorespaces Resultados por escenario de Red neuronal con 500\,000 filas de entrenamiento.}}{102}{table.60}%
+\contentsline {table}{\numberline {61}{\ignorespaces Diagnóstico por variable de Red neuronal con 500\,000 filas de entrenamiento (ordenado por puntos que faltan para 90\%).}}{103}{table.61}%
+\contentsline {table}{\numberline {62}{\ignorespaces Exactitud por estrato de Random Forest con 500\,000 filas de entrenamiento.}}{107}{table.caption.122}%
+\contentsline {table}{\numberline {63}{\ignorespaces Resultados por escenario de Random Forest con 500\,000 filas de entrenamiento.}}{108}{table.63}%
+\contentsline {table}{\numberline {64}{\ignorespaces Diagnóstico por variable de Random Forest con 500\,000 filas de entrenamiento (ordenado por puntos que faltan para 90\%).}}{110}{table.64}%
+\contentsline {table}{\numberline {65}{\ignorespaces Exactitud por estrato de Red neuronal con 1\,000\,000 filas de entrenamiento.}}{112}{table.caption.132}%
+\contentsline {table}{\numberline {66}{\ignorespaces Resultados por escenario de Red neuronal con 1\,000\,000 filas de entrenamiento.}}{115}{table.66}%
+\contentsline {table}{\numberline {67}{\ignorespaces Diagnóstico por variable de Red neuronal con 1\,000\,000 filas de entrenamiento (ordenado por puntos que faltan para 90\%).}}{116}{table.67}%
+\contentsline {table}{\numberline {68}{\ignorespaces Exactitud por estrato de Random Forest con 1\,000\,000 filas de entrenamiento.}}{120}{table.caption.139}%
+\contentsline {table}{\numberline {69}{\ignorespaces Resultados por escenario de Random Forest con 1\,000\,000 filas de entrenamiento.}}{121}{table.69}%
+\contentsline {table}{\numberline {70}{\ignorespaces Diagnóstico por variable de Random Forest con 1\,000\,000 filas de entrenamiento (ordenado por puntos que faltan para 90\%).}}{123}{table.70}%
+\contentsline {table}{\numberline {71}{\ignorespaces Exactitud por estrato de Red neuronal con 10\,000\,000 filas de entrenamiento.}}{125}{table.caption.149}%
+\contentsline {table}{\numberline {72}{\ignorespaces Resultados por escenario de Red neuronal con 10\,000\,000 filas de entrenamiento.}}{128}{table.72}%
+\contentsline {table}{\numberline {73}{\ignorespaces Diagnóstico por variable de Red neuronal con 10\,000\,000 filas de entrenamiento (ordenado por puntos que faltan para 90\%).}}{129}{table.73}%
+\contentsline {table}{\numberline {74}{\ignorespaces Exactitud por estrato de Random Forest con 10\,000\,000 filas de entrenamiento.}}{133}{table.caption.156}%
+\contentsline {table}{\numberline {75}{\ignorespaces Resultados por escenario de Random Forest con 10\,000\,000 filas de entrenamiento.}}{134}{table.75}%
+\contentsline {table}{\numberline {76}{\ignorespaces Diagnóstico por variable de Random Forest con 10\,000\,000 filas de entrenamiento (ordenado por puntos que faltan para 90\%).}}{136}{table.76}%
+\contentsline {table}{\numberline {77}{\ignorespaces Exactitud por estrato de Red neuronal con 27\,334\,510 filas de entrenamiento.}}{138}{table.caption.166}%
+\contentsline {table}{\numberline {78}{\ignorespaces Resultados por escenario de Red neuronal con 27\,334\,510 filas de entrenamiento.}}{141}{table.78}%
+\contentsline {table}{\numberline {79}{\ignorespaces Diagnóstico por variable de Red neuronal con 27\,334\,510 filas de entrenamiento (ordenado por puntos que faltan para 90\%).}}{142}{table.79}%
+\contentsline {table}{\numberline {80}{\ignorespaces Exactitud (\%) en cada escenario según el tamaño de entrenamiento.}}{146}{table.80}%
+\contentsline {table}{\numberline {81}{\ignorespaces $R^2$ medio en cada escenario según el tamaño de entrenamiento.}}{146}{table.81}%
+\contentsline {table}{\numberline {82}{\ignorespaces Errores de imputación en variables categóricas y reducción relativa de la red.}}{150}{table.caption.176}%
+\contentsline {table}{\numberline {83}{\ignorespaces Contraste de las hipótesis con los resultados.}}{154}{table.caption.180}%
+\contentsline {table}{\numberline {84}{\ignorespaces Riesgos metodológicos y computacionales del estudio.}}{155}{table.caption.181}%
+\contentsline {table}{\numberline {85}{\ignorespaces Cumplimiento de los objetivos específicos.}}{159}{table.caption.193}%

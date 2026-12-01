@@ -1,0 +1,45 @@
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lllccccc}
+\caption{Resultados por escenario de Random Forest con 100\,000 filas de entrenamiento.}\label{tab:esc_100000_RF}\\
+\toprule
+Mec. & Nivel & Método & Exact. (\%) & F1 & $R^2$ & Mej. RMSE & Exactos (\%) \\
+\midrule
+\endfirsthead
+\caption[]{Resultados por escenario de Random Forest con 100\,000 filas de entrenamiento. (continuación)}\\
+\toprule
+Mec. & Nivel & Método & Exact. (\%) & F1 & $R^2$ & Mej. RMSE & Exactos (\%) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+MCAR & 5\% & Moda/media global & 77.20 & 0.353 & -0.001 & 0.000 & 22.6 \\
+MCAR & 5\% & Random Forest & 87.19 & 0.671 & 0.532 & 0.316 & 36.6 \\
+MCAR & 10\% & Moda/media global & 77.11 & 0.353 & -0.000 & 0.000 & 23.5 \\
+MCAR & 10\% & Random Forest & 87.00 & 0.671 & 0.487 & 0.284 & 36.4 \\
+MCAR & 20\% & Moda/media global & 77.12 & 0.351 & -0.000 & 0.000 & 23.5 \\
+MCAR & 20\% & Random Forest & 86.65 & 0.660 & 0.455 & 0.262 & 34.8 \\
+MCAR & 30\% & Moda/media global & 77.11 & 0.352 & -0.000 & 0.000 & 23.3 \\
+MCAR & 30\% & Random Forest & 86.25 & 0.648 & 0.387 & 0.217 & 33.8 \\
+MCAR & 40\% & Moda/media global & 77.14 & 0.352 & -0.000 & 0.000 & 23.2 \\
+MCAR & 40\% & Random Forest & 85.85 & 0.636 & 0.339 & 0.187 & 32.4 \\
+MAR & 5\% & Moda/media global & 79.38 & 0.358 & -0.005 & 0.000 & 24.3 \\
+MAR & 5\% & Random Forest & 87.80 & 0.650 & 0.513 & 0.304 & 35.0 \\
+MAR & 10\% & Moda/media global & 79.32 & 0.356 & -0.003 & 0.000 & 23.6 \\
+MAR & 10\% & Random Forest & 87.52 & 0.642 & 0.474 & 0.276 & 34.9 \\
+MAR & 20\% & Moda/media global & 79.27 & 0.355 & -0.004 & 0.000 & 23.7 \\
+MAR & 20\% & Random Forest & 86.95 & 0.622 & 0.375 & 0.211 & 32.9 \\
+MAR & 30\% & Moda/media global & 79.24 & 0.354 & -0.004 & 0.000 & 23.9 \\
+MAR & 30\% & Random Forest & 86.17 & 0.595 & 0.282 & 0.155 & 31.0 \\
+MAR & 40\% & Moda/media global & 79.25 & 0.354 & -0.004 & 0.000 & 23.9 \\
+MAR & 40\% & Random Forest & 85.40 & 0.571 & 0.182 & 0.098 & 29.1 \\
+MNAR & 5\% & Moda/media global & 60.52 & 0.363 & -1.915 & 0.000 & 9.1 \\
+MNAR & 5\% & Random Forest & 71.83 & 0.492 & -0.562 & 0.261 & 18.8 \\
+MNAR & 10\% & Moda/media global & 64.98 & 0.369 & -1.659 & 0.000 & 11.0 \\
+MNAR & 10\% & Random Forest & 74.73 & 0.498 & -0.563 & 0.225 & 19.8 \\
+MNAR & 20\% & Moda/media global & 70.24 & 0.362 & -1.268 & 0.000 & 14.5 \\
+MNAR & 20\% & Random Forest & 77.39 & 0.491 & -0.552 & 0.167 & 20.6 \\
+MNAR & 30\% & Moda/media global & 74.15 & 0.373 & -0.929 & 0.000 & 18.0 \\
+MNAR & 30\% & Random Forest & 78.87 & 0.502 & -0.497 & 0.118 & 20.9 \\
+MNAR & 40\% & Moda/media global & 77.45 & 0.378 & -0.678 & 0.000 & 21.2 \\
+MNAR & 40\% & Random Forest & 80.73 & 0.517 & -0.444 & 0.074 & 21.6 \\
+\end{longtable}}

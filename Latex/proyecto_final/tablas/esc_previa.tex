@@ -1,0 +1,75 @@
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lllccccc}
+\caption{Corrida previa (1\,000\,000 de filas de prueba): resultados por escenario de los cuatro métodos.}\label{tab:esc_previa}\\
+\toprule
+Mec. & Nivel & Método & Exact. (\%) & F1 & $R^2$ & Mej. RMSE & Exactos (\%) \\
+\midrule
+\endfirsthead
+\caption[]{Corrida previa (1\,000\,000 de filas de prueba): resultados por escenario de los cuatro métodos. (continuación)}\\
+\toprule
+Mec. & Nivel & Método & Exact. (\%) & F1 & $R^2$ & Mej. RMSE & Exactos (\%) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+MCAR & 5\% & Moda/media global & 77.08 & 0.352 & -0.000 & 0.000 & 23.3 \\
+MCAR & 5\% & Moda/media por municipio & 81.46 & 0.495 & 0.058 & 0.030 & 25.1 \\
+MCAR & 5\% & Random Forest & 87.16 & 0.671 & 0.527 & 0.313 & 37.1 \\
+MCAR & 5\% & Red neuronal & 87.99 & 0.704 & 0.576 & 0.349 & 38.9 \\
+MCAR & 10\% & Moda/media global & 77.07 & 0.352 & -0.000 & 0.000 & 23.3 \\
+MCAR & 10\% & Moda/media por municipio & 81.47 & 0.496 & 0.057 & 0.029 & 25.1 \\
+MCAR & 10\% & Random Forest & 87.00 & 0.668 & 0.502 & 0.294 & 36.5 \\
+MCAR & 10\% & Red neuronal & 87.89 & 0.702 & 0.563 & 0.339 & 38.5 \\
+MCAR & 20\% & Moda/media global & 77.09 & 0.351 & -0.000 & 0.000 & 23.4 \\
+MCAR & 20\% & Moda/media por municipio & 81.47 & 0.495 & 0.058 & 0.030 & 25.2 \\
+MCAR & 20\% & Random Forest & 86.65 & 0.660 & 0.446 & 0.256 & 35.2 \\
+MCAR & 20\% & Red neuronal & 87.66 & 0.695 & 0.539 & 0.321 & 37.6 \\
+MCAR & 30\% & Moda/media global & 77.11 & 0.351 & -0.000 & 0.000 & 23.2 \\
+MCAR & 30\% & Moda/media por municipio & 81.47 & 0.495 & 0.058 & 0.030 & 25.1 \\
+MCAR & 30\% & Random Forest & 86.27 & 0.649 & 0.394 & 0.221 & 33.8 \\
+MCAR & 30\% & Red neuronal & 87.40 & 0.690 & 0.516 & 0.305 & 36.6 \\
+MCAR & 40\% & Moda/media global & 77.11 & 0.352 & -0.000 & 0.000 & 23.3 \\
+MCAR & 40\% & Moda/media por municipio & 81.48 & 0.495 & 0.058 & 0.029 & 25.1 \\
+MCAR & 40\% & Random Forest & 85.85 & 0.636 & 0.334 & 0.184 & 32.5 \\
+MCAR & 40\% & Red neuronal & 87.12 & 0.683 & 0.488 & 0.285 & 35.6 \\
+MAR & 5\% & Moda/media global & 79.27 & 0.354 & -0.004 & 0.000 & 24.0 \\
+MAR & 5\% & Moda/media por municipio & 82.56 & 0.456 & 0.048 & 0.026 & 25.4 \\
+MAR & 5\% & Random Forest & 87.87 & 0.645 & 0.507 & 0.300 & 36.1 \\
+MAR & 5\% & Red neuronal & 88.68 & 0.684 & 0.568 & 0.344 & 37.9 \\
+MAR & 10\% & Moda/media global & 79.27 & 0.354 & -0.004 & 0.000 & 23.9 \\
+MAR & 10\% & Moda/media por municipio & 82.56 & 0.456 & 0.048 & 0.026 & 25.2 \\
+MAR & 10\% & Random Forest & 87.57 & 0.638 & 0.463 & 0.269 & 35.0 \\
+MAR & 10\% & Red neuronal & 88.51 & 0.680 & 0.551 & 0.331 & 37.3 \\
+MAR & 20\% & Moda/media global & 79.24 & 0.354 & -0.003 & 0.000 & 23.9 \\
+MAR & 20\% & Moda/media por municipio & 82.52 & 0.457 & 0.048 & 0.026 & 25.2 \\
+MAR & 20\% & Random Forest & 86.89 & 0.620 & 0.370 & 0.208 & 32.9 \\
+MAR & 20\% & Red neuronal & 88.04 & 0.668 & 0.513 & 0.304 & 35.9 \\
+MAR & 30\% & Moda/media global & 79.24 & 0.354 & -0.003 & 0.000 & 23.9 \\
+MAR & 30\% & Moda/media por municipio & 82.51 & 0.459 & 0.048 & 0.026 & 25.3 \\
+MAR & 30\% & Random Forest & 86.16 & 0.596 & 0.275 & 0.151 & 31.1 \\
+MAR & 30\% & Red neuronal & 87.51 & 0.654 & 0.469 & 0.273 & 34.5 \\
+MAR & 40\% & Moda/media global & 79.19 & 0.354 & -0.003 & 0.000 & 23.9 \\
+MAR & 40\% & Moda/media por municipio & 82.48 & 0.460 & 0.049 & 0.026 & 25.2 \\
+MAR & 40\% & Random Forest & 85.34 & 0.570 & 0.184 & 0.099 & 29.2 \\
+MAR & 40\% & Red neuronal & 86.85 & 0.636 & 0.420 & 0.239 & 33.1 \\
+MNAR & 5\% & Moda/media global & 60.58 & 0.313 & -1.917 & 0.000 & 8.6 \\
+MNAR & 5\% & Moda/media por municipio & 64.80 & 0.396 & -1.713 & 0.036 & 8.3 \\
+MNAR & 5\% & Random Forest & 71.76 & 0.477 & -0.591 & 0.256 & 18.5 \\
+MNAR & 5\% & Red neuronal & 75.96 & 0.510 & -0.188 & 0.357 & 20.7 \\
+MNAR & 10\% & Moda/media global & 64.92 & 0.321 & -1.657 & 0.000 & 10.9 \\
+MNAR & 10\% & Moda/media por municipio & 69.26 & 0.407 & -1.465 & 0.037 & 10.5 \\
+MNAR & 10\% & Random Forest & 74.66 & 0.476 & -0.583 & 0.222 & 19.9 \\
+MNAR & 10\% & Red neuronal & 77.87 & 0.519 & -0.095 & 0.352 & 23.5 \\
+MNAR & 20\% & Moda/media global & 70.25 & 0.330 & -1.249 & 0.000 & 14.8 \\
+MNAR & 20\% & Moda/media por municipio & 74.06 & 0.420 & -1.086 & 0.038 & 14.2 \\
+MNAR & 20\% & Random Forest & 77.46 & 0.476 & -0.548 & 0.166 & 20.8 \\
+MNAR & 20\% & Red neuronal & 79.90 & 0.514 & 0.046 & 0.343 & 27.4 \\
+MNAR & 30\% & Moda/media global & 74.09 & 0.341 & -0.931 & 0.000 & 18.0 \\
+MNAR & 30\% & Moda/media por municipio & 77.15 & 0.433 & -0.795 & 0.037 & 17.4 \\
+MNAR & 30\% & Random Forest & 78.87 & 0.478 & -0.500 & 0.117 & 21.1 \\
+MNAR & 30\% & Red neuronal & 80.68 & 0.514 & 0.152 & 0.333 & 30.2 \\
+MNAR & 40\% & Moda/media global & 77.41 & 0.352 & -0.672 & 0.000 & 21.2 \\
+MNAR & 40\% & Moda/media por municipio & 79.64 & 0.445 & -0.559 & 0.035 & 20.6 \\
+MNAR & 40\% & Random Forest & 80.70 & 0.486 & -0.437 & 0.075 & 21.7 \\
+MNAR & 40\% & Red neuronal & 81.46 & 0.516 & 0.232 & 0.320 & 32.1 \\
+\end{longtable}}

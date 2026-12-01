@@ -1,0 +1,44 @@
+\clearpage
+
+\subsection{Resultados completos de la corrida previa} \label{sec:corrida_previa_completa}
+
+
+La corrida previa ejecutó el mismo procedimiento en otro equipo, con 1\,000\,000 de viviendas en el conjunto de prueba, el autoencoder entrenado con 27\,334\,510 filas y tres semillas, y el bosque aleatorio ajustado con 100\,000 filas. Los resultados completos permiten verificar la reproducibilidad de las tendencias presentadas en la Sección~\ref{sec:previa}.
+
+
+\begin{figure}[H]\centering
+	\includegraphics[width=\linewidth]{previa/comparacion_precision_global.png}
+	\caption{Corrida previa: exactitud y mejora de RMSE de los cuatro métodos por mecanismo y nivel.}
+\end{figure}
+\begin{figure}[H]\centering
+	\includegraphics[width=\linewidth]{previa/comparacion_numericas.png}
+	\caption{Corrida previa: variables numéricas.}
+\end{figure}
+\begin{figure}[H]\centering
+	\includegraphics[width=0.8\linewidth]{previa/dae_final_curvas_aprendizaje.png}
+	\caption{Corrida previa: curvas de aprendizaje de las tres semillas.}
+\end{figure}
+\begin{figure}[H]\centering
+	\includegraphics[width=\linewidth]{previa/dae_final_diagnostico.png}
+	\caption{Corrida previa: diagnóstico de la red.}
+\end{figure}
+\begin{figure}[H]\centering
+	\includegraphics[width=\linewidth]{previa/rf_diagnostico.png}
+	\caption{Corrida previa: diagnóstico del bosque.}
+\end{figure}
+\begin{figure}[p]\centering
+	\includegraphics[height=0.86\textheight]{previa/comparacion_accuracy_por_variable.png}
+	\caption{Corrida previa: exactitud por variable de los cuatro métodos.}
+\end{figure}
+\input{tablas/esc_previa.tex}
+\input{tablas/diag_previa_DAE.tex}
+\input{tablas/diag_previa_RF.tex}
+
+\paragraph{Interpretación de la reproducibilidad.}
+
+La corrida previa reproduce las tendencias generales del estudio principal a pesar de las diferencias en el equipo de cómputo, las versiones de las bibliotecas y el tamaño del conjunto de prueba. La concordancia en las métricas globales indica que las conclusiones no dependen exclusivamente de una ejecución particular.
+
+Las diferencias del orden de una décima de punto deben interpretarse como variación computacional y muestral, no como evidencia de una superioridad sustantiva. En particular, el orden general de los métodos y la mayor dificultad de las variables de moda baja permanecen estables.
+
+
+

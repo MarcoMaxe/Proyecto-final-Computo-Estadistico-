@@ -1,0 +1,343 @@
+\section{Resultados}\label{cap:resultados}
+
+Este capítulo presenta las salidas del estudio de escalamiento descrito en la Sección~\ref{sec:diseno_escala}. Los cuatro métodos se evalúan sobre las mismas 50\,000 viviendas de prueba y las mismas 15 máscaras. Los resultados se organizan de lo general a lo particular: entrenamiento de la red, comparación principal, efecto del tamaño de entrenamiento, mecanismos de pérdida, estratos y variables, variables numéricas, consistencia lógica, tiempos, imputación de la tabla real y verificación de reproducibilidad. Las tablas se generan de manera automática a partir de los archivos CSV entregados. Las Secciones~\ref{sec:corrida_previa_completa} a~\ref{sec:escenarios_tamano} reúnen las tablas y figuras completas de cada prueba, mientras que el Apéndice~\ref{ap:codigo} presenta el código fuente utilizado.
+
+
+\subsection{Síntesis de los resultados}
+La Tabla~\ref{tab:sintesis} reúne las cifras principales que se desarrollan en las secciones siguientes.
+\begin{table}[H]
+\centering\small
+\caption{Síntesis de los resultados principales.}\label{tab:sintesis}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{6.6cm}}
+\toprule
+Resultado & Valor\\
+\midrule
+Exactitud de la red (ensamble, 27.3 M filas) & \accDaeTodo\,\%\\
+Exactitud del bosque (10 M filas) & \accRfDiez\,\%\\
+Exactitud de la moda por municipio / global & \accMun\,\% / \accGlob\,\%\\
+$R^2$ numérico: red / bosque / moda por municipio & \rdDaeTodo{} / \rdRfDiez{} / \rdMun\\
+Ventaja de la red sobre el bosque, a igual tamaño & 0.6 a 1.2 puntos de exactitud\\
+Escenarios ganados por la red (500\,000 filas o más) & 15 de 15\\
+Efecto de 100 veces más filas en la exactitud & Red: +0.8 puntos; bosque: +0.3 puntos\\
+Tiempo de ajuste del bosque, 100\,000 a 10 M filas & 124 s a 17\,726 s (143 veces)\\
+Tiempo de ajuste de la red (presupuesto fijo) & Unos 43 minutos por semilla\\
+Violaciones de la regla de cuartos: red / moda & 0.000\,\% / 0.64\,\% a 0.77\,\%\\
+Celdas imputadas en la tabla real (corrida previa) & 2\,259\,391 de 39\,699\,242 filas\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Entrenamiento de la red}
+\label{sec:entrenamiento}
+
+Las curvas de aprendizaje permiten evaluar la evolución de la pérdida durante el ajuste. Todas las redes entrenadas con 500\,000 filas o más recorrieron las 30 épocas, y en todos esos casos la mejor pérdida de validación se alcanzó durante las dos últimas épocas: la época 30 con 1 millón y 10 millones de filas, y la época 29 o 30 con 500\,000 filas y con el conjunto completo. Esto indica que esos entrenamientos no terminaron por detención temprana: el límite efectivo fue el número máximo de épocas y las curvas todavía descendían al finalizar.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{curvas_todas.png}
+\caption{Curvas de aprendizaje de la semilla 0 según el número de filas de entrenamiento: pérdida de validación (izquierda) y de entrenamiento (derecha).}\label{fig:curvas_todas}
+\end{figure}
+
+La Figura~\ref{fig:curvas_todas} muestra el comportamiento de cada tamaño. Con \epDaeCien{} épocas ejecutadas, la red de 100\,000 filas tuvo su mejor pérdida de validación (\vlDaeCien) en la primera época, mientras que su pérdida de entrenamiento siguió bajando hasta 0.281. Es una señal clara de sobreajuste: con 100\,000 filas y 3000 pasos por época, cada época equivale a 61 pasadas por los mismos datos, y una red de más de 800\,000 parámetros, sin abandono ni penalización, memoriza el conjunto de entrenamiento. La detención temprana restauró los pesos de la primera época, y esos son los pesos evaluados. Con 500\,000 filas la pérdida de validación bajó a \vlDaeQuin{}, con 1 millón a \vlDaeMill{}, con 10 millones a \vlDaeDiez{} y, con el conjunto completo, el promedio de las tres semillas fue de \vlDaeTodo{}.
+
+\input{tablas/curvas_resumen.tex}
+
+La Tabla~\ref{tab:curvas_resumen} presenta el número de épocas ejecutadas, la mejor época, las pérdidas iniciales y finales y la tasa de aprendizaje alcanzada en cada entrenamiento. La tasa inicial fue de $10^{-3}$. Al finalizar, la red de 1 millón de filas conservó esa tasa, mientras que las demás experimentaron una o más reducciones a la mitad por estancamiento, hasta alcanzar $1.3\times10^{-4}$ con 500\,000 filas. Este comportamiento explica los descensos escalonados observados en la Figura~\ref{fig:curvas_todas}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{escala_valloss.png}
+\caption{Mejor pérdida de validación de la red según el número de filas de entrenamiento.}\label{fig:valloss}
+\end{figure}
+
+Las tres semillas del conjunto completo terminaron con pérdidas de validación de 0.3035, 0.3021 y 0.3024, con una diferencia máxima de 0.0014. Los entrenamientos son, por tanto, muy consistentes entre sí.
+
+\subsection{Comparación principal}\label{sec:principal}
+Los resultados que siguen corresponden a la mejor configuración de cada técnica: el ensamble de tres redes entrenado con las 27\,334\,510 filas y el bosque entrenado con 10 millones de filas, que es el mayor tamaño que se probó. Se compara así a cada técnica en su punto más favorable. Las Tablas~\ref{tab:resumen_cat} y~\ref{tab:resumen_num} presentan los promedios de los 15 escenarios.
+
+\input{tablas/resumen_categoricas.tex}
+\input{tablas/resumen_numericas.tex}
+
+En las variables categóricas, la red alcanzó una exactitud de \accDaeTodo\,\%, el bosque de \accRfDiez\,\%, la moda por municipio de \accMun\,\% y la moda global de \accGlob\,\%. La red superó a la moda global por 9.6 puntos porcentuales, a la moda por municipio por 5.9 y al bosque por 1.2. El F1 macro fue de \fuDaeTodo{} en la red, \fuRfDiez{} en el bosque, \fuMun{} en la moda por municipio y \fuGlob{} en la moda global.
+
+En las variables numéricas, la diferencia entre técnicas es de otro orden. El coeficiente $R^2$ de la red fue de \rdDaeTodo, el del bosque de \rdRfDiez{} y los de las medias por municipio y global fueron de \rdMun{} y \rdGlob. La reducción del RMSE respecto de imputar la media fue de \mrDaeTodo{} en la red y de \mrRfDiez{} en el bosque. La proporción de valores numéricos imputados con el valor exacto fue de \exDaeTodo\,\% en la red, \exRfDiez\,\% en el bosque, \exMun\,\% en la media por municipio y \exGlob\,\% en la media global.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{todo/dae/dae_todo_precision_global.png}
+\caption{Exactitud en categóricas (arriba) y mejora de RMSE en numéricas (abajo) de la red con ensamble, por mecanismo y nivel, con las dos líneas base.}\label{fig:prec_dae_todo}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{10000000/rf/rf_precision_global.png}
+\caption{Mismas métricas para el bosque aleatorio entrenado con 10 millones de filas.}\label{fig:prec_rf_10m}
+\end{figure}
+
+\subsection{Efecto del tamaño del conjunto de entrenamiento}\label{sec:escala}
+La Tabla~\ref{tab:escala_calidad} reúne las métricas de las cinco pruebas, y la Figura~\ref{fig:escala_exactitud} las representa con el tamaño en escala logarítmica.
+
+\input{tablas/escala_calidad.tex}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{escala_exactitud.png}
+\caption{Exactitud en variables categóricas según el número de filas de entrenamiento. La estrella indica el ensamble de tres redes con todas las filas.}\label{fig:escala_exactitud}
+\end{figure}
+
+\subsubsection{Variables categóricas}
+La exactitud de la red pasó de \accDaeCien\,\% con 100\,000 filas a \accDaeQuin\,\% con 500\,000, \accDaeMill\,\% con 1 millón y \accDaeDiez\,\% con 10 millones. El ensamble de tres semillas con todas las filas llegó a \accDaeTodo\,\%. El bosque pasó de \accRfCien\,\% a \accRfQuin\,\%, \accRfMill\,\% y \accRfDiez\,\% en los mismos tamaños. Entre 100\,000 y 10 millones de filas, es decir, con 100 veces más datos, la exactitud de la red aumentó 0.8 puntos y la del bosque 0.3 puntos. La curva de ambos modelos es casi plana a partir de 500\,000 filas.
+
+Dos observaciones merecen atención. La primera es que la red entrenada con solo 100\,000 filas (\accDaeCien\,\%) iguala o supera al bosque entrenado con 10 millones (\accRfDiez\,\%). La segunda es que la red con 1 millón de filas (\accDaeMill\,\%) quedó 0.1 puntos por debajo de la de 500\,000 (\accDaeQuin\,\%). Esa diferencia es del tamaño de la variación entre semillas (las pérdidas de validación de las tres semillas del conjunto completo difieren hasta en 0.0014) y del error de muestreo de una prueba de 50\,000 viviendas, y no se interpreta como un deterioro real.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{escala_f1.png}
+\caption{F1 macro en variables categóricas según el número de filas de entrenamiento.}\label{fig:escala_f1}
+\end{figure}
+
+El F1 macro (Figura~\ref{fig:escala_f1}) sigue el mismo patrón: la red pasó de \fuDaeCien{} a \fuDaeDiez{} (\fuDaeTodo{} con el ensamble) y el bosque de \fuRfCien{} a \fuRfDiez.
+
+\subsubsection{Variables numéricas}
+En las variables numéricas el comportamiento de las dos técnicas se separa. El $R^2$ de la red pasó de \rdDaeCien{} con 100\,000 filas a \rdDaeQuin{}, \rdDaeMill{} y \rdDaeDiez{} con 500\,000, 1 millón y 10 millones de filas, respectivamente, y alcanzó \rdDaeTodo{} con el ensamble.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{escala_r2.png}
+\caption{Coeficiente $R^2$ en variables numéricas según el número de filas de entrenamiento.}\label{fig:escala_r2}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{escala_rmse.png}
+\caption{Mejora del RMSE respecto de imputar la media, según el número de filas de entrenamiento.}\label{fig:escala_rmse}
+\end{figure}
+
+La mejora del RMSE respecto de la media (Figura~\ref{fig:escala_rmse}) también disminuyó en el bosque, de \mrRfCien{} a \mrRfDiez{}, y aumentó en la red, de \mrDaeCien{} a \mrDaeDiez{}. El resultado del bosque va en sentido contrario al esperado: en promedio, más datos no mejoraron la imputación numérica, sino que la empeoraron, por efecto de dos de las tres variables. Los datos de este estudio no permiten identificar la causa, y la Sección~\ref{sec:disc_rf_num} discute las hipótesis posibles. La proporción de valores exactos (Figura~\ref{fig:escala_exactos}) sigue el mismo patrón.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{escala_exactos.png}
+\caption{Proporción de valores numéricos imputados con el valor exacto, según el número de filas de entrenamiento.}\label{fig:escala_exactos}
+\end{figure}
+
+\subsubsection{Consistencia de la ventaja de la red}
+La Tabla~\ref{tab:victorias} cuenta en cuántos de los 15 escenarios la red supera al bosque entrenado con las mismas filas.
+
+\input{tablas/victorias.tex}
+
+Con 500\,000 filas o más, la red supera al bosque en los 15 escenarios, tanto en exactitud como en $R^2$. Con 100\,000 filas, la red supera al bosque en 14 escenarios de exactitud y 14 de $R^2$. La ventaja media de exactitud es de 0.6 puntos con 100\,000 filas y de 1.0 a 1.2 puntos con tamaños mayores. La menor diferencia observada en un escenario individual con 1 millón de filas es de 0.03 puntos, pero no es la tendencia.
+
+\subsection{Resultados por mecanismo y nivel de pérdida}\label{sec:mecanismos}
+La Tabla~\ref{tab:acc_mec} muestra la exactitud por mecanismo para la mejor red y el mejor bosque, y las Tablas~\ref{tab:acc_MCAR}, \ref{tab:acc_MAR} y~\ref{tab:acc_MNAR} desglosan los cinco niveles.
+
+\input{tablas/acc_por_mecanismo.tex}
+\input{tablas/acc_MCAR.tex}
+\input{tablas/acc_MAR.tex}
+\input{tablas/acc_MNAR.tex}
+
+Bajo MCAR y MAR, la red obtuvo 87.8\,\% y el bosque 86.9\,\%. Bajo MNAR la red obtuvo 79.1\,\% y el bosque 77.1\,\%. Las modas obtuvieron 78.2\,\% (global) y 82.0\,\% (por municipio) bajo MCAR y MAR, y 69.5\,\% y 73.0\,\% bajo MNAR. La ventaja de la red sobre la moda por municipio es de 5.8 puntos en MCAR y MAR y de 6.1 en MNAR. Sobre el bosque, la diferencia es de 0.9 puntos en MCAR y MAR y de 2.0 en MNAR.
+
+El nivel de pérdida influye de manera distinta según el mecanismo. Bajo MCAR la exactitud de la red desciende de 88.1\,\% con 5\,\% de pérdida a 87.1\,\% con 40\,\%, y bajo MAR de 88.6\,\% a 86.9\,\%. Bajo MNAR el comportamiento es inverso: la exactitud de la red sube de 76.0\,\% a 81.3\,\%. La exactitud de las modas también sube bajo MNAR (de 60.5\,\% a 77.5\,\% en la moda global), lo que indica que el cambio proviene de la composición de las celdas ocultas y no de una mejora del modelo. La mejora de la red sobre la moda global es de 15.5 puntos con 5\,\% y de 3.8 con 40\,\%.
+
+\input{tablas/r2_por_mecanismo.tex}
+\input{tablas/f1_por_mecanismo.tex}
+
+El $R^2$ muestra con claridad el efecto del mecanismo (Tabla~\ref{tab:r2_mec}). Bajo MCAR y MAR la red obtuvo 0.538 y 0.507, y el bosque 0.381 y 0.288. Bajo MNAR la red obtuvo 0.058, valor apenas positivo, y el bosque $-0.771$. Las medias de referencia tuvieron $-1.290$ y $-1.128$. La causa es que, bajo MNAR, las celdas ocultas se concentran en un tramo del rango de la variable, de modo que su varianza es menor que la de la variable completa y todos los métodos, que predicen valores centrales, se alejan de ellas. Aun así, la red es la única técnica con un $R^2$ no negativo bajo MNAR.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{escala_mecanismos.png}
+\caption{Exactitud por mecanismo de pérdida según el número de filas de entrenamiento.}\label{fig:escala_mec}
+\end{figure}
+\input{tablas/escala_mecanismos.tex}
+
+La Figura~\ref{fig:escala_mec} y la Tabla~\ref{tab:escala_mec} confirman que el patrón se mantiene en todos los tamaños: la red supera al bosque en los tres mecanismos desde 100\,000 filas, y la brecha es mayor bajo MNAR (de 1.2 a 2.0 puntos) que bajo MCAR (de 0.2 a 0.7 puntos) y MAR (de 0.4 a 0.9 puntos).
+
+\subsubsection{Resultados en cada escenario}
+La Tabla~\ref{tab:esc_finales} presenta la exactitud y el $R^2$ de la mejor red y del mejor bosque en cada uno de los 15 escenarios, junto con las dos líneas base. Es la tabla de la que se derivan los promedios anteriores.
+
+\input{tablas/escenarios_finales.tex}
+
+\subsubsection{Prueba de signos}
+Para cuantificar la consistencia de la ventaja de la red se aplicó una prueba de signos sobre los 15 escenarios, con la hipótesis nula de que la red y el bosque tienen la misma probabilidad de ganar en un escenario. La Tabla~\ref{tab:signos} muestra los valores $p$ exactos de una cola.
+
+\input{tablas/signos.tex}
+
+Con 500\,000 filas o más, el valor $p$ es de 0.00003 (15 victorias de 15), y con 100\,000 filas de 0.0005 (14 de 15). La prueba es descriptiva: los 15 escenarios comparten las mismas viviendas y las mismas variables, y no son observaciones independientes, de modo que los valores $p$ subestiman la incertidumbre. Aun así, un resultado de 15 de 15 en escenarios con mecanismos y niveles muy distintos es una evidencia de consistencia que no depende de un escenario particular.
+
+\subsection{Resultados por estrato de variables}
+Las variables categóricas se agruparon según la exactitud de la moda en el conjunto de entrenamiento. La Tabla~\ref{tab:estr_comp} presenta el resultado de la mejor configuración y la Tabla~\ref{tab:estr_escala} el efecto del tamaño.
+
+\input{tablas/estratos_comparados.tex}
+\input{tablas/estratos_escala.tex}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{escala_estratos.png}
+\caption{Exactitud por estrato de variables según el número de filas de entrenamiento. La línea punteada indica la exactitud de la moda en el estrato.}\label{fig:escala_estratos}
+\end{figure}
+
+La red superó el 90\,\% de exactitud en los dos estratos de moda alta: 91.1\,\% con moda entre 85 y 95\,\% y 98.1\,\% con moda mayor o igual a 95\,\%. El bosque con 10 millones de filas alcanzó 90.6\,\% y 97.7\,\%. En los estratos de moda baja, la exactitud de la red fue de 75.2\,\% (moda menor que 70\,\%) y 85.0\,\% (moda de 70 a 85\,\%), y la del bosque de 74.4\,\% y 82.7\,\%. La mayor ganancia sobre la moda se observa en el estrato de moda baja, donde la red mejora 14.6 puntos y el bosque 13.8.
+
+El estrato de moda menor que 70\,\% es el único donde el bosque con 100\,000 filas (74.2\,\%) supera a la red con el mismo número de filas (73.8\,\%). Es el resultado del sobreajuste de la red de 100\,000 filas descrito en la Sección~\ref{sec:entrenamiento}, que se corrige al aumentar los datos: con 500\,000 filas la red obtiene 74.7\,\% en ese estrato.
+
+\subsection{Resultados por variable}
+\subsubsection{Relación entre la mejora y la exactitud de la moda}
+La Figura~\ref{fig:mejora_moda} relaciona la mejora de cada modelo sobre la moda con la exactitud de la moda en cada variable. La correlación entre ambas cantidades es de $-0.89$ en la red: cuanto más alta es la moda, menos margen de mejora queda. Las variables con moda menor que 70\,\% reciben mejoras de 10 a 48 puntos, y las de moda mayor que 95\,\% reciben mejoras cercanas a cero. El bosque sigue la misma relación con una pendiente algo menor.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{mejora_vs_moda.png}
+\caption{Mejora sobre la moda según la exactitud de la moda en cada variable categórica.}\label{fig:mejora_moda}
+\end{figure}
+
+\subsubsection{Número de categorías}
+La Figura~\ref{fig:acc_cat} muestra la exactitud de la red según el número de categorías de cada variable, que va de 2 a 19. La correlación es débil ($-0.13$). Las variables con muchas categorías no son necesariamente más difíciles: la dificultad de una variable depende de qué tan concentrada esté su distribución y de cuánta información aportan las demás columnas, y no de cuántos valores distintos puede tomar.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{acc_vs_categorias.png}
+\caption{Exactitud de la red según el número de categorías de la variable. El color indica la exactitud de la moda.}\label{fig:acc_cat}
+\end{figure}
+
+\subsubsection{Qué variables mejoran con más datos}
+La exactitud promedio por variable aumenta \gananciaDae{} puntos en la red entre 100\,000 y 10 millones de filas, y \gananciaRf{} en el bosque. En la red, \nGanDae{} variables mejoran más de un punto, y en el bosque solo \nGanRf. La Tabla~\ref{tab:ganancias} lista las diez variables que más mejoran con el tamaño en la red, junto con su cambio en el bosque.
+
+\input{tablas/ganancias_variables.tex}
+
+El patrón es el esperado por el diseño de los modelos: las mejoras de la red con más datos se concentran en variables de moda baja, donde la relación con las demás columnas es más difícil de aprender y requiere más ejemplos, y el bosque, con los hiperparámetros fijos, extrae poco de las filas adicionales. Algunas variables empeoran levemente con el tamaño en ambos modelos (\nPerdDae{} en la red y \nPerdRf{} en el bosque, con un cambio menor que $-0.1$ puntos), lo cual es compatible con la variación del muestreo.
+
+\subsubsection{Variables difíciles}
+Las Tablas~\ref{tab:dificiles_DAE} y~\ref{tab:dificiles_RF} enumeran las doce variables que más alejan la exactitud global de la meta de 90\,\%, para la red con ensamble y para el bosque de 10 millones.
+
+\input{tablas/variables_dificiles_DAE.tex}
+\input{tablas/variables_dificiles_RF.tex}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{todo/dae/dae_todo_diagnostico.png}
+\caption{Diagnóstico de la red con ensamble: exactitud de cada variable frente a la de su moda (izquierda) y distribución de la mejora sobre la moda (derecha).}\label{fig:diag_dae_todo}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{10000000/rf/rf_diagnostico.png}
+\caption{Diagnóstico del bosque aleatorio con 10 millones de filas.}\label{fig:diag_rf_10m}
+\end{figure}
+
+La variable \texttt{RADIO} es la más difícil para ambos modelos: 55.3\,\% en la red y 55.6\,\% en el bosque, frente a 40.0\,\% de la moda. Le siguen \texttt{SEPARACION4} (69.2\,\% y 66.6\,\%) y \texttt{HORNO} (69.6\,\% y 70.3\,\%). Diez de las doce variables aparecen en las dos listas. En \texttt{SERV\_TV\_PAGA}, ninguno de los dos modelos supera a la moda (71.3\,\% y 72.3\,\% frente a 72.6\,\%).
+
+\subsubsection{Comparación variable por variable}
+
+La Tabla~\ref{tab:acc_vars}, presentada en la Sección~\ref{sec:resultados_completos_variable}, contiene la exactitud de las 66 variables categóricas para los cuatro métodos. Las Tablas~\ref{tab:mayor_mej} y~\ref{tab:menor_mej} presentan las diez variables con mayor y menor mejora de la red sobre la moda, respectivamente.
+
+\input{tablas/mayor_mejora.tex}
+\input{tablas/menor_mejora.tex}
+
+La mayor mejora se obtiene en \texttt{ABA\_AGUA\_NO\_ENTU}, \texttt{ALIM\_MEN1}, \texttt{FORMA\_ADQUI}, \texttt{TIPOHOG} y \texttt{TENENCIA}, con ganancias de 32 a 48 puntos sobre la moda. En las variables de menor mejora, 6 de las 10 tienen una moda de 96.5\,\% o más, de modo que no queda margen; las demás (\texttt{DUE1\_NUM}, \texttt{SERV\_TV\_PAGA}, \texttt{MOTOCICLETA} y \texttt{BICICLETA}) son variables en las que las demás columnas no aportan información. Tres variables tienen una mejora negativa respecto de la moda: \texttt{SERV\_TV\_PAGA} ($-1.3$ puntos), \texttt{MOTOCICLETA} ($-0.8$) y \texttt{BICICLETA} ($-0.6$).
+
+\input{tablas/red_vs_rf_variables.tex}
+
+Las doce variables en las que el bosque iguala o supera a la red comparten un rasgo: diez de ellas son binarias, entre ellas las de equipamiento y servicios (\texttt{SERV\_TV\_PAGA}, \texttt{TELEFONO}, \texttt{HORNO}, \texttt{BICICLETA}, \texttt{MOTOCICLETA} y \texttt{RADIO}), y en ocho de las doce la diferencia es menor que 0.5 puntos. Solo \texttt{ABA\_AGUA\_NO\_ENTU} (2.2 puntos), \texttt{SERV\_TV\_PAGA} y \texttt{TELEFONO} (1.0 punto cada una) y \texttt{HORNO} (0.75 puntos) superan esa cifra. Por estrato, la ventaja media de la red sobre el bosque, calculada sobre las variables y no sobre las celdas, es de 2.3 puntos en las variables de moda menor que 70\,\% y de 0.07 puntos en las de moda mayor o igual a 95\,\%. La red aporta más justo donde hay más por imputar.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{dispersion_variables.png}
+\caption{Exactitud de cada variable: red con ensamble contra bosque de 10 millones. Cada punto es una variable; la diagonal indica igualdad.}\label{fig:dispersion}
+\end{figure}
+
+La red supera al bosque de 10 millones en 53 de las 66 variables categóricas y el bosque supera a la red en 12 (una variable queda empatada). La correlación entre las exactitudes por variable de los dos modelos es de 0.983 (Figura~\ref{fig:dispersion}). La mayor ventaja de la red es de 9.6 puntos en \texttt{REGADERA} y de 9.2 en \texttt{CONAGUA}; la mayor del bosque es de 2.2 puntos en \texttt{ABA\_AGUA\_NO\_ENTU}. Las ventajas de la red son, por tanto, más grandes en magnitud que las del bosque.
+
+\begin{figure}[p]
+\centering
+\includegraphics[height=0.88\textheight]{10000000/comparacion/comparacion_accuracy_por_variable.png}
+\caption{Exactitud promedio de cada variable categórica: moda global, moda por municipio, bosque de 10 millones de filas y red de 10 millones de filas (una semilla).}\label{fig:acc_var}
+\end{figure}
+
+\subsection{Variables numéricas}
+La Tabla~\ref{tab:num_var} presenta las métricas de las tres variables numéricas imputables para la mejor configuración, y la Tabla~\ref{tab:num_escala} el efecto del tamaño de entrenamiento.
+
+\input{tablas/numericas_variable.tex}
+\input{tablas/numericas_escala.tex}
+
+La red mejora de manera consistente en las tres variables. En \texttt{CUADORM} el $R^2$ de la red pasó de 0.330 (100\,000 filas) a 0.365 (10 millones) y 0.377 con el ensamble, y en \texttt{TOTCUART} de 0.287 a 0.330 y 0.338. En \texttt{JEFE\_EDAD}, de 0.316 a 0.387 y 0.388.
+
+El bosque se comporta de manera distinta en cada variable. En \texttt{CUADORM} y \texttt{TOTCUART}, el $R^2$ descendió con el tamaño de 0.006 a $-0.148$ y de $-0.028$ a $-0.294$, respectivamente. En \texttt{JEFE\_EDAD}, en cambio, mejoró de 0.304 a 0.340, con lo que queda 0.047 por debajo de la red entrenada con 10 millones de filas. El deterioro del $R^2$ promedio del bosque se concentra, por tanto, en las dos variables de conteo de cuartos, que están relacionadas entre sí por la regla de consistencia. La variable \texttt{JEFE\_EDAD}, con un dominio de 119 valores, es la más difícil de acertar de manera exacta: 3.7\,\% con la red de 10 millones de filas.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{todo/dae/dae_todo_numericas.png}
+\caption{Métricas de las variables numéricas de la red con ensamble.}\label{fig:num_dae}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{10000000/rf/rf_numericas.png}
+\caption{Métricas de las variables numéricas del bosque con 10 millones de filas.}\label{fig:num_rf}
+\end{figure}
+
+\subsection{Consistencia lógica}
+\input{tablas/reglas.tex}
+Para la regla \texttt{CUADORM}\,$\le$\,\texttt{TOTCUART}, la red no produjo violaciones. El bosque produjo violaciones de 0.003\,\% con 100\,000 filas, que disminuyeron a 0.0003\,\% con 10 millones (Tabla~\ref{tab:reglas_rf}). Las modas violaron la regla en 0.64\,\% (global) y 0.77\,\% (por municipio) de las filas. Para la regla \texttt{MNUMPERS}\,$\le$\,\texttt{NUMPERS}, el 2.91\,\% de violaciones es idéntico en todos los métodos y en los datos originales sin ocultar, de modo que proviene de la tabla simulada y no de la imputación.
+
+\input{tablas/reglas_rf_tamano.tex}
+
+\subsection{Tiempos de ejecución y costo}\label{sec:tiempos}
+La Tabla~\ref{tab:escala_tiempos} presenta los tiempos medidos. Todos se obtuvieron en el mismo equipo, con 64\,GB de memoria, de modo que son comparables entre sí.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{escala_tiempo_entrenamiento.png}
+\caption{Tiempo de entrenamiento según el número de filas (escala logarítmica en ambos ejes). La línea discontinua es el ajuste potencial a los cuatro tiempos medidos del bosque.}\label{fig:t_entrena}
+\end{figure}
+
+\subsubsection{Entrenamiento}
+El entrenamiento del bosque creció con el tamaño de la muestra: 124 segundos con 100\,000 filas, 490 con 500\,000, 1\,224 con 1 millón y 17\,726 (4.92 horas) con 10 millones. Un ajuste potencial a esos cuatro puntos da un exponente de \expRF, es decir, un crecimiento ligeramente mayor que el lineal. Con 100 veces más filas, el tiempo se multiplicó 143 veces. Extrapolado, el ajuste con las 27\,334\,510 filas tomaría unas \proyRFfull{} y con los 39\,699\,242 registros unas \proyRFtabla. Son proyecciones y no mediciones: no tienen en cuenta que la demanda de memoria también aumenta, y no se midió la memoria máxima utilizada.
+
+El entrenamiento de la red no depende del número de filas, porque el presupuesto de actualizaciones es fijo. Cada red de las pruebas 2 a 5 tardó entre 41.8 y 45.9 minutos (promedio de 2\,691 segundos por semilla en la prueba 5), con una duración de unos 85 segundos por época. La red de 100\,000 filas tardó 13 minutos porque su detención temprana limitó el entrenamiento a \epDaeCien{} épocas. Con 10 millones de filas, la red se entrenó 7 veces más rápido que el bosque con las mismas filas (42.5 minutos frente a 4.92 horas).
+
+\subsubsection{Relación entre costo y beneficio}
+La Tabla~\ref{tab:costo_beneficio} relaciona la ganancia de exactitud con el tiempo adicional de entrenamiento respecto de la prueba de 100\,000 filas.
+
+\input{tablas/costo_beneficio.tex}
+
+Para el bosque, pasar de 100\,000 a 10 millones de filas añade 293 minutos de entrenamiento para una ganancia de 0.29 puntos de exactitud. Para la red, el cambio añade unos 29 minutos, porque la red de 100\,000 filas se detuvo de manera temprana y tardó 13 minutos, y su ganancia es de 0.80 puntos. Con 500\,000 filas, la red obtiene casi toda la ganancia (0.62 de 0.80 puntos) y el bosque una parte menor de la suya (0.13 de 0.29).
+
+\subsubsection{Registro de las ejecuciones largas}
+Las ejecuciones de mayor duración se registraron con marcas de hora. El ajuste, la evaluación y el diagnóstico del bosque con 10 millones de filas ocuparon desde las 9:17 hasta las 14:19 del 27 de noviembre (5 horas y 2 minutos), de las cuales 4.92 horas corresponden al ajuste. La prueba con todas las filas, que incluye el entrenamiento de tres redes, la evaluación del ensamble y el diagnóstico, ocupó desde las 14:50 hasta las 17:05 (2 horas y 15 minutos). Esta segunda cifra incluye las tres semillas, de modo que cada una tardó unos 45 minutos, como indica la Tabla~\ref{tab:escala_tiempos}.
+
+\subsubsection{Imputación en la evaluación}
+Para imputar un escenario de 50\,000 filas, la red tardó entre 0.75 y 0.90 segundos con una semilla y 1.50 con el ensamble de tres, mientras que el bosque tardó entre 8.01 segundos (100\,000 filas) y 5.95 (10 millones). El tiempo de imputación del bosque disminuye ligeramente con el tamaño del entrenamiento; la causa no se determinó. La red con una semilla fue entre 6.6 y 10.3 veces más rápida que el bosque, según el tamaño, y el ensamble de tres redes fue 4.0 veces más rápido que el bosque de 10 millones.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{escala_tiempo_imputacion.png}
+\caption{Tiempo medio de imputación por escenario (50\,000 filas de prueba) según el tamaño de entrenamiento.}\label{fig:t_imputa}
+\end{figure}
+\input{tablas/escala_tiempos.tex}\input{tablas/tiempos_escenarios.tex}
+
+
+\subsection{Imputación sobre la tabla real}\label{sec:apply}
+\subsubsection{Bosque aleatorio}
+Se midió el tiempo real de imputación del bosque sobre las primeras 1\,083\,040 filas de la tabla (hasta alcanzar el tope de un millón de filas). El procedimiento identificó 43\,521 celdas no especificadas e imputó todas. La Tabla~\ref{tab:apply_rf} muestra que el tiempo fue de unos 75 segundos para los tres modelos probados (100\,000, 500\,000 y 1 millón de filas de entrenamiento), sin dependencia apreciable del tamaño. Extrapolado de manera lineal, imputar las 39\,699\,242 filas tomaría unos \applyRFproy.
+
+\input{tablas/apply_rf.tex}
+
+La proyección supone que las filas con celdas no especificadas se distribuyen de manera uniforme en la tabla. El bosque de 10 millones no se probó en esta etapa.
+
+\subsubsection{Red neuronal}
+La imputación de la tabla completa con la red se ejecutó en la corrida previa (Sección~\ref{sec:previa}), con el ensamble de tres semillas. Procesó 39\,699\,242 filas en 324 bloques e imputó 2\,259\,391 celdas, lo que equivale a 0.082\,\% de las celdas de las 69 variables imputables. El resultado se almacenó en una tabla con columnas de marca de celda imputada. El tiempo de esa ejecución, estimado a partir de las marcas de tiempo del registro, fue de unas 2.2 horas en el equipo de la corrida previa. Ese equipo no es el del estudio principal, de modo que \emph{no puede compararse con el tiempo del bosque}. En el equipo del estudio principal no se repitió la imputación completa de la red.
+
+Los dos procedimientos identifican las mismas celdas. En el registro de la imputación completa de la red, los primeros 983\,040 registros contienen 34\,404 celdas no especificadas, y en el registro del bosque los primeros 983\,040 registros contienen exactamente 34\,404 celdas. Esa coincidencia confirma que ambos modelos reciben las mismas celdas por imputar. Los dos productos finales, de existir, no pueden compararse en exactitud, porque no se conoce el valor verdadero de esas celdas.
+
+\subsection{Verificación de reproducibilidad}\label{sec:previa}
+Antes del estudio de escalamiento se ejecutó el mismo procedimiento en otro equipo, con un conjunto de prueba de 1\,000\,000 de viviendas, la red con todas las filas y tres semillas, y el bosque con 100\,000 filas. Los resultados de esa corrida previa y los de la corrida actual con las mismas configuraciones se comparan en la Tabla~\ref{tab:previa}.
+
+\input{tablas/previa_vs_nueva.tex}
+
+Las exactitudes coinciden dentro de una décima de punto (84.9\,\% en la red, 83.3\,\% y 83.4\,\% en el bosque, 79.0\,\% y 75.3\,\% en las modas). Las diferencias en $R^2$ (0.357 frente a 0.368 en la red y 0.090 frente a 0.094 en el bosque) son del orden esperado por el tamaño de la muestra de prueba. Los dos conjuntos de resultados provienen de equipos distintos, con versiones distintas de las bibliotecas y con conjuntos de prueba de 1\,000\,000 y 50\,000 filas. El procedimiento es, por tanto, reproducible y los resultados no dependen de una muestra de prueba en particular.
+
+\clearpage
+ \input{capitulos/07_corrida_previa.tex}
+
+\clearpage
+\input{capitulos/07_resultados_detallados.tex}
+

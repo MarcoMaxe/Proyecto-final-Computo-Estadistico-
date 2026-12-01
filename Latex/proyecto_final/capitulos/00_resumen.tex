@@ -1,0 +1,12 @@
+\begin{abstract}
+\noindent
+Este proyecto compara dos técnicas de aprendizaje automático para imputar valores no especificados en una tabla simulada de viviendas con 39,699,242 registros y 78 variables: un autoencoder de eliminación de ruido (\emph{denoising autoencoder}, DAE) y un bosque aleatorio al estilo MissForest. Ambas se contrastan con dos métodos tradicionales: la moda o media global y la moda o media por municipio y tamaño de localidad.
+
+La evaluación oculta de manera deliberada celdas de viviendas completas, las imputa y compara el resultado con el valor original. Se definen quince escenarios que combinan tres mecanismos de pérdida (completamente al azar, al azar condicionado y no aleatorio) con cinco niveles de pérdida (5 a 40\,\%), sobre las mismas 50,000 viviendas de prueba. Un estudio de escalamiento entrena la red y el bosque con 100\,000, 500\,000, 1 millón y 10 millones de filas, y la red además con las 27,334,510 filas disponibles.
+
+El ensamble de tres redes entrenado con todas las filas alcanzó una exactitud media de \accDaeTodo\,\% en las variables categóricas, frente a \accRfDiez\,\% del mejor bosque (10 millones de filas), \accMun\,\% de la moda por municipio y \accGlob\,\% de la moda global. En las variables numéricas, el coeficiente de determinación $R^2$ fue de \rdDaeTodo{} en la red, \rdRfDiez{} en el bosque y negativo en los dos métodos tradicionales. A igual número de filas de entrenamiento, la red superó al bosque en los cuatro tamaños comparados y, con 500\,000 filas o más, en los quince escenarios. Con cien veces más filas (de 100\,000 a 10 millones) la exactitud mejoró 0.8 puntos en la red y 0.3 en el bosque, mientras que el tiempo de ajuste del bosque se multiplicó por 143 (de 2.1 minutos a 4.92 horas) y el de la red permaneció en unos 43 minutos con un presupuesto fijo de actualizaciones.
+
+Ninguna técnica ni tamaño alcanzó la meta inicial de 90\,\% de exactitud global. La meta se supera en las variables cuya moda ya es igual o mayor a 85\,\% (91.1\,\% y 98.1\,\%), y el análisis indica que el límite en las demás variables corresponde a la información disponible en las restantes columnas. La red produjo imputaciones coherentes con las reglas lógicas de la tabla (sin violaciones de la regla de dormitorios y cuartos, frente a 0.64\,\% de la moda global). Se midió el tiempo de imputación del bosque sobre la tabla real y se proyectó el de la tabla completa; la imputación completa de la red se ejecutó en una corrida previa y imputó 2,259,391 celdas.
+
+\end{abstract}
+\clearpage

@@ -1,0 +1,19 @@
+\begin{table}[H]
+\centering\small
+\caption{Tiempo de entrenamiento y de imputación según el tamaño de entrenamiento. Imputación: promedio por escenario sobre 50\,000 filas de prueba.}\label{tab:escala_tiempos}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{llrrccc}
+\toprule
+Filas & Modelo & Entrenamiento (s) & Entrenamiento & Épocas & Pérdida val. & Imputación por escenario (s) \\
+\midrule
+100\,000 & Red neuronal & 782 & 13.0\,min & 9 & 0.3226 & 0.78 \\
+100\,000 & Random Forest & 124 & 2.1\,min & -- & -- & 8.01 \\
+500\,000 & Red neuronal & 2\,508 & 41.8\,min & 30 & 0.3077 & 0.76 \\
+500\,000 & Random Forest & 490 & 8.2\,min & -- & -- & 7.31 \\
+1\,000\,000 & Red neuronal & 2\,569 & 42.8\,min & 30 & 0.3071 & 0.75 \\
+1\,000\,000 & Random Forest & 1\,224 & 20.4\,min & -- & -- & 6.73 \\
+10\,000\,000 & Red neuronal & 2\,551 & 42.5\,min & 30 & 0.3035 & 0.90 \\
+10\,000\,000 & Random Forest & 17\,726 & 4.92\,h & -- & -- & 5.95 \\
+27\,334\,510 & Red (promedio de 3 semillas) & 2\,691 & 44.9\,min & 30 & 0.3027 & 1.50 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,42 @@
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lllccc}
+\caption{Variables numéricas imputables según el tamaño de entrenamiento.}\label{tab:num_escala}\\
+\toprule
+Variable & Filas & Modelo & $R^2$ & Mejora RMSE & Exactos (\%) \\
+\midrule
+\endfirsthead
+\caption[]{Variables numéricas imputables según el tamaño de entrenamiento. (continuación)}\\
+\toprule
+Variable & Filas & Modelo & $R^2$ & Mejora RMSE & Exactos (\%) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+CUADORM & 100\,000 & Red & 0.330 & 0.297 & 55.2 \\
+CUADORM & 100\,000 & RF & 0.006 & 0.178 & 50.8 \\
+CUADORM & 500\,000 & Red & 0.355 & 0.312 & 56.4 \\
+CUADORM & 500\,000 & RF & -0.053 & 0.157 & 50.7 \\
+CUADORM & 1\,000\,000 & Red & 0.353 & 0.311 & 56.2 \\
+CUADORM & 1\,000\,000 & RF & -0.098 & 0.140 & 50.5 \\
+CUADORM & 10\,000\,000 & Red & 0.365 & 0.317 & 56.8 \\
+CUADORM & 10\,000\,000 & RF & -0.148 & 0.123 & 50.2 \\
+CUADORM & 27\,334\,510 & Red (ens.) & 0.377 & 0.322 & 57.0 \\
+TOTCUART & 100\,000 & Red & 0.287 & 0.275 & 37.1 \\
+TOTCUART & 100\,000 & RF & -0.028 & 0.153 & 33.6 \\
+TOTCUART & 500\,000 & Red & 0.328 & 0.295 & 38.6 \\
+TOTCUART & 500\,000 & RF & -0.155 & 0.105 & 33.1 \\
+TOTCUART & 1\,000\,000 & Red & 0.309 & 0.289 & 39.1 \\
+TOTCUART & 1\,000\,000 & RF & -0.209 & 0.085 & 32.8 \\
+TOTCUART & 10\,000\,000 & Red & 0.330 & 0.298 & 39.0 \\
+TOTCUART & 10\,000\,000 & RF & -0.294 & 0.053 & 32.7 \\
+TOTCUART & 27\,334\,510 & Red (ens.) & 0.338 & 0.301 & 39.2 \\
+JEFE\_EDAD & 100\,000 & Red & 0.316 & 0.311 & 3.4 \\
+JEFE\_EDAD & 100\,000 & RF & 0.304 & 0.299 & 3.3 \\
+JEFE\_EDAD & 500\,000 & Red & 0.379 & 0.341 & 3.6 \\
+JEFE\_EDAD & 500\,000 & RF & 0.324 & 0.309 & 3.4 \\
+JEFE\_EDAD & 1\,000\,000 & Red & 0.373 & 0.340 & 3.5 \\
+JEFE\_EDAD & 1\,000\,000 & RF & 0.329 & 0.312 & 3.4 \\
+JEFE\_EDAD & 10\,000\,000 & Red & 0.387 & 0.345 & 3.7 \\
+JEFE\_EDAD & 10\,000\,000 & RF & 0.340 & 0.318 & 3.3 \\
+JEFE\_EDAD & 27\,334\,510 & Red (ens.) & 0.388 & 0.348 & 3.6 \\
+\end{longtable}}

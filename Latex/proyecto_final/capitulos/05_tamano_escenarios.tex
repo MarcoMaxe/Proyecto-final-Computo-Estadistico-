@@ -1,0 +1,10 @@
+\subsubsection{Tamaño de los escenarios}
+ \label{sec:tamano_escenarios}
+ 
+La Tabla~\ref{tab:esc_tam} presenta el número de celdas ocultas en cada combinación de mecanismo y nivel de pérdida. El conjunto de prueba contiene 2\,925\,406 celdas observadas correspondientes a variables imputables. Con el nivel de pérdida de 5\,\% se ocultan 146\,255 celdas, mientras que con el nivel de 40\,\% se ocultan 1\,170\,172.
+ 
+ \input{tablas/escenarios_tamano.tex}
+ 
+ Las máscaras de los quince escenarios se almacenan en archivos con el formato \texttt{test\_<mecanismo>\_<nivel>.npz}. Los cuatro métodos se evalúan sobre exactamente las mismas celdas ocultas, lo que garantiza que las diferencias de desempeño no se deban a cambios en las muestras evaluadas.
+ 
+ El número de celdas ocultas aumenta proporcionalmente con el nivel de pérdida. Los escenarios más exigentes reducen la información disponible dentro de cada vivienda y permiten examinar la degradación del desempeño de los métodos cuando se incrementa la proporción de respuestas ausentes.

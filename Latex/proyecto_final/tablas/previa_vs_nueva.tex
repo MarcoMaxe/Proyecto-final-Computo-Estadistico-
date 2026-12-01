@@ -1,0 +1,14 @@
+\begin{table}[H]
+\centering\small
+\caption{Reproducción: corrida previa (1\,000\,000 filas de prueba) frente a corrida actual (50\,000 filas de prueba, otro equipo).}\label{tab:previa}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{lcccccc}
+\toprule
+Método & Exact. previa (\%) & Exact. actual (\%) & F1 previa & F1 actual & $R^2$ previa & $R^2$ actual \\
+\midrule
+Red (ensamble de 3, 27.3 M) & 84.9 & 84.9 & 0.625 & 0.628 & 0.357 & 0.368 \\
+Random Forest (100\,000 filas) & 83.3 & 83.4 & 0.583 & 0.591 & 0.090 & 0.094 \\
+Moda/media por municipio & 79.0 & 79.0 & 0.458 & 0.468 & -0.339 & -0.341 \\
+Moda/media global & 75.3 & 75.3 & 0.346 & 0.359 & -0.429 & -0.431 \\
+\bottomrule
+\end{tabular}}
+\end{table}

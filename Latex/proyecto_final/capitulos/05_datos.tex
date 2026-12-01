@@ -1,0 +1,183 @@
+\section{Datos y diseño experimental}\label{cap:datos}
+
+\subsection{Fuente de datos}
+La tabla de origen se encuentra en una base DuckDB \citep{raasveld2019} con el nombre \texttt{EIC\_2025\_Simulada.duckdb}. La tabla se denomina \texttt{Viviendas\_Simuladas} y contiene 39,699,242 registros, uno por vivienda. Los registros fueron expandidos por medio del factor de expansión obtenida en base a la tabla publica de la EIC2025
+
+La base original se abre siempre en modo de solo lectura. Todo lo que el procedimiento genera (tablas auxiliares, arreglos, modelos y resultados) se guarda en una base de trabajo aparte (\texttt{trabajo.duckdb}) y en una carpeta de datos. El archivo original no se modifica en ninguna etapa.
+
+\subsection{Diccionario de variables}
+El diccionario de variables consta de dos archivos de Excel. El primero, \texttt{FD\_viviendas.xlsx}, enumera 86 variables, con su bloque, el número de valores y la lista de valores válidos. El segundo, \texttt{FD\_viviendas\_no\_especificado.xlsx}, contiene 69 pares variable--código, que identifican el código que representa ``no especificado'' en cada variable (por ejemplo, 9, 99 o 999). La Sección~\ref{sec:dicc_completo} presenta la lista completa de variables y sus categorías válidas.
+
+\subsubsection{Selección de variables}
+De las 86 variables del diccionario se excluyen 8 y se conservan 78 en el modelo.
+\begin{itemize}
+\item Tres identificadores geográficos, \texttt{CVEGEO}, \texttt{CVE\_MUN} y \texttt{LOC50K}, se excluyen como predictoras porque su cardinalidad es alta (2,478 y 570 valores en las dos primeras) y se sustituyen por el perfil geográfico.
+\item Cinco variables, \texttt{TIPO\_REG}, \texttt{COBERTURA}, \texttt{ESTRATO}, \texttt{UPM} y \texttt{FACTOR}, se excluyen de manera automática porque no tienen valores válidos o son constantes, de modo que no aportan información.
+\end{itemize}
+Las 78 variables restantes son 72 categóricas y 6 numéricas. Las seis numéricas son \texttt{CUADORM}, \texttt{TOTCUART}, \texttt{NUMPERS}, \texttt{MNUMPERS}, \texttt{JEFE\_EDAD} e \texttt{INGTRHOG}. La variable de ingreso, de cola larga, se transforma con $\log(1+x)$ antes de estandarizar.
+
+\subsubsection{Variables imputables y variables solo predictoras}
+Una variable es \emph{imputable} si el diccionario le asigna un código de no especificado, ya que solo en ese caso puede tener un faltante real. Hay 69 variables imputables: 66 categóricas y 3 numéricas (\texttt{CUADORM}, \texttt{TOTCUART} y \texttt{JEFE\_EDAD}). Las 9 variables restantes participan únicamente como predictoras: \texttt{CVE\_ENT}, \texttt{FINANCIAMIENTO2}, \texttt{FINANCIAMIENTO3}, \texttt{DUE2\_NUM}, \texttt{JEFE\_SEXO}, \texttt{TAMLOC}, \texttt{NUMPERS}, \texttt{MNUMPERS} e \texttt{INGTRHOG}. La variable \texttt{TAMLOC}, tamaño de localidad, se define además como \emph{variable guía} del mecanismo MAR (Sección~\ref{sec:mecanismos_sim}).
+
+La Tabla~\ref{tab:rangos} indica el rango válido de cada variable numérica según el diccionario y su código de no especificado, cuando lo tiene. Un valor numérico fuera del rango se trata como inválido y, por tanto, como faltante.
+\input{tablas/rangos_numericas.tex}
+Solo \texttt{CUADORM}, \texttt{TOTCUART} y \texttt{JEFE\_EDAD} tienen código de no especificado. Por esa razón son las únicas numéricas imputables. De acuerdo con el diccionario utilizado, \texttt{NUMPERS}, \texttt{MNUMPERS} e \texttt{INGTRHOG} no disponen de un código de no especificado y, por tanto, no se consideran variables imputables en este estudio. Las tres participan como predictoras y se utilizan en las reglas de consistencia.
+
+\subsubsection{Dimensiones de la codificación}
+La suma de las categorías de las 72 variables categóricas es de 283, que es el ancho de la codificación one-hot. La entrada de la red se compone de los bloques que muestra la Tabla~\ref{tab:dim_entrada}.
+\begin{table}[H]
+\centering\small
+\caption{Estructura del vector de entrada de la red neuronal.}\label{tab:dim_entrada}
+\begin{tabular}{lr}
+\toprule
+Bloque & Columnas\\
+\midrule
+Valores categóricos (one-hot, 72 variables) & 283\\
+Valores numéricos estandarizados (6 variables) & 6\\
+Indicador de celda observada (78 variables) & 78\\
+Indicador de celda con pase (78 variables) & 78\\
+Perfil geográfico (283 frecuencias, 6 medias, 2 tamaños) & 291\\
+\midrule
+Total de entrada & 736\\
+Salida (283 logits categóricos y 6 numéricos) & 289\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{capitulos/05_diccionario_completo.tex}
+
+
+\subsection{Calidad de los datos: bitácora de validación}\label{sec:bitacora}
+La etapa \texttt{split} valida la tabla completa y calcula, para cada variable, el porcentaje de nulos de pase, de no especificados y de valores inválidos. De las 39,699,242 filas, 39,047,583 (98.4\,\%) no contienen ninguna celda no especificada ni inválida, y se consideran filas de referencia. Las 651,659 filas restantes (1.6\,\%) contienen al menos una celda por imputar. En ninguna variable se encontraron valores inválidos, es decir, valores que no figuran en el diccionario ni son el código de no especificado.
+
+\begin{table}[H]
+\centering\small
+\caption{Variables con mayor porcentaje de no especificados en la bitácora de validación.}\label{tab:bitacora}
+\begin{tabular}{lrr}
+\toprule
+Variable & Nulos de pase (\%) & No especificado (\%)\\
+\midrule
+\texttt{DUE1\_NUM} & 33.94 & 0.71\\
+\texttt{MCONMIG} & 0.00 & 0.36\\
+\texttt{INGR\_PEROTROPAIS} & 0.00 & 0.16\\
+\texttt{INGR\_PERDENTPAIS} & 0.00 & 0.15\\
+\texttt{ALIM\_MEN1}, \texttt{ALIM\_MEN2}, \texttt{ALIM\_MEN3} & 90.55 & 0.15\\
+\texttt{ING\_ALIM\_MEN1}, \texttt{ING\_ALIM\_MEN2}, \texttt{ING\_ALIM\_MEN3} & 90.55 & 0.15\\
+\texttt{DESP\_CATASTROFES} & 0.00 & 0.15\\
+\texttt{INGR\_JUBPEN} & 0.00 & 0.15\\
+\texttt{INGR\_AYUGOB} & 0.00 & 0.14\\
+\texttt{DESP\_INSEGURIDAD} & 0.00 & 0.14\\
+\texttt{ALIM\_ADL2} & 0.00 & 0.14\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El porcentaje de no especificados es pequeño en todas las variables: el mayor es 0.71\,\% (\texttt{DUE1\_NUM}). En cambio, el porcentaje de pases puede ser muy grande: las variables de la familia \texttt{ALIM\_MEN} y \texttt{ING\_ALIM\_MEN} tienen 90.55\,\% de nulos de pase, porque la pregunta solo aplica a un subconjunto de viviendas. Esta combinación es la razón de distinguir los dos tipos de vacío: imputar los pases habría introducido valores en más de 90\,\% de las celdas de esas variables, mientras que los no especificados reales son menos de 1\,\%.
+
+La proporción original de códigos de no especificado en la base simulada es, por tanto, considerablemente menor que los niveles de 5 a 40\,\% empleados en los escenarios de evaluación. Los escenarios de evaluación son una prueba de esfuerzo, y los resultados de la imputación de la tabla real (Sección~\ref{sec:apply}) corresponden a una proporción de 0.082\,\% de las celdas imputables.
+
+\subsection{Distribución de la dificultad de las variables}
+La Figura~\ref{fig:hist_moda} presenta la exactitud que obtendría la moda en cada una de las 66 variables categóricas imputables. La distribución es amplia: hay variables casi equilibradas, con una moda cercana a 40\,\%, y variables casi constantes, con una moda superior a 99\,\%. Los cortes de 70, 85 y 95\,\% definen los cuatro estratos que se usan en los resultados. La dificultad de una variable no está determinada por su número de categorías: la correlación entre la exactitud de la red y el número de categorías es de $-0.13$ (Figura~\ref{fig:acc_cat}), y lo que explica la dificultad es la exactitud de la moda.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{hist_moda.png}
+\caption{Distribución de la exactitud de la moda en las 66 variables categóricas imputables. Las líneas indican los cortes de los estratos.}\label{fig:hist_moda}
+\end{figure}
+
+Los tiempos de preparación de los datos ilustran la diferencia entre los dos equipos que intervinieron en el trabajo. En el equipo del estudio principal, la etapa \texttt{split} tardó 68 segundos, el cálculo del perfil geográfico 80 y la etapa \texttt{prepare} completa 227. En el equipo de la corrida previa, esas mismas etapas tardaron 214, 629 y 2\,186 segundos, es decir, unas 3 a 10 veces más. Por esa diferencia, los tiempos de los dos equipos no se mezclan en ningún análisis de costo.
+
+\subsection{Los tres estados de una celda}
+El tratamiento de los vacíos es la regla central del diseño. Cada celda de la tabla se clasifica en uno de tres estados.
+\begin{description}[leftmargin=2em,style=nextline]
+\item[Observada (estado 0).] La celda tiene un valor que pertenece al dominio válido de la variable.
+\item[Faltante (estado 1).] La celda contiene el código de no especificado, o un valor que no figura en el diccionario (dato inválido). Es la celda que se debe imputar.
+\item[Pase (estado 2).] La celda es nula (\texttt{NULL}). La pregunta no aplicaba a la vivienda. Es correcta, no se imputa y tampoco se elimina.
+\end{description}
+La clasificación se realiza al convertir cada bloque de filas en arreglos numéricos compactos, mediante la función de codificación que se describe en el Capítulo~\ref{cap:implementacion}. El estado de cada celda se guarda en una matriz de enteros de 8 bits.
+
+\subsection{Conjuntos de entrenamiento, validación y prueba}
+La partición se hace con una función hash de la llave de cada fila, módulo 100. Todas las filas con valor de grupo menor que 70 forman el conjunto de entrenamiento, las filas con grupo de 70 a 84 forman el de validación y las de 85 a 99 forman el de prueba, con proporciones aproximadas de 70, 15 y 15\,\%. Una partición por función hash es determinista: una misma fila pertenece siempre al mismo conjunto, aunque se repita el procedimiento.
+
+Solo se admiten en los tres conjuntos las filas de referencia, es decir, las que no tienen ninguna celda no especificada ni inválida (parámetro \texttt{max\_ne\_ref}\,=\,0). La razón es que, para medir el error de una imputación, se debe conocer el valor verdadero de todas las celdas que se ocultan. En una fila con un no especificado real, ese valor no existe.
+
+La Tabla~\ref{tab:tamanos} muestra los tamaños utilizados.
+\begin{table}[H]
+\centering\small
+\caption{Tamaño de los conjuntos utilizados.}\label{tab:tamanos}
+\begin{tabular}{lrl}
+\toprule
+Conjunto & Filas & Uso\\
+\midrule
+Entrenamiento & 27,334,510 & Ajuste de la red; tablas de perfil geográfico; modas y medias\\
+Validación & 200,000 & Detención temprana y reducción de la tasa de aprendizaje\\
+Prueba & 50,000 & Evaluación de todos los métodos\\
+Tabla completa & 39,699,242 & Imputación final de los no especificados reales\\
+\bottomrule
+\end{tabular}
+\end{table}
+Los tamaños se deducen de los archivos generados por la etapa de preparación. El conjunto de entrenamiento contiene todas las filas de referencia disponibles en su partición. Las pruebas con menos filas toman las primeras $N$ filas de ese conjunto, que está en un orden pseudoaleatorio fijado por la semilla, de manera que la red y el bosque reciben exactamente las mismas filas para cada $N$. En la partición hay 5,856,744 filas de validación y 5,856,329 de prueba disponibles; se usaron 200,000 y 50\,000. El perfil geográfico y las modas de referencia se calculan siempre con las 27,334,510 filas de entrenamiento, aun cuando el modelo se entrene con una submuestra, porque forman parte de la preparación de los datos y no del ajuste del modelo.
+
+\subsection{Datos de cada conjunto en disco}
+Con 27 millones de filas y 78 variables la tabla no cabe en memoria como una matriz de reales de doble precisión. Se almacena en tres arreglos compactos por conjunto, en archivos \texttt{.npy} que se leen por bloques:
+\begin{itemize}
+\item \texttt{Xc}: matriz de enteros de 8 bits con el índice de categoría de las variables categóricas;
+\item \texttt{Xn}: matriz de reales de 32 bits con el valor estandarizado de las variables numéricas;
+\item \texttt{S}: matriz de enteros de 8 bits con el estado (0, 1 o 2) de cada celda;
+\item \texttt{G}: vector de enteros con el grupo geográfico de cada fila.
+\end{itemize}
+Con este formato el conjunto de entrenamiento ocupa 4.87\,GB en disco, frente a más de 17\,GB que ocuparía en doble precisión sin compresión.
+
+\subsection{Diseño de los escenarios de pérdida artificial}\label{sec:mecanismos_sim}
+Sobre el conjunto de prueba se ocultan celdas siguiendo tres mecanismos y cinco niveles, con 15 escenarios en total. Las celdas candidatas son únicamente las celdas observadas de variables imputables. Nunca se ocultan pases ni no especificados reales.
+
+\subsubsection{Niveles}
+El nivel $q$ (5, 10, 20, 30 y 40\,\%) indica la fracción de celdas observadas de \emph{cada} variable imputable que se oculta. Si una variable tiene $n_j$ celdas observadas, el número de celdas ocultas de esa variable es $\mathrm{round}(q\,n_j)$. El reparto por variable garantiza que todas las variables estén representadas en proporción a su tamaño.
+
+La elección de los niveles requiere una precisión. En la tabla real, las celdas no especificadas representan una fracción muy pequeña de las celdas (Capítulo~\ref{cap:resultados}). Los niveles de 5 a 40\,\% se eligieron para someter a los métodos a una prueba más exigente que la aplicación real, y para observar cómo se degrada la imputación cuando la información visible por fila disminuye. Con 40\,\% de pérdida por variable, una vivienda conserva en promedio seis de cada diez respuestas, un escenario poco frecuente en las encuestas.
+
+\subsubsection{Mecanismos}
+\paragraph{MCAR.} Las celdas ocultas se eligen con el mismo peso para todas las filas.
+
+\paragraph{MAR.} La probabilidad de que una celda se oculte depende de la variable guía \texttt{TAMLOC}, siempre observada. Sea $z_i$ el valor estandarizado de \texttt{TAMLOC} de la fila $i$ (recortado a $[-4,4]$). La celda de la fila $i$ recibe el peso
+\begin{equation}
+w_i=\exp(\beta\,z_i),\qquad \beta=1.5.
+\end{equation}
+Las viviendas de localidades de mayor tamaño pierden celdas con mayor probabilidad que las de localidades pequeñas.
+
+\paragraph{MNAR.} El peso depende del valor de la propia celda. Para la variable $j$, sea $z_{ij}$ el valor estandarizado de la celda (índice de categoría en las categóricas, valor estandarizado en las numéricas):
+\begin{equation}
+w_{ij}=\exp(\beta\,z_{ij}),\qquad \beta=1.5.
+\end{equation}
+En las categóricas, el índice de categoría actúa como una variable ordinal. Las categorías con índice alto se ocultan con mayor probabilidad. El mecanismo cumple la definición de MNAR: la probabilidad de pérdida depende del valor que se pierde.
+
+Para ilustrar el efecto del exponente, la Tabla~\ref{tab:pesos_mar} muestra los pesos de MAR para varios valores de la variable guía. Una vivienda con $z=+2$ tiene un peso de 20 y una con $z=-2$ de 0.05, de modo que la primera tiene unas 400 veces más probabilidad de perder una celda que la segunda, a igual nivel. Los valores extremos están acotados por el recorte de $z$ a $[-4,4]$.
+\input{tablas/pesos_mar.tex}
+
+\subsubsection{Muestreo ponderado}
+Con $k$ celdas por ocultar entre $n$ candidatas y pesos $w$, la selección se hace por muestreo ponderado sin reemplazo con el método de Efraimidis y Spirakis \citep{efraimidis2006}. A cada candidata se le asigna la clave $\log(u)/w$, con $u$ uniforme en $(0,1)$, y se eligen las $k$ de mayor clave. El procedimiento produce exactamente $k$ celdas y tiene un costo lineal en $n$, lo que lo hace viable con millones de candidatas. Con $\beta=0$, los tres mecanismos serían equivalentes a MCAR.
+
+
+\input{capitulos/05_tamano_escenarios.tex}
+
+\subsection{Métodos comparados}
+\begin{enumerate}
+\item \textbf{Moda o media global.} Cada celda faltante categórica se imputa con la moda de la variable en el conjunto de entrenamiento, y cada numérica con su media (cero en la escala estandarizada).
+\item \textbf{Moda o media por municipio.} La moda o media se calcula dentro del grupo formado por municipio y tamaño de localidad, con los mismos conteos de entrenamiento y el mismo suavizado que usan los modelos.
+\item \textbf{Bosque aleatorio}, mediante un procedimiento iterativo inspirado en MissForest, con un modelo para cada una de las 69 variables imputables.
+\item \textbf{Autoencoder con eliminación de ruido}, en ensamble de tres semillas.
+\end{enumerate}
+Los métodos 1 y 2 definen el punto de referencia tradicional. El segundo es deliberadamente fuerte: es el que una oficina estadística aplicaría al disponer de la geografía de la vivienda.
+
+\subsection{Métricas registradas}
+Para cada escenario y método se registran, por variable y de manera global, las métricas del Capítulo~\ref{cap:imputacion}: exactitud, precisión, exhaustividad y F1 macro en las categóricas; RMSE, MAE, $R^2$, mejora de RMSE y proporción de valores exactos en las numéricas; y violaciones de las reglas \texttt{CUADORM}\,$\le$\,\texttt{TOTCUART} y \texttt{MNUMPERS}\,$\le$\,\texttt{NUMPERS}. También se registra el tiempo de imputación de cada escenario.
+
+Las reglas lógicas se evalúan sobre valores en unidades originales, con la tabla reconstruida tras la imputación. Se registra también la tasa de violación de las propias filas originales, que sirve de referencia: la regla de \texttt{MNUMPERS} se viola en 3.07\,\% de las filas de la tabla simulada aun sin ocultar nada.
+
+\subsection{Reproducibilidad}
+Todos los procesos aleatorios utilizan semillas explícitas: 2026 para la partición, la preparación y las máscaras; 0, 1 y 2 para las tres redes; y 2026 para el bosque. Los archivos de pesos, los metadatos, las máscaras y los arreglos de prueba se entregan junto con este documento, de modo que la etapa de evaluación puede repetirse sin acceso a la base de 39.7 millones de filas.
+
+\subsection{Entorno de cómputo}
+El estudio se ejecutó sobre Python 3.12.10 en un equipo con sistema operativo Windows 11 y 64\,GB de memoria RAM. TensorFlow, a partir de la versión 2.11, no ofrece soporte de GPU en Windows nativo, de manera que la red se entrenó en CPU. Las versiones de las bibliotecas fueron NumPy 2.5.5, pandas 3.1.1, SciPy 1.18.1, scikit-learn 1.9.1, TensorFlow 2.21.0 (con Keras 3.15.1), joblib 1.6.0, Matplotlib 3.11.2, PyArrow 26.0.1, openpyxl 3.1.5 y DuckDB 2.0.1. La red se implementó con TensorFlow y Keras \citep{tensorflow2015}, el bosque con scikit-learn \citep{pedregosa2011} y la lectura de datos con DuckDB.
+
+Una corrida previa del mismo procedimiento, con 1,000,000 de filas de prueba y otro equipo, se conserva como verificación de reproducibilidad (Sección~\ref{sec:previa}). Los tiempos de ese equipo no son comparables con los del estudio principal y no se utilizan para comparar técnicas.

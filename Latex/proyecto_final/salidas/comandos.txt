@@ -1,0 +1,91 @@
+cd C:\Users\alejandro.gallardo\Downloads\computo
+py install 3.12
+py -3.12 --version
+py -3.12 -m venv entorno
+call entorno\Scripts\activate.bat
+python --version
+where python
+python -m pip install --upgrade pip setuptools wheel
+python -m pip install numpy pandas scipy scikit-learn tensorflow joblib matplotlib pyarrow openpyxl duckdb
+python -c "import numpy,pandas,scipy,sklearn,tensorflow,joblib,matplotlib,pyarrow,openpyxl,duckdb; print('DEPENDENCIAS
+    OK'); print('TensorFlow:',tensorflow.__version__)"
+cd /d C:\Users\alejandro.gallardo\Downloads\computo
+call entorno\Scripts\activate.bat
+set PYTHONWARNINGS=ignore
+python comun.py info
+python comun.py split
+python comun.py prepare --set n_train=todo --set n_val=200000 --set n_test=50000 --tag final
+echo {"hidden": [512, 256], "latent": 64, "dropout": 0.0, "l2": 0.0, "lr": 0.001, "batch": 2048} >
+    data\final\best_params_dae.json
+echo {"n_estimators": 100, "max_depth": 16, "min_samples_leaf": 3, "max_features_cat": "sqrt", "max_features_num":
+    0.33, "max_iter": 2, "pasadas": 2} > data\final\best_params_rf.json
+python imputacion_dae.py train --set etiqueta=dae_prueba --set train_rows=10000 --set epochs=1 --set
+    steps_per_epoch=10 --set val_rows=5000 --set "seeds_final=[0]" --tag final
+python imputacion_dae.py train --set etiqueta=dae_100k --set train_rows=100000 --set epochs=30 --set
+    steps_per_epoch=3000 --set val_rows=200000 --set "seeds_final=[0]" --tag final > salidas_100000\dae\01_train.txt
+    2>&1
+python imputacion_dae.py evaluate --set etiqueta=dae_100k --set "seeds_final=[0]" --tag final >
+    salidas_100000\dae\02_evaluate.txt 2>&1
+python imputacion_dae.py diagnostico --set etiqueta=dae_100k --set meta_objetivo=0.90 --tag final >
+    salidas_100000\dae\03_diagnostico.txt 2>&1
+python imputacion_rf.py fit --set n_rf_train=100000 --tag final > salidas_100000\rf\01_fit.txt 2>&1
+python imputacion_rf.py evaluate --tag final > salidas_100000\rf\02_evaluate.txt 2>&1
+python imputacion_rf.py diagnostico --set meta_objetivo=0.90 --tag final > salidas_100000\rf\03_diagnostico.txt 2>&1
+python imputacion_rf.py comparar --set etiqueta_dae=dae_100k --tag final > salidas_100000\comparacion\04_comparar.txt
+    2>&1
+echo inicio apply rf 100000 %date% %time% >> comparacion_final\tiempos.txt
+python imputacion_rf.py apply --tag final > salidas_100000\rf\05_apply_1M.txt 2>&1
+echo fin apply rf 100000 %date% %time% >> comparacion_final\tiempos.txt
+python imputacion_dae.py train --set etiqueta=dae_500k --set train_rows=500000 --set epochs=30 --set
+    steps_per_epoch=3000 --set val_rows=200000 --set "seeds_final=[0]" --tag final > salidas_500000\dae\01_train.txt
+    2>&1
+python imputacion_dae.py evaluate --set etiqueta=dae_500k --set "seeds_final=[0]" --tag final >
+    salidas_500000\dae\02_evaluate.txt 2>&1
+python imputacion_dae.py diagnostico --set etiqueta=dae_500k --set meta_objetivo=0.90 --tag final >
+    salidas_500000\dae\03_diagnostico.txt 2>&1
+python imputacion_rf.py fit --set n_rf_train=500000 --tag final > salidas_500000\rf\01_fit.txt 2>&1
+python imputacion_rf.py evaluate --tag final > salidas_500000\rf\02_evaluate.txt 2>&1
+python imputacion_rf.py diagnostico --set meta_objetivo=0.90 --tag final > salidas_500000\rf\03_diagnostico.txt 2>&1
+python imputacion_rf.py comparar --set etiqueta_dae=dae_500k --tag final > salidas_500000\comparacion\04_comparar.txt
+    2>&1
+echo inicio apply rf 500000 %date% %time% >> comparacion_final\tiempos.txt
+python imputacion_rf.py apply --tag final > salidas_500000\rf\05_apply_1M.txt 2>&1
+echo fin apply rf 500000 %date% %time% >> comparacion_final\tiempos.txt
+python imputacion_dae.py train --set etiqueta=dae_1m --set train_rows=1000000 --set epochs=30 --set
+    steps_per_epoch=3000 --set val_rows=200000 --set "seeds_final=[0]" --tag final > salidas_1000000\dae\01_train.txt
+    2>&1
+python imputacion_dae.py evaluate --set etiqueta=dae_1m --set "seeds_final=[0]" --tag final >
+    salidas_1000000\dae\02_evaluate.txt 2>&1
+python imputacion_dae.py diagnostico --set etiqueta=dae_1m --set meta_objetivo=0.90 --tag final >
+    salidas_1000000\dae\03_diagnostico.txt 2>&1
+python imputacion_rf.py fit --set n_rf_train=1000000 --tag final > salidas_1000000\rf\01_fit.txt 2>&1
+python imputacion_rf.py evaluate --tag final > salidas_1000000\rf\02_evaluate.txt 2>&1
+python imputacion_rf.py diagnostico --set meta_objetivo=0.90 --tag final > salidas_1000000\rf\03_diagnostico.txt 2>&1
+python imputacion_rf.py comparar --set etiqueta_dae=dae_1m --tag final > salidas_1000000\comparacion\04_comparar.txt
+    2>&1
+echo inicio apply rf 1000000 %date% %time% >> comparacion_final\tiempos.txt
+python imputacion_rf.py apply --tag final > salidas_1000000\rf\05_apply_1M.txt 2>&1
+echo fin apply rf 1000000 %date% %time% >> comparacion_final\tiempos.txt
+python imputacion_dae.py train --set etiqueta=dae_10m --set train_rows=10000000 --set epochs=30 --set
+    steps_per_epoch=3000 --set val_rows=200000 --set "seeds_final=[0]" --tag final > salidas_10000000\dae\01_train.txt
+    2>&1
+python imputacion_dae.py evaluate --set etiqueta=dae_10m --set "seeds_final=[0]" --tag final >
+    salidas_10000000\dae\02_evaluate.txt 2>&1
+python imputacion_dae.py diagnostico --set etiqueta=dae_10m --set meta_objetivo=0.90 --tag final >
+    salidas_10000000\dae\03_diagnostico.txt 2>&1
+echo Inicio RF 10M: %date% %time% > salidas_10000000\rf\tiempo_total.txt
+python imputacion_rf.py fit --set n_rf_train=10000000 --tag final > salidas_10000000\rf\01_fit.txt 2>&1
+python imputacion_rf.py evaluate --tag final > salidas_10000000\rf\02_evaluate.txt 2>&1
+python imputacion_rf.py diagnostico --set meta_objetivo=0.90 --tag final > salidas_10000000\rf\03_diagnostico.txt 2>&1
+python imputacion_rf.py comparar --set etiqueta_dae=dae_10m --tag final > salidas_10000000\comparacion\04_comparar.txt
+    2>&1
+echo Fin RF 10M: %date% %time% >> salidas_10000000\rf\tiempo_total.txt
+echo Inicio DAE TODO: %date% %time% > salidas_todo\dae\tiempo_total.txt
+python imputacion_dae.py train --set etiqueta=dae_todo --set train_rows=todo --set epochs=30 --set
+    steps_per_epoch=3000 --set val_rows=200000 --set "seeds_final=[0,1,2]" --tag final > salidas_todo\dae\01_train.txt
+    2>&1
+python imputacion_dae.py evaluate --set etiqueta=dae_todo --set "seeds_final=[0,1,2]" --tag final >
+    salidas_todo\dae\02_evaluate.txt 2>&1
+python imputacion_dae.py diagnostico --set etiqueta=dae_todo --set meta_objetivo=0.90 --tag final >
+    salidas_todo\dae\03_diagnostico.txt 2>&1
+echo Fin DAE TODO: %date% %time% >> salidas_todo\dae\tiempo_total.txt

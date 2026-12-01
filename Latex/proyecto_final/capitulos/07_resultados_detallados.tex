@@ -1,0 +1,435 @@
+\subsection{Resultados completos por variable}
+\label{sec:resultados_completos_variable}
+
+La Tabla~\ref{tab:acc_vars} presenta la exactitud obtenida en las variables categóricas imputables mediante la moda global, la moda municipal, el bosque aleatorio y el autoencoder. La presentación desagregada permite comprobar si la superioridad global de un método se distribuye entre las variables o depende de unos pocos casos.
+
+\input{tablas/accuracy_variables.tex}
+
+La comparación muestra que las diferencias dependen de la concentración de las categorías, de la información presente en las demás columnas y de la posibilidad de recuperar relaciones multivariadas. En las variables dominadas por una sola categoría, la moda constituye una referencia difícil de superar; en las variables heterogéneas, los métodos predictivos disponen de un margen de mejora mayor.
+
+\clearpage
+
+\subsection{Escalamiento por variable}
+
+ \label{sec:escalamiento_completo}
+ 
+ La tabla siguiente presenta la evolución de la exactitud de cada variable al incrementar el número de filas de entrenamiento. Esta desagregación permite distinguir las variables que efectivamente aprovechan la información adicional de aquellas cuyo desempeño permanece estable.
+ 
+ \input{tablas/variables_escala.tex}
+ 
+ En términos generales, las mejoras más importantes se concentran en variables con distribuciones menos dominadas por la categoría modal. En las variables casi constantes, el aumento del tamaño de entrenamiento produce cambios pequeños porque la línea base ya obtiene una exactitud elevada.
+ 
+ \clearpage
+ 
+ \subsection{Resultados detallados por tamaño de entrenamiento}
+ \label{sec:resultados_detallados}
+ 
+ Las subsecciones siguientes presentan las tablas y figuras completas de las pruebas realizadas con 100\,000, 500\,000, 1\,000\,000, 10\,000\,000 y 27\,334\,510 filas. Para cada tamaño se muestran los resultados del autoencoder, el bosque aleatorio y la comparación directa entre ambos métodos.
+ 
+ Todas las pruebas utilizan las mismas 50\,000 viviendas de prueba y las mismas 15 máscaras, por lo que las diferencias observadas pueden atribuirse al método y al tamaño del conjunto de entrenamiento.
+ 
+ \subsubsection{Prueba con 100\,000 filas de entrenamiento}
+ \label{sec:p100000}
+ 
+ Esta prueba evalúa el comportamiento de ambos métodos en el conjunto de entrenamiento más pequeño. El escenario permite examinar la eficiencia muestral de los modelos y detectar si la complejidad del autoencoder produce sobreajuste cuando la información disponible es limitada.
+ 
+ \paragraph{Red neuronal, una semilla.}
+ \input{tablas/estr_100000_DAE.tex}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=0.78\linewidth]{100000/dae/dae_100k_curvas_aprendizaje.png}
+ 	\caption{Curvas de aprendizaje de la red con 100\,000 filas de entrenamiento.}\label{fig:cur_100000}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{100000/dae/dae_100k_precision_global.png}
+ 	\caption{Exactitud y mejora de RMSE de la red por mecanismo y nivel (100\,000 filas).}\label{fig:pg_100000_dae}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{100000/dae/dae_100k_diagnostico.png}
+ 	\caption{Diagnóstico por variable de la red (100\,000 filas).}\label{fig:dg_100000_dae}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{100000/dae/dae_100k_numericas.png}
+ 	\caption{Variables numéricas de la red (100\,000 filas).}\label{fig:nm_100000_dae}
+ \end{figure}
+ 
+ \begin{figure}[p]\centering
+ 	\includegraphics[height=0.86\textheight]{100000/dae/dae_100k_accuracy_por_variable.png}
+ 	\caption{Exactitud por variable de la red (100\,000 filas).}\label{fig:av_100000_dae}
+ \end{figure}
+ 
+ \input{tablas/esc_100000_DAE.tex}
+ \input{tablas/diag_100000_DAE.tex}
+ 
+ \clearpage
+ 
+ \paragraph{Random Forest}
+ \input{tablas/estr_100000_RF.tex}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{100000/rf/rf_precision_global.png}
+ 	\caption{Exactitud y mejora de RMSE del bosque por mecanismo y nivel (100\,000 filas).}\label{fig:pg_100000_rf}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{100000/rf/rf_diagnostico.png}
+ 	\caption{Diagnóstico por variable del bosque (100\,000 filas).}\label{fig:dg_100000_rf}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{100000/rf/rf_numericas.png}
+ 	\caption{Variables numéricas del bosque (100\,000 filas).}\label{fig:nm_100000_rf}
+ \end{figure}
+ 
+ \begin{figure}[p]\centering
+ 	\includegraphics[height=0.86\textheight]{100000/rf/rf_accuracy_por_variable.png}
+ 	\caption{Exactitud por variable del bosque (100\,000 filas).}\label{fig:av_100000_rf}
+ \end{figure}
+ 
+ \input{tablas/esc_100000_RF.tex}
+ \input{tablas/diag_100000_RF.tex}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{100000/comparacion/comparacion_precision_global.png}
+ 	\caption{Comparación directa de la red (una semilla) y el bosque con 100\,000 filas de entrenamiento.}\label{fig:cmp_100000}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{100000/comparacion/comparacion_numericas.png}
+ 	\caption{Comparación de las variables numéricas con 100\,000 filas de entrenamiento.}\label{fig:cmpn_100000}
+ \end{figure}
+ 
+ \begin{figure}[p]\centering
+ 	\includegraphics[height=0.86\textheight]{100000/comparacion/comparacion_accuracy_por_variable.png}
+ 	\caption{Exactitud por variable de los cuatro métodos con 100\,000 filas de entrenamiento.}\label{fig:cmpv_100000}
+ \end{figure}
+ 
+ \paragraph{Interpretación de la prueba.}
+ 
+ Con 100\,000 filas, las curvas de aprendizaje muestran que la red comienza a sobreajustarse desde las primeras épocas. A pesar de esta limitación, la comparación permite determinar si las representaciones compartidas del autoencoder ofrecen ventajas frente al entrenamiento independiente de los bosques. Los diagnósticos por variable muestran que el desempeño no es uniforme y que las diferencias se concentran en las variables de mayor dificultad.
+ 
+ 
+ \subsubsection{Prueba con 500\,000 filas de entrenamiento}
+ \label{sec:p500000}
+ 
+ El incremento a 500\,000 filas permite evaluar la primera etapa de la curva de escalamiento. La comparación con la prueba anterior muestra qué parte de la mejora puede atribuirse al aumento inicial de información y qué variables permanecen limitadas por su estructura predictiva.
+ 
+ \paragraph{Red neuronal, una semilla.}
+ \input{tablas/estr_500000_DAE.tex}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=0.78\linewidth]{500000/dae/dae_500k_curvas_aprendizaje.png}
+ 	\caption{Curvas de aprendizaje de la red con 500\,000 filas de entrenamiento.}\label{fig:cur_500000}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{500000/dae/dae_500k_precision_global.png}
+ 	\caption{Exactitud y mejora de RMSE de la red por mecanismo y nivel (500\,000 filas).}\label{fig:pg_500000_dae}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{500000/dae/dae_500k_diagnostico.png}
+ 	\caption{Diagnóstico por variable de la red (500\,000 filas).}\label{fig:dg_500000_dae}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{500000/dae/dae_500k_numericas.png}
+ 	\caption{Variables numéricas de la red (500\,000 filas).}\label{fig:nm_500000_dae}
+ \end{figure}
+ 
+ \begin{figure}[p]\centering
+ 	\includegraphics[height=0.86\textheight]{500000/dae/dae_500k_accuracy_por_variable.png}
+ 	\caption{Exactitud por variable de la red (500\,000 filas).}\label{fig:av_500000_dae}
+ \end{figure}
+ 
+ \input{tablas/esc_500000_DAE.tex}
+ \input{tablas/diag_500000_DAE.tex}
+ 
+ \clearpage
+ \paragraph{Random Forest}
+ \input{tablas/estr_500000_RF.tex}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{500000/rf/rf_precision_global.png}
+ 	\caption{Exactitud y mejora de RMSE del bosque por mecanismo y nivel (500\,000 filas).}\label{fig:pg_500000_rf}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{500000/rf/rf_diagnostico.png}
+ 	\caption{Diagnóstico por variable del bosque (500\,000 filas).}\label{fig:dg_500000_rf}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{500000/rf/rf_numericas.png}
+ 	\caption{Variables numéricas del bosque (500\,000 filas).}\label{fig:nm_500000_rf}
+ \end{figure}
+ 
+ \begin{figure}[p]\centering
+ 	\includegraphics[height=0.86\textheight]{500000/rf/rf_accuracy_por_variable.png}
+ 	\caption{Exactitud por variable del bosque (500\,000 filas).}\label{fig:av_500000_rf}
+ \end{figure}
+ 
+ \input{tablas/esc_500000_RF.tex}
+ \input{tablas/diag_500000_RF.tex}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{500000/comparacion/comparacion_precision_global.png}
+ 	\caption{Comparación directa de la red (una semilla) y el bosque con 500\,000 filas de entrenamiento.}\label{fig:cmp_500000}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{500000/comparacion/comparacion_numericas.png}
+ 	\caption{Comparación de las variables numéricas con 500\,000 filas de entrenamiento.}\label{fig:cmpn_500000}
+ \end{figure}
+ 
+ \begin{figure}[p]\centering
+ 	\includegraphics[height=0.86\textheight]{500000/comparacion/comparacion_accuracy_por_variable.png}
+ 	\caption{Exactitud por variable de los cuatro métodos con 500\,000 filas de entrenamiento.}\label{fig:cmpv_500000}
+ \end{figure}
+ 
+ \paragraph{Interpretación de la prueba.}
+ 
+ El aumento de 100\,000 a 500\,000 filas produce mejoras más visibles que los incrementos posteriores. Esto indica que una parte importante del aprendizaje ocurre en la primera expansión de la muestra. Sin embargo, las variables dominadas por una categoría mayoritaria mantienen resultados cercanos a la moda, mientras que las variables heterogéneas muestran un mayor aprovechamiento de la información adicional.
+ 
+ 
+ \subsubsection{Prueba con 1\,000\,000 de filas de entrenamiento} 
+ \label{sec:p1000000}
+ 
+ La prueba con un millón de filas constituye un punto intermedio entre los experimentos de escala moderada y los entrenamientos masivos. Además, facilita la comparación con la corrida previa, cuyo conjunto de prueba también contiene un millón de viviendas.
+ 
+ \paragraph{Red neuronal, una semilla.}
+ \input{tablas/estr_1000000_DAE.tex}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=0.78\linewidth]{1000000/dae/dae_1m_curvas_aprendizaje.png}
+ 	\caption{Curvas de aprendizaje de la red con 1\,000\,000 filas de entrenamiento.}\label{fig:cur_1000000}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{1000000/dae/dae_1m_precision_global.png}
+ 	\caption{Exactitud y mejora de RMSE de la red por mecanismo y nivel (1\,000\,000 filas).}\label{fig:pg_1000000_dae}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{1000000/dae/dae_1m_diagnostico.png}
+ 	\caption{Diagnóstico por variable de la red (1\,000\,000 filas).}\label{fig:dg_1000000_dae}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{1000000/dae/dae_1m_numericas.png}
+ 	\caption{Variables numéricas de la red (1\,000\,000 filas).}\label{fig:nm_1000000_dae}
+ \end{figure}
+ 
+ \begin{figure}[p]\centering
+ 	\includegraphics[height=0.86\textheight]{1000000/dae/dae_1m_accuracy_por_variable.png}
+ 	\caption{Exactitud por variable de la red (1\,000\,000 filas).}\label{fig:av_1000000_dae}
+ \end{figure}
+ 
+ \input{tablas/esc_1000000_DAE.tex}
+ \input{tablas/diag_1000000_DAE.tex}
+ 
+ \clearpage
+ \paragraph{Random Forest}
+ \input{tablas/estr_1000000_RF.tex}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{1000000/rf/rf_precision_global.png}
+ 	\caption{Exactitud y mejora de RMSE del bosque por mecanismo y nivel (1\,000\,000 filas).}\label{fig:pg_1000000_rf}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{1000000/rf/rf_diagnostico.png}
+ 	\caption{Diagnóstico por variable del bosque (1\,000\,000 filas).}\label{fig:dg_1000000_rf}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{1000000/rf/rf_numericas.png}
+ 	\caption{Variables numéricas del bosque (1\,000\,000 filas).}\label{fig:nm_1000000_rf}
+ \end{figure}
+ 
+ \begin{figure}[p]\centering
+ 	\includegraphics[height=0.86\textheight]{1000000/rf/rf_accuracy_por_variable.png}
+ 	\caption{Exactitud por variable del bosque (1\,000\,000 filas).}\label{fig:av_1000000_rf}
+ \end{figure}
+ 
+ \input{tablas/esc_1000000_RF.tex}
+ \input{tablas/diag_1000000_RF.tex}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{1000000/comparacion/comparacion_precision_global.png}
+ 	\caption{Comparación directa de la red (una semilla) y el bosque con 1\,000\,000 filas de entrenamiento.}\label{fig:cmp_1000000}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{1000000/comparacion/comparacion_numericas.png}
+ 	\caption{Comparación de las variables numéricas con 1\,000\,000 filas de entrenamiento.}\label{fig:cmpn_1000000}
+ \end{figure}
+ 
+ \begin{figure}[p]\centering
+ 	\includegraphics[height=0.86\textheight]{1000000/comparacion/comparacion_accuracy_por_variable.png}
+ 	\caption{Exactitud por variable de los cuatro métodos con 1\,000\,000 filas de entrenamiento.}\label{fig:cmpv_1000000}
+ \end{figure}
+ 
+ \paragraph{Interpretación de la prueba.}
+ 
+ Los resultados confirman la continuidad de las tendencias observadas en las pruebas anteriores. Las mejoras globales son menores que las obtenidas al pasar de 100\,000 a 500\,000 filas, lo cual anticipa rendimientos decrecientes. La comparación por variable permite identificar casos en los que el aumento de muestra todavía aporta información y otros en los que el desempeño ya se estabilizó.
+ 
+ 
+ \subsubsection{Prueba con 10\,000\,000 de filas de entrenamiento}
+  \label{sec:p10000000}
+  
+  La prueba con 10 millones de filas evalúa el comportamiento de los métodos en una escala suficientemente grande para observar sus costos computacionales. En esta etapa, la comparación no se limita a la exactitud: también se considera si la mejora compensa el tiempo y los recursos necesarios para ajustar cada modelo.
+ 
+ \paragraph{Red neuronal, una semilla.}
+ \input{tablas/estr_10000000_DAE.tex}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=0.78\linewidth]{10000000/dae/dae_10m_curvas_aprendizaje.png}
+ 	\caption{Curvas de aprendizaje de la red con 10\,000\,000 filas de entrenamiento.}\label{fig:cur_10000000}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{10000000/dae/dae_10m_precision_global.png}
+ 	\caption{Exactitud y mejora de RMSE de la red por mecanismo y nivel (10\,000\,000 filas).}\label{fig:pg_10000000_dae}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{10000000/dae/dae_10m_diagnostico.png}
+ 	\caption{Diagnóstico por variable de la red (10\,000\,000 filas).}\label{fig:dg_10000000_dae}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{10000000/dae/dae_10m_numericas.png}
+ 	\caption{Variables numéricas de la red (10\,000\,000 filas).}\label{fig:nm_10000000_dae}
+ \end{figure}
+ 
+ \begin{figure}[p]\centering
+ 	\includegraphics[height=0.86\textheight]{10000000/dae/dae_10m_accuracy_por_variable.png}
+ 	\caption{Exactitud por variable de la red (10\,000\,000 filas).}\label{fig:av_10000000_dae}
+ \end{figure}
+ 
+ \input{tablas/esc_10000000_DAE.tex}
+ \input{tablas/diag_10000000_DAE.tex}
+ 
+ \clearpage
+ \paragraph{Random Forest}
+ \input{tablas/estr_10000000_RF.tex}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{10000000/rf/rf_precision_global.png}
+ 	\caption{Exactitud y mejora de RMSE del bosque por mecanismo y nivel (10\,000\,000 filas).}\label{fig:pg_10000000_rf}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{10000000/rf/rf_diagnostico.png}
+ 	\caption{Diagnóstico por variable del bosque (10\,000\,000 filas).}\label{fig:dg_10000000_rf}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{10000000/rf/rf_numericas.png}
+ 	\caption{Variables numéricas del bosque (10\,000\,000 filas).}\label{fig:nm_10000000_rf}
+ \end{figure}
+ 
+ \begin{figure}[p]\centering
+ 	\includegraphics[height=0.86\textheight]{10000000/rf/rf_accuracy_por_variable.png}
+ 	\caption{Exactitud por variable del bosque (10\,000\,000 filas).}\label{fig:av_10000000_rf}
+ \end{figure}
+ 
+ \input{tablas/esc_10000000_RF.tex}
+ \input{tablas/diag_10000000_RF.tex}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{10000000/comparacion/comparacion_precision_global.png}
+ 	\caption{Comparación directa de la red (una semilla) y el bosque con 10\,000\,000 filas de entrenamiento.}\label{fig:cmp_10000000}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{10000000/comparacion/comparacion_numericas.png}
+ 	\caption{Comparación de las variables numéricas con 10\,000\,000 filas de entrenamiento.}\label{fig:cmpn_10000000}
+ \end{figure}
+ 
+ \begin{figure}[p]\centering
+ 	\includegraphics[height=0.86\textheight]{10000000/comparacion/comparacion_accuracy_por_variable.png}
+ 	\caption{Exactitud por variable de los cuatro métodos con 10\,000\,000 filas de entrenamiento.}\label{fig:cmpv_10000000}
+ \end{figure}
+ 
+ \paragraph{Interpretación de la prueba.}
+ 
+ El aumento a 10 millones de filas genera mejoras pequeñas en comparación con el incremento sustancial del costo computacional. Este patrón es especialmente relevante para el bosque aleatorio, cuyo entrenamiento se realiza por variable y cuyo costo crece aproximadamente con el número de filas y árboles. El autoencoder aprovecha mejor el procesamiento por lotes, aunque tampoco alcanza mejoras proporcionales al tamaño adicional.
+ 
+ 
+ \subsubsection{Prueba con 27\,334\,510 filas de entrenamiento} \label{sec:ptodo}
+ 
+ La última prueba emplea todas las filas disponibles para el entrenamiento del autoencoder y combina tres semillas. El objetivo es determinar el desempeño máximo observado dentro de la configuración experimental y evaluar si la expansión desde 10 millones hasta 27\,334\,510 filas produce una mejora sustantiva.
+ 
+ \paragraph{Red neuronal, ensamble de tres semillas.}
+ \input{tablas/estr_todo_DAE.tex}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=0.78\linewidth]{todo/dae/dae_todo_curvas_aprendizaje.png}
+ 	\caption{Curvas de aprendizaje de la red con 27\,334\,510 filas de entrenamiento.}\label{fig:cur_todo}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{todo/dae/dae_todo_precision_global.png}
+ 	\caption{Exactitud y mejora de RMSE de la red por mecanismo y nivel (27\,334\,510 filas).}\label{fig:pg_todo_dae}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{todo/dae/dae_todo_diagnostico.png}
+ 	\caption{Diagnóstico por variable de la red (27\,334\,510 filas).}\label{fig:dg_todo_dae}
+ \end{figure}
+ 
+ \begin{figure}[H]\centering
+ 	\includegraphics[width=\linewidth]{todo/dae/dae_todo_numericas.png}
+ 	\caption{Variables numéricas de la red (27\,334\,510 filas).}\label{fig:nm_todo_dae}
+ \end{figure}
+ 
+ \begin{figure}[p]\centering
+ 	\includegraphics[height=0.86\textheight]{todo/dae/dae_todo_accuracy_por_variable.png}
+ 	\caption{Exactitud por variable de la red (27\,334\,510 filas).}\label{fig:av_todo_dae}
+ \end{figure}
+ 
+ \input{tablas/esc_todo_DAE.tex}
+ \input{tablas/diag_todo_DAE.tex}
+ 
+ \paragraph{Interpretación de la prueba.}
+ 
+ El ensamble reduce parcialmente la variabilidad asociada con la inicialización de la red. No obstante, la diferencia respecto de los entrenamientos anteriores es pequeña, lo que confirma que la curva de escalamiento se aproxima a una meseta. El resultado señala que las limitaciones restantes no se explican solamente por falta de registros, sino también por la información disponible en las variables predictoras y por la incertidumbre inherente a algunas categorías.
+ 
+ 
+ \clearpage
+ 
+ \subsection{Resultados por escenario según el tamaño de entrenamiento} \label{sec:escenarios_tamano}
+ 
+ 
+ Las tablas siguientes comparan la evolución de la exactitud categórica y del coeficiente $R^2$ en cada combinación de mecanismo de pérdida, nivel de ocultamiento y tamaño del conjunto de entrenamiento. Esta presentación permite evaluar si las mejoras asociadas con el incremento de datos se mantienen en los escenarios MCAR, MAR y MNAR.
+ 
+ \input{tablas/escenarios_tamano_acc.tex}
+ 
+ \input{tablas/escenarios_tamano_r2.tex}
+ 
+ Los resultados muestran rendimientos decrecientes. Las mayores mejoras se obtienen durante los primeros incrementos del tamaño de entrenamiento, mientras que las diferencias se reducen conforme la muestra se aproxima al máximo disponible. En general, los niveles altos de pérdida conservan la mayor dificultad porque los modelos disponen de menos información observada para reconstruir cada vivienda.
+ 
+ En los escenarios MNAR, la dificultad es mayor porque la probabilidad de ausencia se relaciona con valores vinculados con la propia variable que se pretende recuperar. Por ello, el aumento del tamaño de entrenamiento no elimina por completo la diferencia respecto de MCAR y MAR.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

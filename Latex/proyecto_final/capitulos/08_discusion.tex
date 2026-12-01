@@ -1,0 +1,232 @@
+\section{Discusión}\label{cap:discusion}
+
+\subsection{Qué mide la exactitud y qué no mide}
+La exactitud de una imputación categórica es la proporción de celdas ocultas en las que la categoría estimada coincide con la verdadera. Es una medida directa y fácil de interpretar, pero depende de dos factores que no son atributos del método: la distribución de la variable y la información que sus predictoras contienen sobre ella.
+
+\paragraph{Dependencia de la distribución.}
+Una variable con una categoría dominante de 99\,\% da una exactitud de 99\,\% a cualquier método que siempre responda esa categoría. En este trabajo 13 variables superan el 95\,\% de exactitud, pero en muchas de ellas la moda ya logra esa cifra (Tabla~\ref{tab:acc_vars}). Un porcentaje global alto puede resultar de incluir muchas variables fáciles y no de que el método sea bueno. Esta paradoja de la exactitud es la razón por la que se reportan, junto con ella, la mejora respecto de la moda y el F1 macro.
+
+\paragraph{Dependencia de la información.}
+El Capítulo~\ref{cap:imputacion} presentó el límite teórico: la exactitud máxima de cualquier método es la esperanza de la probabilidad condicional de la categoría más probable dado el resto de las columnas. Ese valor es una propiedad de los datos. Si la variable es poco predecible a partir de las demás, ningún método llega a 90\,\%, con independencia de su capacidad.
+
+\paragraph{Qué no mide.}
+La exactitud por celda no informa por sí sola sobre la preservación de las distribuciones, las asociaciones entre variables ni la incertidumbre de la imputación. Un método que asigna siempre la categoría más probable puede sobrerrepresentar las categorías frecuentes. El F1 macro ayuda a detectar el bajo reconocimiento de las categorías minoritarias, pero tampoco demuestra que se conserven las correlaciones, covarianzas o distribuciones conjuntas.
+
+\subsection{Por qué la exactitud global no alcanzó la meta de 90\,\%}
+La meta de 90 a 95\,\% se definió antes de conocer la estructura de dependencia de los datos. Los resultados muestran que no se alcanza con ninguna de las dos técnicas ni con ningún tamaño de entrenamiento, y los datos aportan cinco argumentos.
+
+\begin{enumerate}
+\item \textbf{El techo depende del estrato.} La red superó el 90\,\% en los estratos de moda alta (91.1\,\% con moda entre 85 y 95\,\%, y 98.1\,\% con moda mayor o igual a 95\,\%). En los estratos de moda baja la exactitud fue de 75.2\,\% (moda menor que 70\,\%) y 85.0\,\% (moda de 70 a 85\,\%). Esas variables suman 64.7\,\% de las celdas, de modo que su exactitud determina el resultado global.
+\item \textbf{Dos técnicas muy distintas fallan en las mismas variables.} El bosque, que usa árboles y codificación ordinal, y la red, que usa codificación one-hot y capas densas, tienen exactitudes por variable casi idénticas (correlación de 0.983). Diez de las doce variables más difíciles son las mismas en las dos listas. Si el límite estuviera en la arquitectura, no coincidirían de esta manera. La coincidencia es compatible con un límite impuesto por los datos. No lo demuestra, porque ambos modelos reciben las mismas columnas de entrada, y una información que ninguna de ellas contiene no puede ser aprovechada por ninguno.
+\item \textbf{Cien veces más datos casi no cambian el resultado.} Entre 100\,000 y 10 millones de filas, la exactitud de la red aumentó 0.8 puntos y la del bosque 0.3 (Figura~\ref{fig:escala_exactitud}). Si la limitación fuera la cantidad de datos de entrenamiento, el efecto de multiplicarlos por 100 habría sido mayor. Esa es la evidencia más directa de que el límite no está en el tamaño del entrenamiento.
+\item \textbf{El mecanismo no aleatorio impone una penalización adicional.} Bajo MNAR la exactitud de la red es de 79.1\,\%, frente a 87.8\,\% bajo MCAR y MAR. Si se mide solo MCAR y MAR, el resultado se aproxima a 88\,\%, sin llegar tampoco a 90.
+\item \textbf{La aritmética de los estratos.} La exactitud global es el promedio de la exactitud de los estratos, ponderado por la fracción de celdas de cada uno:
+\begin{equation}
+\text{Exactitud global}=\sum_{s}w_s\,\text{Exactitud}_s,\qquad w=(0.319,\;0.328,\;0.209,\;0.144).
+\end{equation}
+Con los valores de la red, $0.319(0.752)+0.328(0.850)+0.209(0.911)+0.144(0.981)=0.850$. Si los dos estratos de moda alta permanecen en sus valores actuales, su aporte conjunto es de 0.332. Para llegar a 0.90, los dos estratos de moda baja tendrían que alcanzar una exactitud conjunta de $(0.90-0.332)/0.647=0.878$; su exactitud conjunta actual es de 0.802. Se requeriría una mejora adicional de 7.7 puntos en variables donde la red ya mejora 14.6 y 9.8 puntos respecto de la moda. Para llegar a 95\,\%, esos estratos tendrían que alcanzar 95.6\,\%, cifra que supondría predecir casi sin error variables cuya moda es menor que 85\,\%.
+\end{enumerate}
+
+La conclusión es que la meta se cumple en las variables donde los datos lo permiten y no se cumple en el promedio, porque una parte importante de las variables carece de información predictora suficiente. El resultado no se atribuye a una deficiencia de implementación, y el estudio de escalamiento lo respalda con un experimento y no solo con un argumento.
+
+\subsubsection{Variables sin información: \texttt{RADIO} y \texttt{SERV\_TV\_PAGA}}
+\texttt{RADIO} tiene una moda de 40.0\,\%, y la red y el bosque alcanzan 55.3\,\% y 55.6\,\%. La mejora es de unos 15 puntos, y aun así la exactitud es baja. En \texttt{SERV\_TV\_PAGA} la red alcanza 71.3\,\%, el bosque 72.3\,\% y la moda 72.6\,\%: ningún modelo mejora a la moda, porque las demás columnas no distinguen entre viviendas con y sin televisión de paga mejor que la frecuencia global. Los modelos que intentan predecir las categorías minoritarias cometen en esa variable más errores en la categoría mayoritaria de los que aciertan en la minoritaria. Con 66 variables imputables, las excepciones son tres: \texttt{SERV\_TV\_PAGA}, \texttt{MOTOCICLETA} y \texttt{BICICLETA}, y en ninguna la diferencia supera 1.3 puntos.
+
+\subsubsection{Categorías poco frecuentes}
+ \label{sec:disc_categorias_raras}
+ 
+ La exactitud global está dominada por las celdas y categorías de mayor frecuencia. En consecuencia, un modelo puede obtener un resultado elevado y mantener un desempeño limitado en categorías poco frecuentes. El F1 macro reduce este problema al asignar el mismo peso a las categorías consideradas en cada variable, pero una sola cifra promedio no sustituye el análisis desagregado.
+ 
+ La revisión por variable muestra que la dificultad se relaciona con la concentración de la distribución y con la información disponible en las otras columnas. Para una aplicación posterior sería conveniente reportar precisión, exhaustividad y matrices de confusión en variables prioritarias, así como el cambio en la proporción de las categorías menos frecuentes después de la imputación.
+ 
+ También podrían evaluarse pérdidas ponderadas o muestreo estratificado durante el entrenamiento. Estas estrategias presentan un compromiso: mejorar la recuperación de categorías poco frecuentes puede reducir la exactitud de la categoría dominante. Por ello, cualquier ajuste debería evaluarse con métricas por categoría y no únicamente mediante exactitud global.
+
+\subsection{Por qué un resultado de 85\,\% es mejor que la imputación tradicional}
+El mismo resultado puede juzgarse con otra pregunta: ¿cuántos errores comete cada método sobre las mismas celdas? La Tabla~\ref{tab:errores} lo muestra.
+
+\input{tablas/errores.tex}
+
+La red comete \redGlob\,\% menos errores que la moda global, \redMun\,\% menos que la moda por municipio y 7.5\,\% menos que el mejor bosque. Seis razones respaldan que, aun sin llegar a 90\,\%, el resultado es mejor que la alternativa tradicional.
+
+\begin{enumerate}
+\item \textbf{El punto de comparación es la moda, no el 100\,\%.} El criterio para valorar una imputación es cuánta información adicional aprovecha respecto de no usar información. La moda global alcanza \accGlob\,\% y la red \accDaeTodo\,\%. La ganancia de 9.6 puntos se obtiene en un conjunto donde 14 variables no tienen margen de mejora.
+\item \textbf{La comparación es justa.} Los cuatro métodos se evaluaron sobre las mismas viviendas y las mismas celdas ocultas, con las mismas fórmulas. La moda por municipio usa además el mismo perfil geográfico que los modelos. La diferencia entre ambos se debe, por tanto, a la relación entre las variables de la fila, que la moda no aprovecha.
+\item \textbf{La ventaja se mantiene en los tres mecanismos y en los cinco niveles.} Aun en el caso desfavorable de MNAR con 5\,\% de pérdida, la red obtiene 76.0\,\% frente a 60.5\,\% de la moda global.
+\item \textbf{El F1 macro refleja una mejora cualitativa.} El F1 macro de la moda global (\fuGlob) es bajo porque nunca predice una categoría distinta de la más frecuente. Con la red aumenta a \fuDaeTodo. La imputación reproduce, por tanto, las categorías minoritarias y no solo la mayoritaria, lo que preserva mejor la distribución de las variables en los análisis posteriores.
+\item \textbf{La diferencia es de otro orden en las numéricas.} Las dos medias de referencia producen un $R^2$ negativo (\rdGlob{} y \rdMun): imputar la media global o la media del grupo es peor que utilizar la media de los valores ocultos. La red explica \rdDaeTodo{} de la varianza y reduce el error \mrDaeTodo{} respecto de la media. La media por municipio, que agrega información geográfica, lo reduce solo \mrMun.
+\item \textbf{La imputación es coherente.} La red no violó la regla de cuartos para dormir y cuartos totales, mientras que las modas la violaron en 0.64 y 0.77\,\% de las filas. Un método que produce combinaciones imposibles introduce errores que las pruebas de exactitud por variable no detectan.
+\end{enumerate}
+
+\subsubsection{Contribución de la información geográfica y de la relación entre variables}
+La moda por municipio mejora 3.7 puntos sobre la global (de \accGlob{} a \accMun\,\%). Esa mejora es la medida del valor de la información geográfica por sí sola. La red agrega 5.9 puntos adicionales. De los 9.6 puntos que separan a la red de la moda global, aproximadamente 38\,\% se explican por la geografía y 62\,\% por la relación entre variables de la fila. Es una descomposición aproximada, porque la red usa el perfil geográfico y las demás variables de manera conjunta, y no se separó su contribución con un experimento de ablación específico.
+
+\subsection{Comparación entre la red y el bosque}
+\subsubsection{Rendimiento a igual cantidad de datos}
+En cada uno de los cuatro tamaños en los que se probaron ambos modelos, la red superó al bosque en exactitud, en F1 macro, en $R^2$ y en mejora de RMSE (Tabla~\ref{tab:escala_calidad}). La ventaja en exactitud fue de 0.6, 1.1, 1.0 y 1.2 puntos con 100\,000, 500\,000, 1 millón y 10 millones de filas. Con 500\,000 filas o más, la red superó al bosque en los 15 escenarios (Tabla~\ref{tab:victorias}). Con 100\,000 filas, la ventaja se redujo y el bosque ganó un escenario, por la razón que se discute a continuación.
+
+\subsubsection{El sobreajuste de la red con pocos datos}
+La red entrenada con 100\,000 filas mostró sobreajuste evidente: su mejor pérdida de validación ocurrió en la primera época, mientras que la de entrenamiento siguió bajando (Figura~\ref{fig:curvas_todas}). La configuración, con 822\,000 parámetros aproximadamente, sin abandono ni penalización, y con un presupuesto de 90\,000 actualizaciones, es adecuada para millones de filas y excesiva para cien mil. Aun así, esa red (\accDaeCien\,\%) no quedó por debajo del bosque entrenado con 100 veces más filas (\accRfDiez\,\%). La comparación es desfavorable para la red en ese tamaño, porque los hiperparámetros no se ajustaron a él, y favorable en el argumento: una red mal ajustada, entrenada con la centésima parte de los datos, iguala el resultado del bosque con los datos completos.
+
+\subsubsection{Rendimientos decrecientes en ambos modelos}
+La mejora al aumentar los datos es pequeña en los dos modelos y se concentra en el primer salto. La red pasó de 84.0 a 84.6\,\% al cambiar de 100\,000 a 500\,000 filas, y de 84.6 a 84.8\,\% al llegar a 10 millones. El bosque pasó de 83.4 a 83.5 y 83.6\,\%. A este nivel de calidad, las diferencias de una décima de punto entre pruebas contiguas no son distinguibles del ruido de medición (Sección~\ref{sec:amenazas}). Ese comportamiento es el que predice el razonamiento del límite de información: cuando el modelo ya extrae lo que las columnas contienen, los datos adicionales aportan poco.
+
+\subsubsection{Variables numéricas}\label{sec:disc_rf_num}
+La mayor diferencia aparece en las numéricas. La red mejora con los datos (de 0.311 a 0.360 de $R^2$) y el bosque empeora (de 0.094 a $-0.034$). El deterioro del bosque se concentra en \texttt{CUADORM} y \texttt{TOTCUART}, mientras que en \texttt{JEFE\_EDAD} el bosque mejora con los datos (de 0.304 a 0.340). Los datos del estudio no permiten identificar la causa. Se plantean tres hipótesis que no se pusieron a prueba.
+\begin{enumerate}
+\item \emph{Retroalimentación del procedimiento iterativo.} Las dos variables de cuartos son una el mejor predictor de la otra. En el ajuste, cada bosque se entrena con valores de relleno o con predicciones de rondas anteriores en las celdas ocultas. Un bosque con más filas puede ajustarse con más fidelidad a esas predicciones intermedias, y el error de una variable se transfiere a la otra en las rondas siguientes.
+\item \emph{Hiperparámetros fijos.} La profundidad máxima (16) y el mínimo por hoja (3) se mantuvieron constantes. Con más filas, esos límites equivalen a árboles proporcionalmente más someros, y la configuración puede no ser adecuada para tamaños grandes.
+\item \emph{Efecto del mecanismo MNAR sobre el $R^2$.} Bajo MNAR, el $R^2$ del bosque es de $-0.771$ con 10 millones de filas frente a $-0.524$ con 100\,000, de modo que gran parte del deterioro del promedio proviene de ese mecanismo.
+\end{enumerate}
+Un experimento de ablación con una sola iteración de ajuste, o con la profundidad y el mínimo por hoja reajustados, permitiría distinguirlas. No se realizó.
+
+\subsubsection{Hallazgo: el bosque entrenado con 10 millones de filas fue viable}
+Antes del estudio se consideró posible que el bosque no pudiera entrenarse con 10 millones de filas. Sí pudo: en un equipo con 64\,GB de memoria el ajuste de los 69 bosques tardó 4.92 horas y se completó sin error. Por tanto, el estudio no respalda la afirmación de que el bosque no funciona con tantos registros. Lo que respalda es otra más precisa: su costo de entrenamiento crece de forma casi lineal con las filas, y esa inversión de 143 veces más tiempo (frente a 100\,000 filas) produjo 0.3 puntos de exactitud y un deterioro del $R^2$ numérico.
+
+\subsection{Relación con la literatura}
+\citet{stekhoven2012} reportaron que MissForest imputa datos de tipo mixto con errores menores que otros métodos disponibles en su estudio, lo cual es coherente con el resultado de este trabajo: el bosque supera con claridad a la imputación por moda y por media, tanto en categóricas (83.4 a 83.6\,\% frente a 75.3 y 79.0\,\%) como en la reducción del error numérico respecto de la media. Su desempeño relativo a la red es el que varía según el criterio: es cercano en categóricas y claramente menor en numéricas.
+
+\citet{gondara2018} propusieron el autoencoder con eliminación de ruido para la imputación y sostuvieron que ofrece una alternativa competitiva a los métodos por ecuaciones encadenadas. El presente trabajo no incluye una comparación con MICE, de modo que no contrasta esa afirmación. Lo que aporta es una comparación contra un bosque de tipo MissForest en una tabla de decenas de millones de filas, con tres mecanismos de pérdida, y una medición de cómo cambia esa comparación con el tamaño del entrenamiento.
+
+Dos diferencias con los trabajos citados deben tenerse presentes. La primera es la escala: los estudios originales trabajan con conjuntos de miles de filas, y en esta tabla el bosque requirió horas para ajustarse a 10 millones. La segunda es el tratamiento de los pases: los trabajos de referencia suponen que todo valor ausente es un dato faltante, mientras que en una encuesta con saltos una parte de los vacíos es información. El procedimiento de este trabajo distingue ambos casos desde la codificación.
+
+\subsection{Tiempo y costo}
+\subsubsection{Entrenamiento}
+El tiempo de entrenamiento del bosque es proporcional al tamaño de la muestra (exponente de ajuste \expRF). El de la red es constante en este estudio, porque el presupuesto de actualizaciones es fijo, y no es una propiedad del algoritmo: con un entrenamiento hasta la convergencia, el tiempo de la red también dependería del tamaño. El resultado a destacar es que, con el presupuesto fijado, la red de 10 millones de filas se entrenó en 42.5 minutos y mejoró sobre el bosque de 4.92 horas. Con 100\,000 filas el bosque es más barato (2.1 minutos frente a 13 minutos).
+
+\subsubsection{Imputación}
+En la evaluación, el bosque tardó entre 6 y 10 veces más que una sola red en imputar el mismo escenario, y 4 veces más que el ensamble de tres redes. En la imputación de la tabla real, el bosque tardó unos \applyRFseg{} segundos por 1.08 millones de filas, es decir, unos \applyRFproy{} para toda la tabla. En esa comparación, la red no puede evaluarse con el mismo criterio, porque la imputación completa de la red se midió en otro equipo (unas 2.2 horas) y no se repitió. La ventaja de velocidad de la red está medida en la evaluación y no en la aplicación a la tabla real. La diferencia se explica en parte porque, en la tabla real, solo se imputa 0.08\,\% de las celdas, y el costo del bosque depende del número de celdas por imputar, mientras que el de la red depende del número de filas.
+
+\subsubsection{Memoria y tamaño de los modelos}
+No se registró el pico de memoria del ajuste ni el tamaño de los modelos serializados. Estos datos son relevantes para el costo y se recomiendan como medición adicional. La red tiene un tamaño fijo, de 822\,000 parámetros aproximadamente, independiente del número de filas, mientras que el tamaño del bosque crece con la profundidad y el número de hojas, y por tanto con los datos.
+
+\subsection{Efecto del mecanismo de pérdida}
+\paragraph{MCAR y MAR.} La exactitud es similar (87.6 y 87.9\,\% en la red). Con MAR la pérdida depende del tamaño de localidad, que el modelo recibe como predictora y a través del perfil geográfico. Por eso la pérdida condicionada a esa variable no deteriora la imputación. El bosque se degrada más con el nivel de pérdida: pasa de 87.6 a 86.0\,\% en MCAR, mientras que la red pasa de 88.1 a 87.1\,\%.
+
+\paragraph{MNAR.} La exactitud es menor (79.1\,\% en la red) y la de los métodos tradicionales también. La causa es que las celdas ocultas pertenecen sistemáticamente a categorías de índice alto, que son las menos probables a priori. El modelo estima las probabilidades con base en los datos observados, que contienen menos ejemplos de esas categorías, y las subestima. Es el efecto conocido de la pérdida dependiente del valor: ninguna imputación basada solo en los datos observados puede corregirlo por completo sin un supuesto adicional acerca del mecanismo \citep{littlerubin2019}.
+
+\paragraph{El nivel en MNAR.} La exactitud de todos los métodos aumenta con el nivel de pérdida en MNAR. La exactitud de la moda global sobre las celdas ocultas aumenta de 60.5 a 77.5\,\%, lo que confirma que el cambio está en la composición de las celdas ocultas y no en una mejora del modelo. Por eso la ventaja de la red sobre la moda es mayor con pérdidas pequeñas (15.5 puntos con 5\,\%) que con pérdidas grandes (3.8 puntos con 40\,\%). Esta es la lectura relevante para el caso real, en el que los faltantes representan una fracción pequeña de las celdas.
+
+\subsection{Alcance de las reglas de consistencia}
+ \label{sec:disc_coherencia}
+
+Las reglas de consistencia complementan las métricas por celda porque evalúan relaciones entre variables. En este estudio se verificaron $\texttt{CUADORM}\leq\texttt{TOTCUART}$ y $\texttt{MNUMPERS}\leq\texttt{NUMPERS}$. El autoencoder no produjo violaciones de la primera regla, mientras que los incumplimientos de la segunda ya estaban presentes en la base intacta.
+
+Estos resultados no implican que el modelo garantice automáticamente todas las restricciones del cuestionario. La función de pérdida no contiene términos que obliguen a respetar relaciones lógicas, y solamente se evaluaron dos reglas. Por tanto, la consistencia observada debe interpretarse como resultado empírico, no como propiedad matemática de la arquitectura.
+
+Una extensión podría incorporar penalizaciones durante el entrenamiento o una validación posterior que proyecte las predicciones sobre el conjunto de combinaciones admisibles. En una aplicación operativa sería necesario conservar tanto el valor originalmente predicho como cualquier corrección aplicada por reglas de consistencia.
+
+\subsection{Verificación de las hipótesis}
+\begin{table}[H]
+\centering\small
+\caption{Contraste de las hipótesis con los resultados.}\label{tab:hipotesis}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.2cm}}
+\toprule
+Hipótesis & Evidencia & Resultado\\
+\midrule
+H1 & Exactitud de la red mayor que la de la moda por municipio: 87.6 frente a 81.5\,\% (MCAR), 87.9 frente a 82.5\,\% (MAR) y 79.1 frente a 73.0\,\% (MNAR) & Se confirma\\
+H2 & $R^2$ de la red: \rdDaeTodo{} en promedio (0.538, 0.507 y 0.058 por mecanismo). $R^2$ de los métodos tradicionales: \rdGlob{} y \rdMun & Se confirma; bajo MNAR el $R^2$ positivo es mínimo\\
+H3 & Exactitud en MNAR de 79.1 y 77.1\,\% (red y bosque) frente a 87.8 y 86.9\,\% en MCAR y MAR & Se confirma\\
+H4 & Exactitud de 75.2 y 85.0\,\% en los estratos de moda baja; correlación de 0.983 entre ambos modelos; cien veces más datos no mueven el resultado & Se confirma de manera indirecta; no se midió el límite de Bayes\\
+H5 & La calidad mejora con rendimientos decrecientes (red: 84.0 a 84.8\,\%; bosque: 83.4 a 83.6\,\%). El tiempo del bosque crece 143 veces con 100 veces más filas; el de la red es constante por construcción del presupuesto & Se confirma, con la salvedad de que el $R^2$ numérico del bosque empeora\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Respuesta a la pregunta de investigación}
+La pregunta era si un autoencoder de eliminación de ruido, entrenado con perfil geográfico, imputa los valores no especificados con mayor exactitud que un bosque aleatorio y que los métodos tradicionales, bajo distintos mecanismos y niveles de pérdida, y cómo cambia esa comparación al crecer el entrenamiento de cien mil a decenas de millones de filas.
+
+La respuesta que sostienen los datos es afirmativa, con matices. La red superó a las dos modas en los tres mecanismos y los cinco niveles, y superó al bosque entrenado con las mismas filas en todos los tamaños probados, con una ventaja de 0.6 a 1.2 puntos de exactitud en categóricas y una diferencia de $R^2$ de 0.2 a 0.4 en numéricas. La ventaja sobre la imputación tradicional es grande (5.9 puntos sobre la moda por municipio y 9.6 sobre la global). La ventaja sobre el bosque es pequeña en categóricas y grande en numéricas. El aumento del tamaño de entrenamiento mejora poco ambos modelos y encarece sobre todo al bosque. Ninguna técnica alcanza el 90\,\% global, por la información que contienen las columnas.
+
+\subsection{Lecciones del diseño experimental}
+El desarrollo del estudio dejó cuatro lecciones que se recomiendan para trabajos similares.
+\begin{enumerate}
+\item \textbf{Registrar los parámetros de cada ejecución.} Los hiperparámetros se escribieron a mano en archivos JSON y las opciones de la línea de comandos se reconstruyeron después a partir del historial de la terminal. Guardar de manera automática la configuración completa junto con los resultados evita esa reconstrucción.
+\item \textbf{Fijar un conjunto de prueba grande desde el inicio.} La prueba de 50\,000 viviendas es suficiente para las diferencias de varios puntos y marginal para las de una décima. Un conjunto de un millón, como el de la corrida previa, reduce el ruido a costa de un tiempo de evaluación mayor para el bosque.
+\item \textbf{Medir el costo completo.} El tiempo de entrenamiento es solo una parte. La memoria máxima, el tamaño del modelo serializado y el tiempo de la imputación a escala deben registrarse en el mismo equipo y en la misma ejecución, de modo que la comparación de costo sea directa.
+\item \textbf{Ajustar los hiperparámetros a cada tamaño.} La red de 100\,000 filas es un caso en el que una configuración válida para millones de filas resulta excesiva para un conjunto pequeño. Un ajuste por tamaño habría permitido una comparación más justa en ese extremo.
+\end{enumerate}
+
+
+\subsection{Síntesis de riesgos y medidas de control}
+ \label{sec:matriz_riesgos}
+ 
+ La Tabla~\ref{tab:matriz_riesgos} sintetiza los principales riesgos identificados durante el experimento y las medidas utilizadas o propuestas para reducir su efecto.
+ 
+ \begin{table}[H] \centering \footnotesize \caption{Riesgos metodológicos y computacionales del estudio.} \label{tab:matriz_riesgos} \begin{tabularx}{\linewidth}{ >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X} \toprule Riesgo & Evidencia & Medida de control o extensión \\ \midrule
+ 		
+ Sobreajuste con muestras pequeñas & 
+ La red de 100\,000 filas alcanza su mejor pérdida de validación en la primera época. & 
+ Detención temprana y ajuste de la arquitectura según el tamaño de entrenamiento. \\
+ 
+ Rendimientos decrecientes &
+  Después de 500\,000 filas, las mejoras de exactitud son pequeñas. &
+   Evaluar conjuntamente calidad y costo antes de aumentar la escala. \\
+
+Costo del bosque & El ajuste aumenta de 124 a 17\,726 segundos entre 100\,000 y 10 millones de filas. & Limitar el tamaño, paralelizar los modelos y ajustar sus hiperparámetros. \\
+
+Categorías poco frecuentes & La exactitud agregada puede ocultar un bajo reconocimiento de categorías minoritarias. & Reportar F1 macro y métricas por variable y categoría. \\
+
+Consistencia lógica & La arquitectura no garantiza todas las relaciones entre variables. & Aplicar validaciones posteriores y evaluar penalizaciones durante el entrenamiento. \\
+
+Comparación entre equipos & La imputación completa de la red se ejecutó en un equipo distinto. & No mezclar esos tiempos en la comparación principal y repetir ambos métodos en la misma infraestructura. \\
+
+Memoria no medida & No se registraron la RAM máxima ni el tamaño de todos los modelos. & Incorporar mediciones de memoria, almacenamiento y rendimiento por bloque. \\
+
+\bottomrule 
+\end{tabularx}
+\end{table}
+
+
+\subsection{Amenazas a la validez}
+\label{sec:amenazas}
+
+\paragraph{Tamaño del conjunto de prueba.} La prueba tiene 50\,000 viviendas. Cada escenario contiene entre 146\,255 y 1\,170\,172 celdas, y el error estándar binomial de la exactitud es de 0.03 a 0.09 puntos (Tabla~\ref{tab:esc_tam}). Esa cifra es una cota inferior, porque las celdas de una misma vivienda no son independientes y las 15 máscaras comparten las mismas viviendas. La corrida previa, con 1\,000\,000 de viviendas de prueba, reprodujo las exactitudes dentro de una décima de punto, lo que sugiere que el error real es pequeño. Diferencias de una a dos décimas entre pruebas contiguas deben considerarse ruido.
+
+\paragraph{Una semilla por tamaño.} En las pruebas 1 a 4 se entrenó una sola red. Solo con las tres semillas de la prueba 5 se dispone de una medida de la variación entre semillas (pérdidas de validación entre 0.3021 y 0.3035). No se evaluó cada semilla por separado, y por tanto no se cuantificó la variación de la exactitud entre semillas.
+
+\paragraph{Hiperparámetros fijos.} Los hiperparámetros de la red y del bosque se fijaron de manera manual y se mantuvieron en todos los tamaños. Un ajuste específico por tamaño podría cambiar los resultados de cualquiera de los dos modelos, en particular el de la red con 100\,000 filas.
+
+\paragraph{Comparación de tamaños desiguales.} La mejor red (27.3 millones de filas, tres semillas) se compara con el mejor bosque (10 millones). El bosque con las 27 millones de filas no se entrenó. La comparación a igual tamaño se hace en los cuatro primeros tamaños, y en ellos la red es una sola semilla.
+
+\paragraph{Presupuesto de entrenamiento de la red.} El número de épocas (30) y de pasos (3000) fue el mismo en todos los tamaños. Las curvas de 1, 10 y 27 millones de filas aún descendían al terminar, por lo que un entrenamiento más largo podría mejorar la red.
+
+\paragraph{Datos simulados.} La tabla es simulada. La estructura de dependencias entre variables puede diferir de la de datos reales, y la exactitud absoluta puede variar en una tabla real. La comparación entre métodos, que usa las mismas filas y celdas, es válida para esta tabla, y su generalización requeriría repetir el procedimiento con datos reales.
+
+\paragraph{Mecanismos simulados.} Los tres mecanismos usan pendientes iguales (1.5), y en MNAR el índice de categoría actúa como variable ordinal, aun cuando el orden de los códigos no siempre tiene significado.
+
+
+\paragraph{Imputación simple e incertidumbre.} Cada celda recibe un único valor. El ensamble de tres autoencoders reduce la variación asociada con la inicialización, pero el promedio de sus salidas no constituye un esquema formal de imputación múltiple. Por tanto, la incertidumbre de la imputación no se propaga hacia errores estándar, intervalos de confianza o pruebas de hipótesis de análisis posteriores.
+
+En las variables categóricas, conservar el vector de probabilidades permitiría distinguir entre imputaciones seguras y ambiguas. Dos celdas pueden recibir la misma categoría modal, pero con probabilidades muy distintas. La marca de celda imputada incorporada en la tabla final permite tratar esos valores de manera diferenciada, aunque no sustituye una cuantificación formal de incertidumbre.
+
+\paragraph{Preservación de la estructura multivariada.} \label{sec:preservacion_multivariada}
+
+
+La evaluación realizada mide principalmente la capacidad de recuperar los valores ocultos. La exactitud y el F1 macro cuantifican la calidad de la reconstrucción categórica, mientras que el RMSE y el coeficiente $R^2$ evalúan las variables numéricas. Estas métricas son necesarias, pero no garantizan por sí solas que la base completada conserve todas las relaciones multivariadas del conjunto intacto.
+
+Un método puede obtener una exactitud elevada y, aun así, modificar las correlaciones, reducir artificialmente la dispersión o favorecer las categorías mayoritarias. Este riesgo es particularmente importante cuando la base imputada se utilizará posteriormente para estimar asociaciones entre variables o ajustar modelos estadísticos.
+
+Una evaluación adicional podría comparar la matriz de covarianzas de los datos intactos, $\boldsymbol{\Sigma}$, con la matriz obtenida después de la imputación, $\widehat{\boldsymbol{\Sigma}}$. Una medida posible es la distancia relativa de Frobenius:
+
+\begin{equation} d_F \left( \boldsymbol{\Sigma}, \widehat{\boldsymbol{\Sigma}} \right) = \frac{ \left\| \boldsymbol{\Sigma} - \widehat{\boldsymbol{\Sigma}} \right\|_F }{ \left\| \boldsymbol{\Sigma} \right\|_F }. \end{equation}
+
+Los valores cercanos a cero indicarían una mejor conservación de las covarianzas. En las variables numéricas también podrían compararse medias, varianzas, cuantiles y distribuciones marginales. En las categóricas podrían analizarse las proporciones por categoría y las matrices de asociación antes y después de la imputación.
+
+Estas evaluaciones no fueron incluidas en el experimento actual. Por tanto, las conclusiones del estudio se limitan a la recuperación puntual, la consistencia lógica y el costo computacional, y no deben interpretarse como una demostración completa de preservación de todas las propiedades estadísticas de la base.
+
+
+\paragraph{Medición incompleta del costo.} No se registraron la memoria máxima ni el tamaño de los modelos serializados. La imputación completa de la red no se repitió en el equipo del estudio principal. El tiempo de imputación del bosque se midió sobre una muestra de 1.08 millones de filas y se extrapola de manera lineal.
+
+\paragraph{Aplicación a los faltantes reales.} La exactitud medida se refiere a celdas ocultas de filas completas. Las filas con faltantes reales pueden diferir de las filas completas, que son las únicas que se usan para entrenar y evaluar. Esa diferencia no se puede evaluar sin conocer los valores verdaderos de los no especificados.
+
+\subsection{Implicaciones prácticas}
+Para una oficina que deba imputar esta tabla, los resultados indican lo siguiente.
+\begin{enumerate}
+\item La imputación por moda global no debería utilizarse si se dispone de la geografía, porque la moda por municipio la supera en 3.7 puntos sin ningún costo de modelado.
+\item Con una red entrenada con 500\,000 filas se obtiene prácticamente la misma calidad que con 27 millones (84.6 frente a 84.9\,\%), con 42 minutos de entrenamiento. Entrenar con todas las filas aporta poco.
+\item El bosque aleatorio es una alternativa más simple de configurar, con resultados cercanos en categóricas (83.4 a 83.6\,\%), pero con peor imputación de las variables numéricas y con un costo de entrenamiento que crece con los datos. Con 100\,000 filas, su costo es de dos minutos y su exactitud no queda lejos.
+\item La columna de marca de celda imputada debe conservarse para permitir análisis de sensibilidad.
+\end{enumerate}
+
+
+

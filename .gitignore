@@ -1,0 +1,29 @@
+# Entornos virtuales
+Salidas/entorno/
+entorno/
+venv/
+.venv/
+env/
+
+# Cache y archivos temporales de Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Archivos del sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Archivos temporales
+*.tmp
+*.log
+
+# Bases de datos DuckDB
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp

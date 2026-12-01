@@ -1,0 +1,14 @@
+\begin{table}[H]
+\centering\small
+\caption{Variables categóricas: mejor red (ensamble, 27.3 M filas) y mejor bosque (10 M filas) frente a los métodos tradicionales.}\label{tab:resumen_cat}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{lccccc}
+\toprule
+Método & Exactitud (\%) & Mejora vs. moda (pp) & F1 macro & Precisión macro & Exhaustividad macro \\
+\midrule
+Moda/media global & 75.3 & +0.0 & 0.359 & 0.328 & 0.427 \\
+Moda/media por municipio & 79.0 & +3.7 & 0.468 & 0.556 & 0.502 \\
+Random Forest & 83.6 & +8.3 & 0.605 & 0.711 & 0.639 \\
+Red neuronal & 84.9 & +9.6 & 0.628 & 0.703 & 0.665 \\
+\bottomrule
+\end{tabular}}
+\end{table}

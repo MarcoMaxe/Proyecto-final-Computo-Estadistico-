@@ -1,0 +1,3 @@
+Usando hiperparametros calibrados: data\final\best_params_rf.json
+Entrenando 69 bosques con 100,000 filas, 78 variables, 23% de celdas escondidas en promedio...
+Listo en 124 s

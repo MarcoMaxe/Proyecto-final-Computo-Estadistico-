@@ -1,0 +1,14 @@
+\begin{table}[H]
+\centering\small
+\caption{Exactitud (\%) por estrato de variables según la moda de entrenamiento.}\label{tab:estr_comp}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{lcccccc}
+\toprule
+Estrato & Variables & Celdas (\%) & Moda & RF 10 M & Red 10 M & Red ens. 27.3 M \\
+\midrule
+moda $<$ 70\% & 23 & 31.9 & 60.6 & 74.4 & 75.2 & 75.2 \\
+moda 70-85\% & 23 & 32.8 & 75.2 & 82.7 & 84.8 & 85.0 \\
+moda 85-95\% & 12 & 20.9 & 88.7 & 90.6 & 91.1 & 91.1 \\
+moda $\geq$ 95\% & 8 & 14.4 & 97.0 & 97.7 & 98.1 & 98.1 \\
+\bottomrule
+\end{tabular}}
+\end{table}

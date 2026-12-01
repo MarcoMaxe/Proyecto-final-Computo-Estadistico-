@@ -1,0 +1,11 @@
+Resultados guardados en data\final\resultados/ (prefijo comparacion_)
+        metodo  accuracy_categoricas  mejora_vs_moda  f1_macro  precision_macro  recall_macro  r2_numericas
+    mejora_rmse_vs_media  exactos_numericas  segundos
+           DAE                 0.848           0.095     0.625            0.701         0.662         0.360
+    0.320              0.332     0.901
+            RF                 0.836           0.083     0.605            0.711         0.639        -0.034
+    0.165              0.287     5.950
+      baseline                 0.753           0.000     0.359            0.328         0.427        -0.431
+    0.000              0.206     0.000
+moda_municipio                 0.790           0.037     0.468            0.556         0.502        -0.341
+    0.031              0.215     0.000

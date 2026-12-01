@@ -1,0 +1,60 @@
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{lllccccc}
+\caption{Resultados por escenario de Red neuronal con 500\,000 filas de entrenamiento.}\label{tab:esc_500000_DAE}\\
+\toprule
+Mec. & Nivel & Método & Exact. (\%) & F1 & $R^2$ & Mej. RMSE & Exactos (\%) \\
+\midrule
+\endfirsthead
+\caption[]{Resultados por escenario de Red neuronal con 500\,000 filas de entrenamiento. (continuación)}\\
+\toprule
+Mec. & Nivel & Método & Exact. (\%) & F1 & $R^2$ & Mej. RMSE & Exactos (\%) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+MCAR & 5\% & Moda/media global & 77.20 & 0.353 & -0.001 & 0.000 & 22.6 \\
+MCAR & 5\% & Moda/media por municipio & 81.56 & 0.494 & 0.060 & 0.031 & 24.9 \\
+MCAR & 5\% & Red neuronal & 87.84 & 0.702 & 0.565 & 0.341 & 37.8 \\
+MCAR & 10\% & Moda/media global & 77.11 & 0.353 & -0.000 & 0.000 & 23.5 \\
+MCAR & 10\% & Moda/media por municipio & 81.54 & 0.497 & 0.057 & 0.029 & 25.3 \\
+MCAR & 10\% & Red neuronal & 87.63 & 0.704 & 0.535 & 0.319 & 38.4 \\
+MCAR & 20\% & Moda/media global & 77.12 & 0.351 & -0.000 & 0.000 & 23.5 \\
+MCAR & 20\% & Moda/media por municipio & 81.48 & 0.495 & 0.060 & 0.030 & 25.3 \\
+MCAR & 20\% & Red neuronal & 87.43 & 0.695 & 0.541 & 0.323 & 36.9 \\
+MCAR & 30\% & Moda/media global & 77.11 & 0.352 & -0.000 & 0.000 & 23.3 \\
+MCAR & 30\% & Moda/media por municipio & 81.45 & 0.494 & 0.056 & 0.029 & 25.2 \\
+MCAR & 30\% & Red neuronal & 87.13 & 0.689 & 0.506 & 0.298 & 36.2 \\
+MCAR & 40\% & Moda/media global & 77.14 & 0.352 & -0.000 & 0.000 & 23.2 \\
+MCAR & 40\% & Moda/media por municipio & 81.47 & 0.495 & 0.059 & 0.030 & 25.2 \\
+MCAR & 40\% & Red neuronal & 86.90 & 0.680 & 0.480 & 0.279 & 35.3 \\
+MAR & 5\% & Moda/media global & 79.38 & 0.358 & -0.005 & 0.000 & 24.3 \\
+MAR & 5\% & Moda/media por municipio & 82.52 & 0.461 & 0.047 & 0.026 & 25.4 \\
+MAR & 5\% & Red neuronal & 88.40 & 0.685 & 0.557 & 0.336 & 37.2 \\
+MAR & 10\% & Moda/media global & 79.32 & 0.356 & -0.003 & 0.000 & 23.6 \\
+MAR & 10\% & Moda/media por municipio & 82.44 & 0.457 & 0.046 & 0.024 & 25.1 \\
+MAR & 10\% & Red neuronal & 88.26 & 0.684 & 0.546 & 0.327 & 36.5 \\
+MAR & 20\% & Moda/media global & 79.27 & 0.355 & -0.004 & 0.000 & 23.7 \\
+MAR & 20\% & Moda/media por municipio & 82.51 & 0.458 & 0.047 & 0.025 & 25.0 \\
+MAR & 20\% & Red neuronal & 87.86 & 0.666 & 0.504 & 0.297 & 35.6 \\
+MAR & 30\% & Moda/media global & 79.24 & 0.354 & -0.004 & 0.000 & 23.9 \\
+MAR & 30\% & Moda/media por municipio & 82.49 & 0.458 & 0.044 & 0.024 & 25.2 \\
+MAR & 30\% & Red neuronal & 87.37 & 0.653 & 0.460 & 0.267 & 34.5 \\
+MAR & 40\% & Moda/media global & 79.25 & 0.354 & -0.004 & 0.000 & 23.9 \\
+MAR & 40\% & Moda/media por municipio & 82.51 & 0.460 & 0.047 & 0.026 & 25.3 \\
+MAR & 40\% & Red neuronal & 86.67 & 0.635 & 0.416 & 0.237 & 33.1 \\
+MNAR & 5\% & Moda/media global & 60.52 & 0.363 & -1.915 & 0.000 & 9.1 \\
+MNAR & 5\% & Moda/media por municipio & 64.86 & 0.437 & -1.717 & 0.035 & 8.8 \\
+MNAR & 5\% & Red neuronal & 75.58 & 0.512 & -0.151 & 0.366 & 20.9 \\
+MNAR & 10\% & Moda/media global & 64.98 & 0.369 & -1.659 & 0.000 & 11.0 \\
+MNAR & 10\% & Moda/media por municipio & 69.27 & 0.455 & -1.461 & 0.039 & 10.5 \\
+MNAR & 10\% & Red neuronal & 77.45 & 0.514 & -0.078 & 0.356 & 23.0 \\
+MNAR & 20\% & Moda/media global & 70.24 & 0.362 & -1.268 & 0.000 & 14.5 \\
+MNAR & 20\% & Moda/media por municipio & 74.00 & 0.448 & -1.103 & 0.038 & 14.0 \\
+MNAR & 20\% & Red neuronal & 79.39 & 0.507 & 0.048 & 0.346 & 26.6 \\
+MNAR & 30\% & Moda/media global & 74.15 & 0.373 & -0.929 & 0.000 & 18.0 \\
+MNAR & 30\% & Moda/media por municipio & 77.14 & 0.456 & -0.792 & 0.037 & 17.4 \\
+MNAR & 30\% & Red neuronal & 80.27 & 0.510 & 0.151 & 0.332 & 29.5 \\
+MNAR & 40\% & Moda/media global & 77.45 & 0.378 & -0.678 & 0.000 & 21.2 \\
+MNAR & 40\% & Moda/media por municipio & 79.62 & 0.463 & -0.565 & 0.035 & 20.6 \\
+MNAR & 40\% & Red neuronal & 81.04 & 0.523 & 0.228 & 0.319 & 31.8 \\
+\end{longtable}}

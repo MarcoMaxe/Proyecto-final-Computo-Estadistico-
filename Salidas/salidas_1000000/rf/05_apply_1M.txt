@@ -1,0 +1,19 @@
+bloque 0: 100,000 filas, 3,546 celdas imputadas
+bloque 1: 122,880 filas, 4,103 celdas imputadas
+bloque 2: 222,880 filas, 6,730 celdas imputadas
+bloque 3: 245,760 filas, 7,070 celdas imputadas
+bloque 4: 345,760 filas, 9,419 celdas imputadas
+bloque 5: 368,640 filas, 9,955 celdas imputadas
+bloque 6: 468,640 filas, 12,214 celdas imputadas
+bloque 7: 491,520 filas, 12,746 celdas imputadas
+bloque 8: 591,520 filas, 21,197 celdas imputadas
+bloque 9: 614,400 filas, 21,804 celdas imputadas
+bloque 10: 714,400 filas, 25,995 celdas imputadas
+bloque 11: 737,280 filas, 26,779 celdas imputadas
+bloque 12: 837,280 filas, 28,573 celdas imputadas
+bloque 13: 860,160 filas, 28,992 celdas imputadas
+bloque 14: 960,160 filas, 33,365 celdas imputadas
+bloque 15: 983,040 filas, 34,404 celdas imputadas
+bloque 16: 1,083,040 filas, 43,521 celdas imputadas
+Se alcanzo el tope de 1,000,000 filas.
+Tabla `tabla_imputado_rf` creada en data/trabajo.duckdb

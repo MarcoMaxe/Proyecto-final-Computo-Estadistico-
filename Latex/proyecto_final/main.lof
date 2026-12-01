@@ -1,0 +1,85 @@
+\contentsline {figure}{\numberline {1}{\ignorespaces Distribución de la exactitud de la moda en las 66 variables categóricas imputables. Las líneas indican los cortes de los estratos.}}{32}{figure.caption.19}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Flujo de etapas del procedimiento completo.}}{37}{figure.caption.25}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Arquitectura del autoencoder con eliminación de ruido: el codificador y el decodificador son simétricos, y el cuello de botella tiene activación lineal.}}{42}{figure.caption.33}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Paso de entrenamiento de la red neuronal.}}{45}{figure.caption.35}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Cálculo del perfil geográfico. El paso de leave-one-out solo se aplica a las filas de entrenamiento.}}{46}{figure.caption.36}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Curvas de aprendizaje de la semilla 0 según el número de filas de entrenamiento: pérdida de validación (izquierda) y de entrenamiento (derecha).}}{50}{figure.caption.42}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Mejor pérdida de validación de la red según el número de filas de entrenamiento.}}{51}{figure.caption.44}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Exactitud en categóricas (arriba) y mejora de RMSE en numéricas (abajo) de la red con ensamble, por mecanismo y nivel, con las dos líneas base.}}{52}{figure.caption.47}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Mismas métricas para el bosque aleatorio entrenado con 10 millones de filas.}}{52}{figure.caption.48}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Exactitud en variables categóricas según el número de filas de entrenamiento. La estrella indica el ensamble de tres redes con todas las filas.}}{53}{figure.caption.50}%
+\contentsline {figure}{\numberline {11}{\ignorespaces F1 macro en variables categóricas según el número de filas de entrenamiento.}}{54}{figure.caption.51}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Coeficiente $R^2$ en variables numéricas según el número de filas de entrenamiento.}}{55}{figure.caption.52}%
+\contentsline {figure}{\numberline {13}{\ignorespaces Mejora del RMSE respecto de imputar la media, según el número de filas de entrenamiento.}}{55}{figure.caption.53}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Proporción de valores numéricos imputados con el valor exacto, según el número de filas de entrenamiento.}}{56}{figure.caption.54}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Exactitud por mecanismo de pérdida según el número de filas de entrenamiento.}}{58}{figure.caption.62}%
+\contentsline {figure}{\numberline {16}{\ignorespaces Exactitud por estrato de variables según el número de filas de entrenamiento. La línea punteada indica la exactitud de la moda en el estrato.}}{60}{figure.caption.67}%
+\contentsline {figure}{\numberline {17}{\ignorespaces Mejora sobre la moda según la exactitud de la moda en cada variable categórica.}}{61}{figure.caption.68}%
+\contentsline {figure}{\numberline {18}{\ignorespaces Exactitud de la red según el número de categorías de la variable. El color indica la exactitud de la moda.}}{62}{figure.caption.69}%
+\contentsline {figure}{\numberline {19}{\ignorespaces Diagnóstico de la red con ensamble: exactitud de cada variable frente a la de su moda (izquierda) y distribución de la mejora sobre la moda (derecha).}}{64}{figure.caption.73}%
+\contentsline {figure}{\numberline {20}{\ignorespaces Diagnóstico del bosque aleatorio con 10 millones de filas.}}{64}{figure.caption.74}%
+\contentsline {figure}{\numberline {21}{\ignorespaces Exactitud de cada variable: red con ensamble contra bosque de 10 millones. Cada punto es una variable; la diagonal indica igualdad.}}{67}{figure.caption.78}%
+\contentsline {figure}{\numberline {22}{\ignorespaces Exactitud promedio de cada variable categórica: moda global, moda por municipio, bosque de 10 millones de filas y red de 10 millones de filas (una semilla).}}{69}{figure.caption.79}%
+\contentsline {figure}{\numberline {23}{\ignorespaces Métricas de las variables numéricas de la red con ensamble.}}{70}{figure.caption.80}%
+\contentsline {figure}{\numberline {24}{\ignorespaces Métricas de las variables numéricas del bosque con 10 millones de filas.}}{70}{figure.caption.81}%
+\contentsline {figure}{\numberline {25}{\ignorespaces Tiempo de entrenamiento según el número de filas (escala logarítmica en ambos ejes). La línea discontinua es el ajuste potencial a los cuatro tiempos medidos del bosque.}}{71}{figure.caption.84}%
+\contentsline {figure}{\numberline {26}{\ignorespaces Tiempo medio de imputación por escenario (50\,000 filas de prueba) según el tamaño de entrenamiento.}}{73}{figure.caption.86}%
+\contentsline {figure}{\numberline {27}{\ignorespaces Corrida previa: exactitud y mejora de RMSE de los cuatro métodos por mecanismo y nivel.}}{76}{figure.caption.90}%
+\contentsline {figure}{\numberline {28}{\ignorespaces Corrida previa: variables numéricas.}}{76}{figure.caption.91}%
+\contentsline {figure}{\numberline {29}{\ignorespaces Corrida previa: curvas de aprendizaje de las tres semillas.}}{77}{figure.caption.92}%
+\contentsline {figure}{\numberline {30}{\ignorespaces Corrida previa: diagnóstico de la red.}}{77}{figure.caption.93}%
+\contentsline {figure}{\numberline {31}{\ignorespaces Corrida previa: diagnóstico del bosque.}}{78}{figure.caption.94}%
+\contentsline {figure}{\numberline {32}{\ignorespaces Corrida previa: exactitud por variable de los cuatro métodos.}}{83}{figure.caption.95}%
+\contentsline {figure}{\numberline {33}{\ignorespaces Curvas de aprendizaje de la red con 100\,000 filas de entrenamiento.}}{88}{figure.caption.99}%
+\contentsline {figure}{\numberline {34}{\ignorespaces Exactitud y mejora de RMSE de la red por mecanismo y nivel (100\,000 filas).}}{89}{figure.caption.100}%
+\contentsline {figure}{\numberline {35}{\ignorespaces Diagnóstico por variable de la red (100\,000 filas).}}{89}{figure.caption.101}%
+\contentsline {figure}{\numberline {36}{\ignorespaces Variables numéricas de la red (100\,000 filas).}}{90}{figure.caption.102}%
+\contentsline {figure}{\numberline {37}{\ignorespaces Exactitud por variable de la red (100\,000 filas).}}{93}{figure.caption.103}%
+\contentsline {figure}{\numberline {38}{\ignorespaces Exactitud y mejora de RMSE del bosque por mecanismo y nivel (100\,000 filas).}}{94}{figure.caption.106}%
+\contentsline {figure}{\numberline {39}{\ignorespaces Diagnóstico por variable del bosque (100\,000 filas).}}{94}{figure.caption.107}%
+\contentsline {figure}{\numberline {40}{\ignorespaces Variables numéricas del bosque (100\,000 filas).}}{95}{figure.caption.108}%
+\contentsline {figure}{\numberline {41}{\ignorespaces Exactitud por variable del bosque (100\,000 filas).}}{96}{figure.caption.109}%
+\contentsline {figure}{\numberline {42}{\ignorespaces Comparación directa de la red (una semilla) y el bosque con 100\,000 filas de entrenamiento.}}{98}{figure.caption.110}%
+\contentsline {figure}{\numberline {43}{\ignorespaces Comparación de las variables numéricas con 100\,000 filas de entrenamiento.}}{99}{figure.caption.111}%
+\contentsline {figure}{\numberline {44}{\ignorespaces Exactitud por variable de los cuatro métodos con 100\,000 filas de entrenamiento.}}{100}{figure.caption.112}%
+\contentsline {figure}{\numberline {45}{\ignorespaces Curvas de aprendizaje de la red con 500\,000 filas de entrenamiento.}}{101}{figure.caption.116}%
+\contentsline {figure}{\numberline {46}{\ignorespaces Exactitud y mejora de RMSE de la red por mecanismo y nivel (500\,000 filas).}}{101}{figure.caption.117}%
+\contentsline {figure}{\numberline {47}{\ignorespaces Diagnóstico por variable de la red (500\,000 filas).}}{102}{figure.caption.118}%
+\contentsline {figure}{\numberline {48}{\ignorespaces Variables numéricas de la red (500\,000 filas).}}{102}{figure.caption.119}%
+\contentsline {figure}{\numberline {49}{\ignorespaces Exactitud por variable de la red (500\,000 filas).}}{106}{figure.caption.120}%
+\contentsline {figure}{\numberline {50}{\ignorespaces Exactitud y mejora de RMSE del bosque por mecanismo y nivel (500\,000 filas).}}{107}{figure.caption.123}%
+\contentsline {figure}{\numberline {51}{\ignorespaces Diagnóstico por variable del bosque (500\,000 filas).}}{107}{figure.caption.124}%
+\contentsline {figure}{\numberline {52}{\ignorespaces Variables numéricas del bosque (500\,000 filas).}}{108}{figure.caption.125}%
+\contentsline {figure}{\numberline {53}{\ignorespaces Exactitud por variable del bosque (500\,000 filas).}}{109}{figure.caption.126}%
+\contentsline {figure}{\numberline {54}{\ignorespaces Comparación directa de la red (una semilla) y el bosque con 500\,000 filas de entrenamiento.}}{111}{figure.caption.127}%
+\contentsline {figure}{\numberline {55}{\ignorespaces Comparación de las variables numéricas con 500\,000 filas de entrenamiento.}}{112}{figure.caption.128}%
+\contentsline {figure}{\numberline {56}{\ignorespaces Exactitud por variable de los cuatro métodos con 500\,000 filas de entrenamiento.}}{113}{figure.caption.129}%
+\contentsline {figure}{\numberline {57}{\ignorespaces Curvas de aprendizaje de la red con 1\,000\,000 filas de entrenamiento.}}{114}{figure.caption.133}%
+\contentsline {figure}{\numberline {58}{\ignorespaces Exactitud y mejora de RMSE de la red por mecanismo y nivel (1\,000\,000 filas).}}{114}{figure.caption.134}%
+\contentsline {figure}{\numberline {59}{\ignorespaces Diagnóstico por variable de la red (1\,000\,000 filas).}}{115}{figure.caption.135}%
+\contentsline {figure}{\numberline {60}{\ignorespaces Variables numéricas de la red (1\,000\,000 filas).}}{115}{figure.caption.136}%
+\contentsline {figure}{\numberline {61}{\ignorespaces Exactitud por variable de la red (1\,000\,000 filas).}}{119}{figure.caption.137}%
+\contentsline {figure}{\numberline {62}{\ignorespaces Exactitud y mejora de RMSE del bosque por mecanismo y nivel (1\,000\,000 filas).}}{120}{figure.caption.140}%
+\contentsline {figure}{\numberline {63}{\ignorespaces Diagnóstico por variable del bosque (1\,000\,000 filas).}}{120}{figure.caption.141}%
+\contentsline {figure}{\numberline {64}{\ignorespaces Variables numéricas del bosque (1\,000\,000 filas).}}{121}{figure.caption.142}%
+\contentsline {figure}{\numberline {65}{\ignorespaces Exactitud por variable del bosque (1\,000\,000 filas).}}{122}{figure.caption.143}%
+\contentsline {figure}{\numberline {66}{\ignorespaces Comparación directa de la red (una semilla) y el bosque con 1\,000\,000 filas de entrenamiento.}}{124}{figure.caption.144}%
+\contentsline {figure}{\numberline {67}{\ignorespaces Comparación de las variables numéricas con 1\,000\,000 filas de entrenamiento.}}{125}{figure.caption.145}%
+\contentsline {figure}{\numberline {68}{\ignorespaces Exactitud por variable de los cuatro métodos con 1\,000\,000 filas de entrenamiento.}}{126}{figure.caption.146}%
+\contentsline {figure}{\numberline {69}{\ignorespaces Curvas de aprendizaje de la red con 10\,000\,000 filas de entrenamiento.}}{127}{figure.caption.150}%
+\contentsline {figure}{\numberline {70}{\ignorespaces Exactitud y mejora de RMSE de la red por mecanismo y nivel (10\,000\,000 filas).}}{127}{figure.caption.151}%
+\contentsline {figure}{\numberline {71}{\ignorespaces Diagnóstico por variable de la red (10\,000\,000 filas).}}{128}{figure.caption.152}%
+\contentsline {figure}{\numberline {72}{\ignorespaces Variables numéricas de la red (10\,000\,000 filas).}}{128}{figure.caption.153}%
+\contentsline {figure}{\numberline {73}{\ignorespaces Exactitud por variable de la red (10\,000\,000 filas).}}{132}{figure.caption.154}%
+\contentsline {figure}{\numberline {74}{\ignorespaces Exactitud y mejora de RMSE del bosque por mecanismo y nivel (10\,000\,000 filas).}}{133}{figure.caption.157}%
+\contentsline {figure}{\numberline {75}{\ignorespaces Diagnóstico por variable del bosque (10\,000\,000 filas).}}{133}{figure.caption.158}%
+\contentsline {figure}{\numberline {76}{\ignorespaces Variables numéricas del bosque (10\,000\,000 filas).}}{134}{figure.caption.159}%
+\contentsline {figure}{\numberline {77}{\ignorespaces Exactitud por variable del bosque (10\,000\,000 filas).}}{135}{figure.caption.160}%
+\contentsline {figure}{\numberline {78}{\ignorespaces Comparación directa de la red (una semilla) y el bosque con 10\,000\,000 filas de entrenamiento.}}{137}{figure.caption.161}%
+\contentsline {figure}{\numberline {79}{\ignorespaces Comparación de las variables numéricas con 10\,000\,000 filas de entrenamiento.}}{138}{figure.caption.162}%
+\contentsline {figure}{\numberline {80}{\ignorespaces Exactitud por variable de los cuatro métodos con 10\,000\,000 filas de entrenamiento.}}{139}{figure.caption.163}%
+\contentsline {figure}{\numberline {81}{\ignorespaces Curvas de aprendizaje de la red con 27\,334\,510 filas de entrenamiento.}}{140}{figure.caption.167}%
+\contentsline {figure}{\numberline {82}{\ignorespaces Exactitud y mejora de RMSE de la red por mecanismo y nivel (27\,334\,510 filas).}}{140}{figure.caption.168}%
+\contentsline {figure}{\numberline {83}{\ignorespaces Diagnóstico por variable de la red (27\,334\,510 filas).}}{141}{figure.caption.169}%
+\contentsline {figure}{\numberline {84}{\ignorespaces Variables numéricas de la red (27\,334\,510 filas).}}{141}{figure.caption.170}%
+\contentsline {figure}{\numberline {85}{\ignorespaces Exactitud por variable de la red (27\,334\,510 filas).}}{145}{figure.caption.171}%

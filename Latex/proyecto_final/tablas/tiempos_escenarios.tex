@@ -1,0 +1,30 @@
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{llccccccc}
+\caption{Tiempo de imputación (segundos) de cada escenario, con 50\,000 filas de prueba.}\label{tab:tiempos_esc}\\
+\toprule
+Mec. & Nivel & RF 100k & RF 500k & RF 1M & RF 10M & Red 100k & Red 10M & Red ens. \\
+\midrule
+\endfirsthead
+\caption[]{Tiempo de imputación (segundos) de cada escenario, con 50\,000 filas de prueba. (continuación)}\\
+\toprule
+Mec. & Nivel & RF 100k & RF 500k & RF 1M & RF 10M & Red 100k & Red 10M & Red ens. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+MCAR & 5\% & 5.0 & 5.3 & 4.8 & 4.5 & 0.78 & 0.92 & 1.49 \\
+MCAR & 10\% & 5.5 & 5.7 & 5.3 & 4.7 & 0.77 & 0.91 & 1.50 \\
+MCAR & 20\% & 8.2 & 7.2 & 7.2 & 5.7 & 0.78 & 0.87 & 1.51 \\
+MCAR & 30\% & 10.0 & 8.9 & 8.0 & 7.1 & 0.78 & 0.86 & 1.45 \\
+MCAR & 40\% & 10.7 & 11.0 & 8.8 & 7.9 & 0.78 & 0.88 & 1.46 \\
+MAR & 5\% & 4.9 & 3.9 & 4.7 & 4.6 & 0.86 & 1.02 & 1.71 \\
+MAR & 10\% & 5.8 & 4.5 & 5.0 & 4.8 & 0.79 & 0.95 & 1.53 \\
+MAR & 20\% & 8.2 & 5.7 & 6.4 & 5.8 & 0.78 & 0.97 & 1.51 \\
+MAR & 30\% & 10.0 & 6.8 & 8.0 & 6.8 & 0.78 & 0.91 & 1.48 \\
+MAR & 40\% & 11.4 & 8.3 & 9.2 & 7.8 & 0.76 & 0.90 & 1.49 \\
+MNAR & 5\% & 5.3 & 5.8 & 4.8 & 4.6 & 0.79 & 0.94 & 1.46 \\
+MNAR & 10\% & 5.9 & 6.9 & 5.4 & 4.8 & 0.76 & 0.93 & 1.48 \\
+MNAR & 20\% & 8.3 & 9.1 & 6.8 & 5.8 & 0.75 & 0.84 & 1.53 \\
+MNAR & 30\% & 10.0 & 9.7 & 7.7 & 6.8 & 0.77 & 0.79 & 1.47 \\
+MNAR & 40\% & 11.1 & 10.9 & 8.7 & 7.6 & 0.76 & 0.84 & 1.45 \\
+\end{longtable}}

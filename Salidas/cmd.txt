@@ -1,0 +1,909 @@
+Microsoft Windows [Versión 10.0.26200.8457]
+(c) Microsoft Corporation. Todos los derechos reservados.
+
+C:\Users\alejandro.gallardo>cd C:\Users\alejandro.gallardo\Downloads\computo
+
+C:\Users\alejandro.gallardo\Downloads\computo>py install 3.12
+The signature for https://www.python.org/ftp/python/index-windows.json was successfully verified.
+Python 3.12.10 is already installed.
+Python 3.12.10 will be launched by python3.12[-64].exe
+
+C:\Users\alejandro.gallardo\Downloads\computo>py -3.12 --version
+Python 3.12.10
+
+C:\Users\alejandro.gallardo\Downloads\computo>if exist entorno rmdir /S /Q entorno
+
+C:\Users\alejandro.gallardo\Downloads\computo>py -3.12 -m venv entorno
+
+C:\Users\alejandro.gallardo\Downloads\computo>call entorno\Scripts\activate.bat
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python --version
+Python 3.12.10
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>where python
+C:\Users\alejandro.gallardo\Downloads\computo\entorno\Scripts\python.exe
+C:\Users\alejandro.gallardo\AppData\Local\Microsoft\WindowsApps\python.exe
+C:\Users\alejandro.gallardo\AppData\Local\Python\bin\python.exe
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python -m pip install --upgrade pip setuptools wheel
+Requirement already satisfied: pip in c:\users\alejandro.gallardo\downloads\computo\entorno\lib\site-packages (25.0.1)
+Collecting pip
+  Using cached pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+Collecting setuptools
+  Using cached setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting wheel
+  Using cached wheel-0.48.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting packaging>=24.0 (from wheel)
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Using cached pip-26.3-py3-none-any.whl (2.0 MB)
+Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+Using cached wheel-0.48.0-py3-none-any.whl (33 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Installing collected packages: setuptools, pip, packaging, wheel
+  Attempting uninstall: pip
+    Found existing installation: pip 25.0.1
+    Uninstalling pip-25.0.1:
+      Successfully uninstalled pip-25.0.1
+Successfully installed packaging-26.4 pip-26.3 setuptools-84.2.1 wheel-0.48.0
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python -m pip install numpy pandas scipy scikit-learn tensorflow joblib matplotlib pyarrow openpyxl duckdb
+Collecting numpy
+  Using cached numpy-2.5.5-cp312-cp312-win_amd64.whl.metadata (6.6 kB)
+Collecting pandas
+  Using cached pandas-3.1.1-cp312-cp312-win_amd64.whl.metadata (16 kB)
+Collecting scipy
+  Using cached scipy-1.18.1-cp312-cp312-win_amd64.whl.metadata (61 kB)
+Collecting scikit-learn
+  Using cached scikit_learn-1.9.1-cp312-cp312-win_amd64.whl.metadata (9.3 kB)
+Collecting tensorflow
+  Using cached tensorflow-2.21.0-cp312-cp312-win_amd64.whl.metadata (4.5 kB)
+Collecting joblib
+  Using cached joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting matplotlib
+  Using cached matplotlib-3.11.2-cp312-cp312-win_amd64.whl.metadata (80 kB)
+Collecting pyarrow
+  Using cached pyarrow-26.0.1-cp312-cp312-win_amd64.whl.metadata (3.0 kB)
+Collecting openpyxl
+  Using cached openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+Collecting duckdb
+  Using cached duckdb-2.0.1-cp312-abi3-win_amd64.whl.metadata (4.1 kB)
+Collecting python-dateutil>=2.9.0 (from pandas)
+  Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting tzdata (from pandas)
+  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting narwhals>=2.0.1 (from scikit-learn)
+  Using cached narwhals-2.29.0-py3-none-any.whl.metadata (15 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn)
+  Using cached threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting absl-py>=1.0.0 (from tensorflow)
+  Using cached absl_py-2.5.1-py3-none-any.whl.metadata (3.3 kB)
+Collecting astunparse>=1.6.0 (from tensorflow)
+  Using cached astunparse-1.6.3-py2.py3-none-any.whl.metadata (4.4 kB)
+Collecting flatbuffers>=25.9.23 (from tensorflow)
+  Using cached flatbuffers-25.12.19-py2.py3-none-any.whl.metadata (1.0 kB)
+Collecting gast!=0.5.0,!=0.5.1,!=0.5.2,>=0.2.1 (from tensorflow)
+  Using cached gast-0.7.0-py3-none-any.whl.metadata (1.5 kB)
+Collecting google_pasta>=0.1.1 (from tensorflow)
+  Using cached google_pasta-0.2.0-py3-none-any.whl.metadata (814 bytes)
+Collecting libclang>=13.0.0 (from tensorflow)
+  Using cached libclang-18.1.1-py2.py3-none-win_amd64.whl.metadata (5.3 kB)
+Collecting opt_einsum>=2.3.2 (from tensorflow)
+  Using cached opt_einsum-3.4.0-py3-none-any.whl.metadata (6.3 kB)
+Requirement already satisfied: packaging in .\entorno\Lib\site-packages (from tensorflow) (26.4)
+Collecting protobuf<8.0.0,>=6.31.1 (from tensorflow)
+  Using cached protobuf-7.36.2-cp310-abi3-win_amd64.whl.metadata (595 bytes)
+Collecting requests<3,>=2.21.0 (from tensorflow)
+  Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Requirement already satisfied: setuptools in .\entorno\Lib\site-packages (from tensorflow) (84.2.1)
+Collecting six>=1.12.0 (from tensorflow)
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting termcolor>=1.1.0 (from tensorflow)
+  Using cached termcolor-3.3.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting typing_extensions>=3.6.6 (from tensorflow)
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting wrapt>=1.11.0 (from tensorflow)
+  Using cached wrapt-2.5.2-cp312-cp312-win_amd64.whl.metadata (7.7 kB)
+Collecting grpcio<2.0,>=1.24.3 (from tensorflow)
+  Using cached grpcio-1.85.4-cp312-cp312-win_amd64.whl.metadata (3.9 kB)
+Collecting keras>=3.12.0 (from tensorflow)
+  Using cached keras-3.15.1-py3-none-any.whl.metadata (6.4 kB)
+Collecting h5py<3.15.0,>=3.11.0 (from tensorflow)
+  Using cached h5py-3.14.0-cp312-cp312-win_amd64.whl.metadata (2.7 kB)
+Collecting ml_dtypes<1.0.0,>=0.5.1 (from tensorflow)
+  Using cached ml_dtypes-0.7.0-cp312-cp312-win_amd64.whl.metadata (11 kB)
+Collecting charset_normalizer<4,>=2 (from requests<3,>=2.21.0->tensorflow)
+  Using cached charset_normalizer-3.5.3-cp312-cp312-win_amd64.whl.metadata (44 kB)
+Collecting idna<4,>=2.5 (from requests<3,>=2.21.0->tensorflow)
+  Using cached idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests<3,>=2.21.0->tensorflow)
+  Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests<3,>=2.21.0->tensorflow)
+  Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting cloudpickle>=3.0 (from joblib)
+  Using cached cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting contourpy>=1.0.1 (from matplotlib)
+  Using cached contourpy-1.4.0-cp312-cp312-win_amd64.whl.metadata (3.8 kB)
+Collecting cycler>=0.10 (from matplotlib)
+  Using cached cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib)
+  Using cached fonttools-4.69.1-cp312-cp312-win_amd64.whl.metadata (150 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib)
+  Using cached kiwisolver-1.5.1-cp312-cp312-win_amd64.whl.metadata (5.2 kB)
+Collecting pillow>=9 (from matplotlib)
+  Using cached pillow-13.0.0-cp312-cp312-win_amd64.whl.metadata (9.3 kB)
+Collecting pyparsing>=3 (from matplotlib)
+  Using cached pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting et-xmlfile (from openpyxl)
+  Using cached et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+Requirement already satisfied: wheel<1.0,>=0.23.0 in .\entorno\Lib\site-packages (from astunparse>=1.6.0->tensorflow) (0.48.0)
+Collecting rich (from keras>=3.12.0->tensorflow)
+  Using cached rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+Collecting namex (from keras>=3.12.0->tensorflow)
+  Using cached namex-0.1.0-py3-none-any.whl.metadata (322 bytes)
+Collecting optree (from keras>=3.12.0->tensorflow)
+  Using cached optree-0.20.0-cp312-cp312-win_amd64.whl.metadata (33 kB)
+Collecting markdown-it-py>=2.2.0 (from rich->keras>=3.12.0->tensorflow)
+  Using cached markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting pygments<3.0.0,>=2.13.0 (from rich->keras>=3.12.0->tensorflow)
+  Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich->keras>=3.12.0->tensorflow)
+  Using cached mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Using cached numpy-2.5.5-cp312-cp312-win_amd64.whl (12.6 MB)
+Using cached pandas-3.1.1-cp312-cp312-win_amd64.whl (10.8 MB)
+Using cached scipy-1.18.1-cp312-cp312-win_amd64.whl (36.7 MB)
+Using cached scikit_learn-1.9.1-cp312-cp312-win_amd64.whl (8.3 MB)
+Using cached tensorflow-2.21.0-cp312-cp312-win_amd64.whl (350.9 MB)
+Using cached grpcio-1.85.4-cp312-cp312-win_amd64.whl (5.6 MB)
+Using cached h5py-3.14.0-cp312-cp312-win_amd64.whl (2.9 MB)
+Using cached ml_dtypes-0.7.0-cp312-cp312-win_amd64.whl (463 kB)
+Using cached protobuf-7.36.2-cp310-abi3-win_amd64.whl (456 kB)
+Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+Using cached charset_normalizer-3.5.3-cp312-cp312-win_amd64.whl (214 kB)
+Using cached idna-3.20-py3-none-any.whl (69 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+Using cached joblib-1.6.0-py3-none-any.whl (306 kB)
+Using cached matplotlib-3.11.2-cp312-cp312-win_amd64.whl (9.3 MB)
+Using cached pyarrow-26.0.1-cp312-cp312-win_amd64.whl (29.1 MB)
+Using cached openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+Using cached duckdb-2.0.1-cp312-abi3-win_amd64.whl (16.1 MB)
+Using cached absl_py-2.5.1-py3-none-any.whl (137 kB)
+Using cached astunparse-1.6.3-py2.py3-none-any.whl (12 kB)
+Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+Using cached cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Using cached contourpy-1.4.0-cp312-cp312-win_amd64.whl (234 kB)
+Using cached cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Using cached flatbuffers-25.12.19-py2.py3-none-any.whl (26 kB)
+Using cached fonttools-4.69.1-cp312-cp312-win_amd64.whl (3.0 MB)
+Using cached gast-0.7.0-py3-none-any.whl (22 kB)
+Using cached google_pasta-0.2.0-py3-none-any.whl (57 kB)
+Using cached keras-3.15.1-py3-none-any.whl (2.4 MB)
+Using cached kiwisolver-1.5.1-cp312-cp312-win_amd64.whl (70 kB)
+Using cached libclang-18.1.1-py2.py3-none-win_amd64.whl (26.4 MB)
+Using cached narwhals-2.29.0-py3-none-any.whl (501 kB)
+Using cached opt_einsum-3.4.0-py3-none-any.whl (71 kB)
+Using cached pillow-13.0.0-cp312-cp312-win_amd64.whl (7.3 MB)
+Using cached pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Using cached termcolor-3.3.0-py3-none-any.whl (7.7 kB)
+Using cached threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Using cached wrapt-2.5.2-cp312-cp312-win_amd64.whl (106 kB)
+Using cached et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+Using cached namex-0.1.0-py3-none-any.whl (5.9 kB)
+Using cached optree-0.20.0-cp312-cp312-win_amd64.whl (567 kB)
+Using cached rich-15.0.0-py3-none-any.whl (310 kB)
+Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+Using cached markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+Using cached mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: namex, libclang, flatbuffers, wrapt, urllib3, tzdata, typing_extensions, threadpoolctl, termcolor, six, pyparsing, pygments, pyarrow, protobuf, pillow, opt_einsum, numpy, narwhals, mdurl, kiwisolver, idna, gast, fonttools, et-xmlfile, duckdb, cycler, cloudpickle, charset_normalizer, certifi, absl-py, scipy, requests, python-dateutil, optree, openpyxl, ml_dtypes, markdown-it-py, joblib, h5py, grpcio, google_pasta, contourpy, astunparse, scikit-learn, rich, pandas, matplotlib, keras, tensorflow
+Successfully installed absl-py-2.5.1 astunparse-1.6.3 certifi-2026.11.20 charset_normalizer-3.5.3 cloudpickle-3.1.3 contourpy-1.4.0 cycler-0.12.1 duckdb-2.0.1 et-xmlfile-2.0.0 flatbuffers-25.12.19 fonttools-4.69.1 gast-0.7.0 google_pasta-0.2.0 grpcio-1.85.4 h5py-3.14.0 idna-3.20 joblib-1.6.0 keras-3.15.1 kiwisolver-1.5.1 libclang-18.1.1 markdown-it-py-4.3.0 matplotlib-3.11.2 mdurl-0.1.2 ml_dtypes-0.7.0 namex-0.1.0 narwhals-2.29.0 numpy-2.5.5 openpyxl-3.1.5 opt_einsum-3.4.0 optree-0.20.0 pandas-3.1.1 pillow-13.0.0 protobuf-7.36.2 pyarrow-26.0.1 pygments-2.21.0 pyparsing-3.3.3 python-dateutil-4.0.0 requests-2.34.2 rich-15.0.0 scikit-learn-1.9.1 scipy-1.18.1 six-1.17.0 tensorflow-2.21.0 termcolor-3.3.0 threadpoolctl-3.8.0 typing_extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 wrapt-2.5.2
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python -c "import numpy,pandas,scipy,sklearn,tensorflow,joblib,matplotlib,pyarrow,openpyxl,duckdb; print('DEPENDENCIAS OK'); print('TensorFlow:',tensorflow.__version__)"
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795710015.195383  175356 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795710016.349207  175356 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+DEPENDENCIAS OK
+TensorFlow: 2.21.0
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>cd /d C:\Users\alejandro.gallardo\Downloads\computo
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>call entorno\Scripts\activate.bat
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>set PYTHONWARNINGS=ignore
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>dir comun.py imputacion_dae.py imputacion_rf.py
+ El volumen de la unidad C es Windows 11
+ El número de serie del volumen es: 42C0-5008
+
+ Directorio de C:\Users\alejandro.gallardo\Downloads\computo
+
+21/11/2026  11:39 a. m.            68,784 comun.py
+
+ Directorio de C:\Users\alejandro.gallardo\Downloads\computo
+
+21/11/2026  11:39 a. m.            17,806 imputacion_dae.py
+
+ Directorio de C:\Users\alejandro.gallardo\Downloads\computo
+
+21/11/2026  11:39 a. m.            14,809 imputacion_rf.py
+               3 archivos        101,399 bytes
+               0 dirs  834,478,080,000 bytes libres
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>dir EIC_2025_Simulada.duckdb
+ El volumen de la unidad C es Windows 11
+ El número de serie del volumen es: 42C0-5008
+
+ Directorio de C:\Users\alejandro.gallardo\Downloads\computo
+
+19/11/2026  01:51 p. m.     1,504,194,560 EIC_2025_Simulada.duckdb
+               1 archivos  1,504,194,560 bytes
+               0 dirs  834,478,080,000 bytes libres
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>dir FD_viviendas.xlsx FD_viviendas_no_especificado.xlsx
+ El volumen de la unidad C es Windows 11
+ El número de serie del volumen es: 42C0-5008
+
+ Directorio de C:\Users\alejandro.gallardo\Downloads\computo
+
+18/11/2026  08:48 p. m.            94,750 FD_viviendas.xlsx
+
+ Directorio de C:\Users\alejandro.gallardo\Downloads\computo
+
+18/11/2026  11:02 p. m.             6,343 FD_viviendas_no_especificado.xlsx
+               2 archivos        101,093 bytes
+               0 dirs  834,478,080,000 bytes libres
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python comun.py info
+Variables incluidas: 78 (72 categoricas, 6 numericas) | imputables: 69 | excluidas: 8
+Codificacion de la red: entrada=445 columnas, salida=289
+Excluidas: ['COBERTURA', 'CVEGEO', 'CVE_MUN', 'ESTRATO', 'FACTOR', 'LOC50K', 'TIPO_REG', 'UPM']
+Numericas: ['CUADORM', 'TOTCUART', 'NUMPERS', 'MNUMPERS', 'JEFE_EDAD', 'INGTRHOG']
+Imputables: 69 | Solo predictoras (sin codigo NE): ['CVE_ENT', 'FINANCIAMIENTO2', 'FINANCIAMIENTO3', 'DUE2_NUM', 'JEFE_SEXO', 'TAMLOC', 'NUMPERS', 'MNUMPERS', 'INGTRHOG']
+
+Tabla origen: origen.main.Viviendas_Simuladas -> 39,699,242 filas
+Perfil geografico ACTIVO: se usara CVEGEO (municipio) x TAMLOC; se agregan 291 columnas a la entrada al correr `prepare`.
+Columnas del diccionario que NO existen en la tabla: ninguna (todo bien)
+Columnas de la tabla que no se usan: ['COBERTURA', 'CVE_MUN', 'ESTRATO', 'FACTOR', 'ID_VIV', 'LOC50K', 'TIPO_REG', 'UPM']
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python comun.py split
+Variables incluidas: 78 (72 categoricas, 6 numericas) | imputables: 69 | excluidas: 8
+Codificacion de la red: entrada=445 columnas, salida=289
+Creando tabla_final (valida y calcula n_ne = celdas no especificadas/invalidas por fila)...
+Tabla final: 39,699,242 filas | filas de referencia (n_ne <= 0): 39,047,583 (98.4%)
+--- Bitacora (mayores % de no especificado) ---
+        variable  pct_nulos_pase  pct_no_especificado  invalidos
+        DUE1_NUM           33.94                 0.71          0
+         MCONMIG            0.00                 0.36          0
+INGR_PEROTROPAIS            0.00                 0.16          0
+INGR_PERDENTPAIS            0.00                 0.15          0
+       ALIM_MEN1           90.55                 0.15          0
+       ALIM_MEN2           90.55                 0.15          0
+       ALIM_MEN3           90.55                 0.15          0
+   ING_ALIM_MEN2           90.55                 0.15          0
+DESP_CATASTROFES            0.00                 0.15          0
+   ING_ALIM_MEN3           90.55                 0.15          0
+   ING_ALIM_MEN1           90.55                 0.15          0
+     INGR_JUBPEN            0.00                 0.15          0
+     INGR_AYUGOB            0.00                 0.14          0
+DESP_INSEGURIDAD            0.00                 0.14          0
+       ALIM_ADL2            0.00                 0.14          0
+train 27,334,510 filas disponibles
+val 5,856,744 filas disponibles
+test 5,856,329 filas disponibles
+Listo en 68 s. Siguiente paso: prepare (ahi eliges cuantas filas usar).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python comun.py prepare --set n_train=todo --set n_val=200000 --set n_test=50000 --tag final
+Variables incluidas: 78 (72 categoricas, 6 numericas) | imputables: 69 | excluidas: 8
+Codificacion de la red: entrada=445 columnas, salida=289
+train: disponibles 27,334,510 | se usaran 27,334,510
+val: disponibles 5,856,744 | se usaran 200,000
+test: disponibles 5,856,329 | se usaran 50,000
+Entrenamiento en disco: ~4.76 GB (arreglos compactos)
+Perfil geografico: 2,478 municipios y 4,580 grupos municipio x TAMLOC. Leyendo TODO el train para calcular las tablas (unos minutos)...
+  listo en 80 s: 27,334,510 filas de train | +291 columnas | entrada final = 736
+Celdas observadas e imputables en la prueba: 2,925,406
+Escenarios creados (mecanismo, nivel, celdas escondidas):
+   ('MCAR', '5%', 146255)
+   ('MCAR', '10%', 292549)
+   ('MCAR', '20%', 585064)
+   ('MCAR', '30%', 877622)
+   ('MCAR', '40%', 1170172)
+   ('MAR', '5%', 146255)
+   ('MAR', '10%', 292549)
+   ('MAR', '20%', 585064)
+   ('MAR', '30%', 877622)
+   ('MAR', '40%', 1170172)
+   ('MNAR', '5%', 146255)
+   ('MNAR', '10%', 292549)
+   ('MNAR', '20%', 585064)
+   ('MNAR', '30%', 877622)
+   ('MNAR', '40%', 1170172)
+Listo en 227 s: {'n_train': 27334510, 'n_val': 200000, 'n_test': 50000, 'vars': 78, 'imputables': 69, 'modo_faltantes': 'porcentaje', 'niveles': [0.05, 0.1, 0.2, 0.3, 0.4], 'seed': 2026}
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if exist data\final\meta.pkl (echo META OK) else (echo ERROR: FALTA META.PKL)
+META OK
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>type data\final\info_prepare.json
+{
+  "n_train": 27334510,
+  "n_val": 200000,
+  "n_test": 50000,
+  "vars": 78,
+  "imputables": 69,
+  "modo_faltantes": "porcentaje",
+  "niveles": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4
+  ],
+  "seed": 2026
+}
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>dir data\final\Xc_tr.npy data\final\Xn_tr.npy data\final\S_tr.npy
+ El volumen de la unidad C es Windows 11
+ El número de serie del volumen es: 42C0-5008
+
+ Directorio de C:\Users\alejandro.gallardo\Downloads\computo\data\final
+
+26/11/2026  11:20 a. m.     1,968,084,848 Xc_tr.npy
+
+ Directorio de C:\Users\alejandro.gallardo\Downloads\computo\data\final
+
+26/11/2026  11:20 a. m.       656,028,368 Xn_tr.npy
+
+ Directorio de C:\Users\alejandro.gallardo\Downloads\computo\data\final
+
+26/11/2026  11:20 a. m.     2,132,091,908 S_tr.npy
+               3 archivos  4,756,205,124 bytes
+               0 dirs  828,331,544,576 bytes libres
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>dir data\final\Xc_va.npy data\final\Xn_va.npy data\final\S_va.npy
+ El volumen de la unidad C es Windows 11
+ El número de serie del volumen es: 42C0-5008
+
+ Directorio de C:\Users\alejandro.gallardo\Downloads\computo\data\final
+
+26/11/2026  11:21 a. m.        14,400,128 Xc_va.npy
+
+ Directorio de C:\Users\alejandro.gallardo\Downloads\computo\data\final
+
+26/11/2026  11:21 a. m.         4,800,128 Xn_va.npy
+
+ Directorio de C:\Users\alejandro.gallardo\Downloads\computo\data\final
+
+26/11/2026  11:21 a. m.        15,600,128 S_va.npy
+               3 archivos     34,800,384 bytes
+               0 dirs  828,331,384,832 bytes libres
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>dir data\final\Xc_te.npy data\final\Xn_te.npy data\final\S_te.npy
+ El volumen de la unidad C es Windows 11
+ El número de serie del volumen es: 42C0-5008
+
+ Directorio de C:\Users\alejandro.gallardo\Downloads\computo\data\final
+
+26/11/2026  11:21 a. m.         3,600,128 Xc_te.npy
+
+ Directorio de C:\Users\alejandro.gallardo\Downloads\computo\data\final
+
+26/11/2026  11:21 a. m.         1,200,128 Xn_te.npy
+
+ Directorio de C:\Users\alejandro.gallardo\Downloads\computo\data\final
+
+26/11/2026  11:21 a. m.         3,900,128 S_te.npy
+               3 archivos      8,700,384 bytes
+               0 dirs  828,331,180,032 bytes libres
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>dir data\final\G_tr.npy data\final\G_va.npy data\final\G_te.npy
+ El volumen de la unidad C es Windows 11
+ El número de serie del volumen es: 42C0-5008
+
+ Directorio de C:\Users\alejandro.gallardo\Downloads\computo\data\final
+
+26/11/2026  11:20 a. m.       109,338,168 G_tr.npy
+
+ Directorio de C:\Users\alejandro.gallardo\Downloads\computo\data\final
+
+26/11/2026  11:21 a. m.           800,128 G_va.npy
+
+ Directorio de C:\Users\alejandro.gallardo\Downloads\computo\data\final
+
+26/11/2026  11:21 a. m.           200,128 G_te.npy
+               3 archivos    110,338,424 bytes
+               0 dirs  828,330,860,544 bytes libres
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if not exist comparacion_final mkdir comparacion_final
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if not exist modelos_rf mkdir modelos_rf
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if not exist data\final mkdir data\final
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>echo {"hidden": [512, 256], "latent": 64, "dropout": 0.0, "l2": 0.0, "lr": 0.001, "batch": 2048} > data\final\best_params_dae.json
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>echo {"n_estimators": 100, "max_depth": 16, "min_samples_leaf": 3, "max_features_cat": "sqrt", "max_features_num": 0.33, "max_iter": 2, "pasadas": 2} > data\final\best_params_rf.json
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>type data\final\best_params_dae.json
+{"hidden": [512, 256], "latent": 64, "dropout": 0.0, "l2": 0.0, "lr": 0.001, "batch": 2048}
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>type data\final\best_params_rf.json
+{"n_estimators": 100, "max_depth": 16, "min_samples_leaf": 3, "max_features_cat": "sqrt", "max_features_num": 0.33, "max_iter": 2, "pasadas": 2}
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_dae.py train --set etiqueta=dae_prueba --set train_rows=10000 --set epochs=1 --set steps_per_epoch=10 --set val_rows=5000 --set "seeds_final=[0]" --tag final
+Usando hiperparametros calibrados: data\final\best_params_dae.json
+Entrenando con 10,000 filas | 78 variables | entrada 736 | lote 2048 | 10 pasos por epoca | hasta 1 epocas | perfil geografico: SI
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795713924.491779   23604 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795713925.824633   23604 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1795713926.737973   23604 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX_VNNI AVX_VNNI_INT8 AVX_NE_CONVERT FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+10/10 ━━━━━━━━━━━━━━━━━━━━ 2s 79ms/step - loss: 0.7218 - val_loss: 0.5601 - learning_rate: 0.0010
+semilla 0: mejor val_loss = 0.5601 (21 s)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>echo Codigo prueba: %ERRORLEVEL%
+Codigo prueba: 0
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>dir /s /b data\final\*dae_prueba*
+C:\Users\alejandro.gallardo\Downloads\computo\data\final\curva_dae_prueba_seed0.csv
+C:\Users\alejandro.gallardo\Downloads\computo\data\final\dae_prueba_seed0.weights.h5
+C:\Users\alejandro.gallardo\Downloads\computo\data\final\params_dae_prueba_usados.json
+C:\Users\alejandro.gallardo\Downloads\computo\data\final\resultados\dae_prueba_curvas_aprendizaje.png
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if not exist salidas_100000\dae mkdir salidas_100000\dae
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_dae.py train --set etiqueta=dae_100k --set train_rows=100000 --set epochs=30 --set steps_per_epoch=3000 --set val_rows=200000 --set "seeds_final=[0]" --tag final > salidas_100000\dae\01_train.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_100000\dae\01_train.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_dae.py evaluate --set etiqueta=dae_100k --set "seeds_final=[0]" --tag final > salidas_100000\dae\02_evaluate.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_100000\dae\02_evaluate.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_dae.py diagnostico --set etiqueta=dae_100k --set meta_objetivo=0.90 --tag final > salidas_100000\dae\03_diagnostico.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_100000\dae\03_diagnostico.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\resultados\dae_100k*" "salidas_100000\dae\"
+data\final\resultados\dae_100k_accuracy_por_variable.png
+data\final\resultados\dae_100k_curvas_aprendizaje.png
+data\final\resultados\dae_100k_diagnostico.png
+data\final\resultados\dae_100k_diagnostico_variables.csv
+data\final\resultados\dae_100k_estratos.csv
+data\final\resultados\dae_100k_global.csv
+data\final\resultados\dae_100k_metricas.xlsx
+data\final\resultados\dae_100k_numericas.png
+data\final\resultados\dae_100k_por_variable.csv
+data\final\resultados\dae_100k_precision_global.png
+data\final\resultados\dae_100k_resumen.csv
+data\final\resultados\dae_100k_tarjeta_resumen.png
+       12 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\curva_dae_100k_seed0.csv" "salidas_100000\dae\"
+        1 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\params_dae_100k_usados.json" "salidas_100000\dae\"
+        1 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if not exist salidas_100000\rf mkdir salidas_100000\rf
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if not exist salidas_100000\comparacion mkdir salidas_100000\comparacion
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_rf.py fit --set n_rf_train=100000 --tag final > salidas_100000\rf\01_fit.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_100000\rf\01_fit.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_rf.py evaluate --tag final > salidas_100000\rf\02_evaluate.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_100000\rf\02_evaluate.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_rf.py diagnostico --set meta_objetivo=0.90 --tag final > salidas_100000\rf\03_diagnostico.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_rf.py comparar --set etiqueta_dae=dae_100k --tag final > salidas_100000\comparacion\04_comparar.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\resultados\rf_*" "salidas_100000\rf\"
+data\final\resultados\rf_accuracy_por_variable.png
+data\final\resultados\rf_diagnostico.png
+data\final\resultados\rf_diagnostico_variables.csv
+data\final\resultados\rf_estratos.csv
+data\final\resultados\rf_global.csv
+data\final\resultados\rf_metricas.xlsx
+data\final\resultados\rf_numericas.png
+data\final\resultados\rf_por_variable.csv
+data\final\resultados\rf_precision_global.png
+data\final\resultados\rf_resumen.csv
+data\final\resultados\rf_tarjeta_resumen.png
+       11 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\resultados\comparacion_*" "salidas_100000\comparacion\"
+data\final\resultados\comparacion_accuracy_por_variable.png
+data\final\resultados\comparacion_global.csv
+data\final\resultados\comparacion_metricas.xlsx
+data\final\resultados\comparacion_numericas.png
+data\final\resultados\comparacion_por_variable.csv
+data\final\resultados\comparacion_precision_global.png
+data\final\resultados\comparacion_resumen.csv
+data\final\resultados\comparacion_tarjeta_resumen.png
+        8 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\rf_imputador.pkl" "modelos_rf\rf_imputador_100000.pkl"
+        1 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if exist data\final\imputado_rf rmdir /S /Q data\final\imputado_rf
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>echo inicio apply rf 100000 %date% %time% >> comparacion_final\tiempos.txt
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_rf.py apply --tag final > salidas_100000\rf\05_apply_1M.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>echo fin apply rf 100000 %date% %time% >> comparacion_final\tiempos.txt
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if not exist salidas_500000\dae mkdir salidas_500000\dae
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_dae.py train --set etiqueta=dae_500k --set train_rows=500000 --set epochs=30 --set steps_per_epoch=3000 --set val_rows=200000 --set "seeds_final=[0]" --tag final > salidas_500000\dae\01_train.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_500000\dae\01_train.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_dae.py evaluate --set etiqueta=dae_500k --set "seeds_final=[0]" --tag final > salidas_500000\dae\02_evaluate.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_500000\dae\02_evaluate.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_dae.py diagnostico --set etiqueta=dae_500k --set meta_objetivo=0.90 --tag final > salidas_500000\dae\03_diagnostico.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_500000\dae\03_diagnostico.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\resultados\dae_500k*" "salidas_500000\dae\"
+data\final\resultados\dae_500k_accuracy_por_variable.png
+data\final\resultados\dae_500k_curvas_aprendizaje.png
+data\final\resultados\dae_500k_diagnostico.png
+data\final\resultados\dae_500k_diagnostico_variables.csv
+data\final\resultados\dae_500k_estratos.csv
+data\final\resultados\dae_500k_global.csv
+data\final\resultados\dae_500k_metricas.xlsx
+data\final\resultados\dae_500k_numericas.png
+data\final\resultados\dae_500k_por_variable.csv
+data\final\resultados\dae_500k_precision_global.png
+data\final\resultados\dae_500k_resumen.csv
+data\final\resultados\dae_500k_tarjeta_resumen.png
+       12 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\curva_dae_500k_seed0.csv" "salidas_500000\dae\"
+        1 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\params_dae_500k_usados.json" "salidas_500000\dae\"
+        1 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if not exist salidas_500000\rf mkdir salidas_500000\rf
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if not exist salidas_500000\comparacion mkdir salidas_500000\comparacion
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_rf.py fit --set n_rf_train=500000 --tag final > salidas_500000\rf\01_fit.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_500000\rf\01_fit.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_rf.py evaluate --tag final > salidas_500000\rf\02_evaluate.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_500000\rf\02_evaluate.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_rf.py diagnostico --set meta_objetivo=0.90 --tag final > salidas_500000\rf\03_diagnostico.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_rf.py comparar --set etiqueta_dae=dae_500k --tag final > salidas_500000\comparacion\04_comparar.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\resultados\rf_*" "salidas_500000\rf\"
+data\final\resultados\rf_accuracy_por_variable.png
+data\final\resultados\rf_diagnostico.png
+data\final\resultados\rf_diagnostico_variables.csv
+data\final\resultados\rf_estratos.csv
+data\final\resultados\rf_global.csv
+data\final\resultados\rf_metricas.xlsx
+data\final\resultados\rf_numericas.png
+data\final\resultados\rf_por_variable.csv
+data\final\resultados\rf_precision_global.png
+data\final\resultados\rf_resumen.csv
+data\final\resultados\rf_tarjeta_resumen.png
+       11 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\resultados\comparacion_*" "salidas_500000\comparacion\"
+data\final\resultados\comparacion_accuracy_por_variable.png
+data\final\resultados\comparacion_global.csv
+data\final\resultados\comparacion_metricas.xlsx
+data\final\resultados\comparacion_numericas.png
+data\final\resultados\comparacion_por_variable.csv
+data\final\resultados\comparacion_precision_global.png
+data\final\resultados\comparacion_resumen.csv
+data\final\resultados\comparacion_tarjeta_resumen.png
+        8 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\rf_imputador.pkl" "modelos_rf\rf_imputador_500000.pkl"
+        1 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if exist data\final\imputado_rf rmdir /S /Q data\final\imputado_rf
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>echo inicio apply rf 500000 %date% %time% >> comparacion_final\tiempos.txt
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_rf.py apply --tag final > salidas_500000\rf\05_apply_1M.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>echo fin apply rf 500000 %date% %time% >> comparacion_final\tiempos.txt
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if not exist salidas_1000000\dae mkdir salidas_1000000\dae
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_dae.py train --set etiqueta=dae_1m --set train_rows=1000000 --set epochs=30 --set steps_per_epoch=3000 --set val_rows=200000 --set "seeds_final=[0]" --tag final > salidas_1000000\dae\01_train.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_1000000\dae\01_train.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_dae.py evaluate --set etiqueta=dae_1m --set "seeds_final=[0]" --tag final > salidas_1000000\dae\02_evaluate.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_1000000\dae\02_evaluate.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_dae.py diagnostico --set etiqueta=dae_1m --set meta_objetivo=0.90 --tag final > salidas_1000000\dae\03_diagnostico.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_1000000\dae\03_diagnostico.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\resultados\dae_1m*" "salidas_1000000\dae\"
+data\final\resultados\dae_1m_accuracy_por_variable.png
+data\final\resultados\dae_1m_curvas_aprendizaje.png
+data\final\resultados\dae_1m_diagnostico.png
+data\final\resultados\dae_1m_diagnostico_variables.csv
+data\final\resultados\dae_1m_estratos.csv
+data\final\resultados\dae_1m_global.csv
+data\final\resultados\dae_1m_metricas.xlsx
+data\final\resultados\dae_1m_numericas.png
+data\final\resultados\dae_1m_por_variable.csv
+data\final\resultados\dae_1m_precision_global.png
+data\final\resultados\dae_1m_resumen.csv
+data\final\resultados\dae_1m_tarjeta_resumen.png
+       12 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\curva_dae_1m_seed0.csv" "salidas_1000000\dae\"
+        1 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\params_dae_1m_usados.json" "salidas_1000000\dae\"
+        1 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if not exist salidas_1000000\rf mkdir salidas_1000000\rf
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if not exist salidas_1000000\comparacion mkdir salidas_1000000\comparacion
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_rf.py fit --set n_rf_train=1000000 --tag final > salidas_1000000\rf\01_fit.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_1000000\rf\01_fit.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_rf.py evaluate --tag final > salidas_1000000\rf\02_evaluate.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_1000000\rf\02_evaluate.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_rf.py diagnostico --set meta_objetivo=0.90 --tag final > salidas_1000000\rf\03_diagnostico.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_rf.py comparar --set etiqueta_dae=dae_1m --tag final > salidas_1000000\comparacion\04_comparar.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\resultados\rf_*" "salidas_1000000\rf\"
+data\final\resultados\rf_accuracy_por_variable.png
+data\final\resultados\rf_diagnostico.png
+data\final\resultados\rf_diagnostico_variables.csv
+data\final\resultados\rf_estratos.csv
+data\final\resultados\rf_global.csv
+data\final\resultados\rf_metricas.xlsx
+data\final\resultados\rf_numericas.png
+data\final\resultados\rf_por_variable.csv
+data\final\resultados\rf_precision_global.png
+data\final\resultados\rf_resumen.csv
+data\final\resultados\rf_tarjeta_resumen.png
+       11 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\resultados\comparacion_*" "salidas_1000000\comparacion\"
+data\final\resultados\comparacion_accuracy_por_variable.png
+data\final\resultados\comparacion_global.csv
+data\final\resultados\comparacion_metricas.xlsx
+data\final\resultados\comparacion_numericas.png
+data\final\resultados\comparacion_por_variable.csv
+data\final\resultados\comparacion_precision_global.png
+data\final\resultados\comparacion_resumen.csv
+data\final\resultados\comparacion_tarjeta_resumen.png
+        8 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\rf_imputador.pkl" "modelos_rf\rf_imputador_1000000.pkl"
+        1 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if exist data\final\imputado_rf rmdir /S /Q data\final\imputado_rf
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>echo inicio apply rf 1000000 %date% %time% >> comparacion_final\tiempos.txt
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_rf.py apply --tag final > salidas_1000000\rf\05_apply_1M.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>echo fin apply rf 1000000 %date% %time% >> comparacion_final\tiempos.txt
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if not exist salidas_10000000\dae mkdir salidas_10000000\dae
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_dae.py train --set etiqueta=dae_10m --set train_rows=10000000 --set epochs=30 --set steps_per_epoch=3000 --set val_rows=200000 --set "seeds_final=[0]" --tag final > salidas_10000000\dae\01_train.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_10000000\dae\01_train.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_dae.py evaluate --set etiqueta=dae_10m --set "seeds_final=[0]" --tag final > salidas_10000000\dae\02_evaluate.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_10000000\dae\02_evaluate.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_dae.py diagnostico --set etiqueta=dae_10m --set meta_objetivo=0.90 --tag final > salidas_10000000\dae\03_diagnostico.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_10000000\dae\03_diagnostico.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\resultados\dae_10m*" "salidas_10000000\dae\"
+data\final\resultados\dae_10m_accuracy_por_variable.png
+data\final\resultados\dae_10m_curvas_aprendizaje.png
+data\final\resultados\dae_10m_diagnostico.png
+data\final\resultados\dae_10m_diagnostico_variables.csv
+data\final\resultados\dae_10m_estratos.csv
+data\final\resultados\dae_10m_global.csv
+data\final\resultados\dae_10m_metricas.xlsx
+data\final\resultados\dae_10m_numericas.png
+data\final\resultados\dae_10m_por_variable.csv
+data\final\resultados\dae_10m_precision_global.png
+data\final\resultados\dae_10m_resumen.csv
+data\final\resultados\dae_10m_tarjeta_resumen.png
+       12 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\curva_dae_10m_seed0.csv" "salidas_10000000\dae\"
+        1 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\params_dae_10m_usados.json" "salidas_10000000\dae\"
+        1 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if not exist salidas_10000000\rf mkdir salidas_10000000\rf
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if not exist salidas_10000000\comparacion mkdir salidas_10000000\comparacion
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if not exist modelos_rf mkdir modelos_rf
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>echo Inicio RF 10M: %date% %time% > salidas_10000000\rf\tiempo_total.txt
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_rf.py fit --set n_rf_train=10000000 --tag final > salidas_10000000\rf\01_fit.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_10000000\rf\01_fit.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_rf.py evaluate --tag final > salidas_10000000\rf\02_evaluate.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_10000000\rf\02_evaluate.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_rf.py diagnostico --set meta_objetivo=0.90 --tag final > salidas_10000000\rf\03_diagnostico.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_10000000\rf\03_diagnostico.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_rf.py comparar --set etiqueta_dae=dae_10m --tag final > salidas_10000000\comparacion\04_comparar.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_10000000\comparacion\04_comparar.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\resultados\rf_*" "salidas_10000000\rf\"
+data\final\resultados\rf_accuracy_por_variable.png
+data\final\resultados\rf_diagnostico.png
+data\final\resultados\rf_diagnostico_variables.csv
+data\final\resultados\rf_estratos.csv
+data\final\resultados\rf_global.csv
+data\final\resultados\rf_metricas.xlsx
+data\final\resultados\rf_numericas.png
+data\final\resultados\rf_por_variable.csv
+data\final\resultados\rf_precision_global.png
+data\final\resultados\rf_resumen.csv
+data\final\resultados\rf_tarjeta_resumen.png
+       11 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\resultados\comparacion_*" "salidas_10000000\comparacion\"
+data\final\resultados\comparacion_accuracy_por_variable.png
+data\final\resultados\comparacion_global.csv
+data\final\resultados\comparacion_metricas.xlsx
+data\final\resultados\comparacion_numericas.png
+data\final\resultados\comparacion_por_variable.csv
+data\final\resultados\comparacion_precision_global.png
+data\final\resultados\comparacion_resumen.csv
+data\final\resultados\comparacion_tarjeta_resumen.png
+        8 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\rf_imputador.pkl" "modelos_rf\rf_imputador_10000000.pkl"
+        1 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>echo Fin RF 10M: %date% %time% >> salidas_10000000\rf\tiempo_total.txt
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>echo RF DE 10 MILLONES COMPLETADO CORRECTAMENTE
+RF DE 10 MILLONES COMPLETADO CORRECTAMENTE
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if not exist salidas_todo\dae mkdir salidas_todo\dae
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if not exist salidas_todo\dae_semilla0 mkdir salidas_todo\dae_semilla0
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>echo Inicio DAE TODO: %date% %time% > salidas_todo\dae\tiempo_total.txt
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_dae.py train --set etiqueta=dae_todo --set train_rows=todo --set epochs=30 --set steps_per_epoch=3000 --set val_rows=200000 --set "seeds_final=[0,1,2]" --tag final > salidas_todo\dae\01_train.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_todo\dae\01_train.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_dae.py evaluate --set etiqueta=dae_todo --set "seeds_final=[0,1,2]" --tag final > salidas_todo\dae\02_evaluate.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_todo\dae\02_evaluate.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>python imputacion_dae.py diagnostico --set etiqueta=dae_todo --set meta_objetivo=0.90 --tag final > salidas_todo\dae\03_diagnostico.txt 2>&1
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>if errorlevel 1 (type salidas_todo\dae\03_diagnostico.txt & exit /b 1)
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\resultados\dae_todo*" "salidas_todo\dae\"
+data\final\resultados\dae_todo_accuracy_por_variable.png
+data\final\resultados\dae_todo_curvas_aprendizaje.png
+data\final\resultados\dae_todo_diagnostico.png
+data\final\resultados\dae_todo_diagnostico_variables.csv
+data\final\resultados\dae_todo_estratos.csv
+data\final\resultados\dae_todo_global.csv
+data\final\resultados\dae_todo_metricas.xlsx
+data\final\resultados\dae_todo_numericas.png
+data\final\resultados\dae_todo_por_variable.csv
+data\final\resultados\dae_todo_precision_global.png
+data\final\resultados\dae_todo_resumen.csv
+data\final\resultados\dae_todo_tarjeta_resumen.png
+       12 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\curva_dae_todo_seed*.csv" "salidas_todo\dae\"
+data\final\curva_dae_todo_seed0.csv
+data\final\curva_dae_todo_seed1.csv
+data\final\curva_dae_todo_seed2.csv
+        3 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>copy /Y "data\final\params_dae_todo_usados.json" "salidas_todo\dae\"
+        1 archivo(s) copiado(s).
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>echo Fin DAE TODO: %date% %time% >> salidas_todo\dae\tiempo_total.txt
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>type salidas_todo\dae\tiempo_total.txt
+Inicio DAE TODO: 27/11/2026 14:50:09.97
+Fin DAE TODO: 27/11/2026 17:05:21.59
+
+(entorno) C:\Users\alejandro.gallardo\Downloads\computo>

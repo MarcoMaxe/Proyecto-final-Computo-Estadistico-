@@ -1,0 +1,14 @@
+\begin{table}[H]
+\centering\small
+\caption{Variables numéricas: mejor red (ensamble, 27.3 M filas) y mejor bosque (10 M filas) frente a los métodos tradicionales.}\label{tab:resumen_num}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{lccc}
+\toprule
+Método & $R^2$ & Mejora de RMSE vs. media & Valores exactos (\%) \\
+\midrule
+Moda/media global & -0.431 & 0.000 & 20.6 \\
+Moda/media por municipio & -0.341 & 0.031 & 21.5 \\
+Random Forest & -0.034 & 0.165 & 28.7 \\
+Red neuronal & 0.368 & 0.324 & 33.3 \\
+\bottomrule
+\end{tabular}}
+\end{table}

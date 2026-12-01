@@ -1,0 +1,27 @@
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{llccccc}
+\caption{Métricas de las tres variables numéricas imputables (promedio de los 15 escenarios).}\label{tab:num_var}\\
+\toprule
+Variable & Método & $R^2$ & Mejora RMSE & RMSE (unid.) & MAE (unid.) & Exactos (\%) \\
+\midrule
+\endfirsthead
+\caption[]{Métricas de las tres variables numéricas imputables (promedio de los 15 escenarios). (continuación)}\\
+\toprule
+Variable & Método & $R^2$ & Mejora RMSE & RMSE (unid.) & MAE (unid.) & Exactos (\%) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+CUADORM & Moda/media global & -0.377 & 0.000 & 1.16 & 0.86 & 36.0 \\
+CUADORM & Moda/media por municipio & -0.316 & 0.021 & 1.16 & 0.86 & 36.1 \\
+CUADORM & Random Forest & -0.148 & 0.123 & 1.05 & 0.68 & 50.2 \\
+CUADORM & Red neuronal & 0.377 & 0.322 & 0.82 & 0.50 & 57.0 \\
+TOTCUART & Moda/media global & -0.337 & 0.000 & 1.78 & 1.34 & 24.3 \\
+TOTCUART & Moda/media por municipio & -0.213 & 0.046 & 1.78 & 1.31 & 26.5 \\
+TOTCUART & Random Forest & -0.294 & 0.053 & 1.83 & 1.28 & 32.7 \\
+TOTCUART & Red neuronal & 0.338 & 0.301 & 1.33 & 0.90 & 39.2 \\
+JEFE\_EDAD & Moda/media global & -0.580 & 0.000 & 17.86 & 15.08 & 1.6 \\
+JEFE\_EDAD & Moda/media por municipio & -0.495 & 0.024 & 17.42 & 14.63 & 2.0 \\
+JEFE\_EDAD & Random Forest & 0.340 & 0.318 & 11.95 & 9.34 & 3.3 \\
+JEFE\_EDAD & Red neuronal & 0.388 & 0.348 & 11.48 & 8.99 & 3.6 \\
+\end{longtable}}

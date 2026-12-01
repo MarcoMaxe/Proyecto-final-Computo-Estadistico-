@@ -1,0 +1,141 @@
+% ============================================================
+% PAQUETES (plantilla CIMAT)
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% Se mantienen los nombres en español manualmente para evitar depender
+% de la instalación local de babel/spanish.
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\listfigurename}{Índice de figuras}
+\renewcommand{\listtablename}{Índice de tablas}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\abstractname}{Resumen}
+\renewcommand{\appendixname}{Apéndice}
+\renewcommand{\today}{\number\day\space de \ifcase\month\or enero\or febrero\or marzo\or abril\or mayo\or junio\or julio\or agosto\or septiembre\or octubre\or noviembre\or diciembre\fi\space de \number\year}
+
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\usepackage{eso-pic}
+\usepackage{titlesec}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage{listings}
+
+\usepackage[most]{tcolorbox}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{siunitx}
+\usepackage{verbatim}
+\usepackage{pdflscape}
+\usepackage{tocloft}
+
+
+\lstdefinestyle{pythonstyle}{ language=Python, basicstyle=\ttfamily\footnotesize, keywordstyle=\color{TintCimat}\bfseries, commentstyle=\color{gray}\itshape, stringstyle=\color{blue!60!black}, numbers=left, numberstyle=\tiny\color{gray}, numbersep=8pt, breaklines=true, breakatwhitespace=false, showstringspaces=false, frame=single, rulecolor=\color{TintCimat}, tabsize=4, columns=fullflexible, keepspaces=true, captionpos=b }
+\lstset{style=pythonstyle}
+
+
+
+\graphicspath{{figuras/}{./}{resultados/}}
+
+% ============================================================
+% CONFIGURACIÓN DE PÁGINA
+% ============================================================
+\geometry{left=2cm,right=2cm,top=2.7cm,bottom=2.7cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\onehalfspacing
+\renewcommand{\arraystretch}{1.12}
+\setlist{nosep,leftmargin=*}
+\setlength{\emergencystretch}{3em}
+
+\sisetup{output-decimal-marker = {.}, group-separator = {,}, group-minimum-digits = 4}
+
+% ============================================================
+% COLORES
+% ============================================================
+\definecolor{TintCimat}{HTML}{7A1F2B}
+\definecolor{TintDark}{HTML}{4D111B}
+\definecolor{TintLight}{HTML}{F8F1F2}
+\definecolor{ConsoleBg}{HTML}{17191C}
+\definecolor{ConsoleText}{HTML}{F2F2F2}
+\definecolor{CodeBg}{HTML}{F6F3F3}
+\colorlet{cimat}{TintCimat}
+\colorlet{cimatdark}{TintDark}
+\colorlet{gris}{gray}
+
+\hypersetup{colorlinks=true,linkcolor=TintCimat,urlcolor=TintCimat,citecolor=TintCimat,
+    pdftitle={Imputación de datos faltantes en viviendas: red neuronal frente a Random Forest},
+    pdfauthor={Equipo MAEC}}
+\captionsetup{font=small,labelfont=bf}
+
+% ============================================================
+% ENCABEZADO Y PIE
+% ============================================================
+\pagestyle{fancy}
+\setlength{\headheight}{24pt}
+\addtolength{\topmargin}{-1pt}
+\fancyhf{}
+\fancyhead[L]{\textcolor{TintDark}{\small\textbf{Cómputo Estadístico}}}
+\fancyhead[R]{\textcolor{TintCimat}{\small\textbf{Proyecto final}}}
+\fancyfoot[C]{\textcolor{TintDark}{\thepage}}
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{TintCimat}\leaders\hrule height \headrulewidth\hfill}}
+
+% ============================================================
+% BORDE DECORATIVO
+% ============================================================
+\AddToShipoutPictureBG{
+\begin{tikzpicture}[remember picture,overlay]
+    \draw[TintCimat,line width=0.8pt]
+    ([xshift=12mm,yshift=-12mm]current page.north west)
+    rectangle
+    ([xshift=-12mm,yshift=12mm]current page.south east);
+\end{tikzpicture}
+}
+
+% ============================================================
+% FORMATO DE SECCIONES
+% ============================================================
+\titleformat{\section}{\Large\bfseries\color{TintDark}}{\thesection.}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{TintCimat}}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{TintCimat}}{\thesubsubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{20pt}{10pt}
+\titlespacing*{\subsection}{0pt}{15pt}{7pt}
+\titlespacing*{\subsubsection}{0pt}{12pt}{5pt}
+\let\oldsection\section
+\renewcommand{\section}{\clearpage\oldsection}
+
+% ============================================================
+% CAJAS DE CONTENIDO
+% ============================================================
+\newtcolorbox{enunciadobox}{enhanced,breakable,colback=white,colframe=TintCimat,title=Enunciado,fonttitle=\bfseries,boxrule=0.9pt}
+\newtcolorbox{theorybox}{enhanced,breakable,colback=TintLight,colframe=TintDark,title=Fundamento teórico,fonttitle=\bfseries}
+\newtcolorbox{metodologiabox}{enhanced,breakable,colback=white,colframe=TintCimat,title=Metodología,fonttitle=\bfseries,boxrule=0.9pt}
+\newtcolorbox{resultadosbox}{enhanced,breakable,colback=TintLight,colframe=TintDark,title=Resultados,fonttitle=\bfseries}
+\newtcolorbox{analisisbox}{enhanced,breakable,colback=TintLight,colframe=TintDark,title=Análisis,fonttitle=\bfseries}
+\newtcolorbox{conclusionbox}{enhanced,breakable,colback=TintLight,colframe=TintDark,title=Conclusión,fonttitle=\bfseries}
+
+% ============================================================
+% ATAJOS
+% ============================================================
+\newcommand{\pendiente}[1]{\textcolor{red}{\textbf{[#1]}}}
+\newcommand{\var}[1]{\texttt{#1}}
+\newcommand{\pp}{\,\mathrm{pp}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\input{parametros.tex}
+\input{cifras.tex}

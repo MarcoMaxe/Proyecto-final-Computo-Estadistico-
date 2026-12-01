@@ -1,0 +1,5 @@
+COMPILAR (Overleaf o local):  pdflatex main; bibtex main; pdflatex main; pdflatex main
+Logo: colocar logo_cimat.png junto a main.tex (si no existe, la portada muestra un recuadro).
+Regenerar cifras, tablas y apendices tras cambiar resultados:
+   python consolidar.py ; python generar_tablas.py ; python armar_apendices.py
+Resultados de cada prueba: resultados/<N>/{dae,rf,comparacion}; corrida previa: resultados/previa

@@ -1,0 +1,14 @@
+\begin{table}[H]
+\centering\small
+\caption{Exactitud por estrato de Red neuronal con 100\,000 filas de entrenamiento.}\label{tab:estr_100000_DAE}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{\begin{tabular}{lccccc}
+\toprule
+Estrato & Variables & Celdas (\%) & Moda (\%) & Modelo (\%) & Mejora (pp) \\
+\midrule
+moda $<$ 70\% & 23 & 31.9 & 60.6 & 73.8 & +13.2 \\
+moda 70-85\% & 23 & 32.8 & 75.2 & 84.2 & +8.9 \\
+moda 85-95\% & 12 & 20.9 & 88.7 & 90.7 & +2.0 \\
+moda $\geq$ 95\% & 8 & 14.4 & 97.0 & 97.9 & +1.0 \\
+\bottomrule
+\end{tabular}}
+\end{table}
